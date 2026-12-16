@@ -65,6 +65,10 @@ details summary{cursor:pointer;color:var(--ac);font-weight:600;margin-top:14px}
 #navbot{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:700;border-radius:22px;padding:14px 16px}
 body.nav #sheet,body.nav .top{display:none}
 .me{width:20px;height:20px;border-radius:50%;background:var(--ac);border:3px solid #fff;box-shadow:0 0 0 9px rgba(99,102,241,.25)}
+:root{--pop:#fff}@media(prefers-color-scheme:dark){:root{--pop:#1E293B}}
+.sg{position:absolute;top:100%;left:0;right:0;margin-top:6px;background:var(--pop);border-radius:14px;box-shadow:0 10px 30px rgba(15,23,42,.3);overflow:hidden;z-index:5}
+.sg button{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--ln);padding:12px 14px;color:var(--tx);font:500 14px Inter,sans-serif;border-radius:0}
+.sg button:first-child{border-top:0}.sg small{display:block;color:var(--mu);font-weight:400;font-size:12px}
 @media(min-width:900px){#navtop,#navbot{left:50%;right:auto;width:440px;transform:translateX(-50%)}}
 @media(min-width:900px){#sheet,#sheet.min{left:16px;right:auto;top:72px;bottom:16px;width:410px;max-height:none;border-radius:24px}#grip{display:none}.top{left:442px}}
 @media(prefers-reduced-motion:reduce){#sheet{transition:none}}
@@ -83,12 +87,13 @@ body.nav #sheet,body.nav .top{display:none}
 <div id="v1">
  <h1>Où prospectes-tu ?</h1>
  <label for="dep">Départ</label>
- <div class="row"><input id="dep" placeholder="Adresse de départ"><button class="ghost" id="gps" aria-label="Utiliser ma position">📍</button></div>
- <div class="two"><div><label for="com">Commune</label><input id="com" placeholder="Saint-Laurent-Blangy"></div>
- <div><label for="cp">Code postal</label><input id="cp" inputmode="numeric" placeholder="62223"></div></div>
- <label for="adr">Adresses à visiter, dans n'importe quel ordre</label>
+ <div class="row" style="position:relative"><input id="dep" placeholder="Tape l'adresse, ex. 393 rue du Général de Gaulle Marcq" autocomplete="off"><button class="ghost" id="gps" aria-label="Utiliser ma position">📍</button><div id="dsg" class="sg hide"></div></div>
+ <label>Adresses à visiter</label>
+ <div id="rows"></div>
+ <div class="row" style="margin-top:4px"><button class="ghost" id="addr" style="flex:1">+ Ajouter une adresse</button><button class="ghost" id="pasteb" style="flex:1">Coller une liste</button></div>
+ <div id="pastebox" class="hide"><label for="adr">Une adresse par ligne. Elles sont cherchées autour de la première adresse que tu as choisie.</label>
  <textarea id="adr" placeholder="41 rue Henri Barbusse&#10;3 rue du 19 Mars 1962"></textarea>
- <div class="row"><label class="ghost" style="margin:8px 0 0;cursor:pointer;color:var(--tx)">Importer un fichier<input type="file" id="file" accept=".csv,.txt" class="hide"></label></div>
+ <label class="ghost" style="display:inline-block;margin-top:8px;cursor:pointer;color:var(--tx)">Importer un fichier<input type="file" id="file" accept=".csv,.txt" class="hide"></label></div>
  <details><summary>Véhicule et carburant</summary>
   <div class="two"><div><label for="conso">Conso (L/100 km)</label><input id="conso" type="number" value="6.5" step=".1"></div>
   <div><label for="prix">Prix (€/L)</label><input id="prix" type="number" value="1.80" step=".01"></div></div></details>
@@ -140,10 +145,10 @@ function go(v){[1,2,3].forEach(i=>$('v'+i).classList.toggle('hide',i!==v));$('sh
 $('grip').onclick=()=>$('sheet').classList.toggle('min');
 
 // ---- Géocodage ----
-async function geocode(q,cp,city){
+async function geocode(q,cp,city,ref){
   const u=new URL('https://api-adresse.data.gouv.fr/search/');
   u.searchParams.set('q',q+(city?' '+city:''));u.searchParams.set('limit','1');
-  if(cp)u.searchParams.set('postcode',cp);
+  if(cp)u.searchParams.set('postcode',cp);if(ref){u.searchParams.set('lat',ref.lat);u.searchParams.set('lon',ref.lon)}
   try{
     const r=await fetch(u);if(!r.ok)throw 0;
     const f=(await r.json()).features[0];
@@ -155,23 +160,58 @@ async function geocode(q,cp,city){
     else if(num&&parseInt(p.housenumber)!==parseInt(num))w.push('numéro trouvé : '+p.housenumber);
     if(city&&norm(p.city)!==norm(city))w.push('commune différente : '+p.city);
     if(cp&&p.postcode!==cp)w.push('code postal différent : '+p.postcode);
-    return{status:w.length?'warn':'ok',msg:w.join(' · '),lat,lon,label:p.label,score:p.score};
+    return{status:w.length?'warn':'ok',msg:w.join(' · '),lat,lon,label:p.label,score:p.score,city:p.city,postcode:p.postcode};
   }catch(e){return{status:'error',msg:'Erreur réseau ou service indisponible'}}
 }
+// Recherche intelligente (suggestions Base Adresse Nationale)
+const mc=()=>{const c=map.getCenter();return{lat:c.lat,lon:c.lng}};
+function auto(inp,sug,cb,bias){
+  let t;
+  inp.addEventListener('input',()=>{
+    cb(null);clearTimeout(t);const q=inp.value.trim();
+    if(q.length<3){sug.classList.add('hide');return}
+    t=setTimeout(async()=>{
+      try{const b=bias(),j=await(await fetch(`https://api-adresse.data.gouv.fr/search/?q=${encodeURIComponent(q)}&limit=5&autocomplete=1&lat=${b.lat}&lon=${b.lon}`)).json(),fs=j.features||[];
+        sug.innerHTML=fs.map((f,i)=>`<button type="button" data-i="${i}">${esc(f.properties.name)}<small>${esc(f.properties.postcode+' '+f.properties.city)}</small></button>`).join('')||'<button type="button" disabled>Aucune adresse trouvée</button>';
+        sug.classList.remove('hide');
+        sug.querySelectorAll('button[data-i]').forEach(bt=>bt.onclick=()=>{
+          const f=fs[+bt.dataset.i],pr=f.properties,lat=f.geometry.coordinates[1],lon=f.geometry.coordinates[0];
+          inp.value=pr.label;sug.classList.add('hide');map.setView([lat,lon],16);
+          cb({lat,lon,status:'ok',label:pr.label,q:pr.label,score:pr.score,city:pr.city,postcode:pr.postcode})});
+      }catch(e){sug.classList.add('hide')}},250)});
+}
+let pm;
+auto($('dep'),$('dsg'),p=>{S.pick=p;if(pm){pm.remove();pm=null}
+  if(p)pm=L.circleMarker([p.lat,p.lon],{radius:9,color:'#fff',weight:3,fillColor:'#6366F1',fillOpacity:1}).addTo(map)},mc);
+const rows=[];
+function addRow(){
+  const d=document.createElement('div');d.className='row';d.style.cssText='position:relative;margin-bottom:8px';
+  d.innerHTML='<input placeholder="Rechercher une adresse" autocomplete="off" aria-label="Adresse à visiter"><button type="button" class="ghost" aria-label="Retirer">✕</button><div class="sg hide"></div>';
+  const inp=d.querySelector('input'),o={pick:null};rows.push(o);
+  auto(inp,d.querySelector('.sg'),p=>{o.pick=p;if(p&&!S.ref)S.ref={lat:p.lat,lon:p.lon}},()=>S.ref||mc());
+  d.querySelector('button').onclick=()=>{rows.splice(rows.indexOf(o),1);d.remove();if(!rows.length)addRow()};
+  $('rows').appendChild(d);return inp}
+$('addr').onclick=()=>addRow().focus();
+$('pasteb').onclick=()=>$('pastebox').classList.toggle('hide');
+document.addEventListener('click',e=>{if(!e.target.closest('.sg,input'))document.querySelectorAll('.sg').forEach(x=>x.classList.add('hide'))});
+addRow();
 $('file').onchange=async e=>{const t=await e.target.files[0].text();
   $('adr').value=($('adr').value+'\n'+t.split(/\r?\n/).map(l=>l.split(';')[0].replace(/"/g,'').trim()).filter(Boolean).join('\n')).trim()};
 $('gps').onclick=()=>navigator.geolocation.getCurrentPosition(
-  p=>{S.gps={lat:p.coords.latitude,lon:p.coords.longitude};$('dep').value='Ma position'},
+  p=>{$('dep').value='Ma position';$('dsg').classList.add('hide');S.pick={lat:p.coords.latitude,lon:p.coords.longitude,status:'ok',label:'Ma position',q:'Ma position'};map.setView([S.pick.lat,S.pick.lon],15)},
   ()=>alert('Position indisponible. Saisis une adresse de départ.'),{enableHighAccuracy:true});
 
 $('verif').onclick=async()=>{
-  const cp=$('cp').value.trim(),city=$('com').value.trim(),raw=$('adr').value.split('\n').map(s=>s.trim()).filter(Boolean);
-  const qs=[...new Set(raw)];
-  if(!qs.length)return alert('Ajoute au moins une adresse.');
-  if(qs.length>99)return alert('Maximum 99 adresses avec le serveur de routage de démonstration.');
+  if(!S.pick||S.pick.q!==$('dep').value)return alert('Choisis ton adresse de départ dans la liste de suggestions, ou touche 📍 pour ta position.');
+  const seen=new Set(),picked=rows.filter(r=>r.pick).map(r=>({...r.pick,valid:false})).filter(x=>!seen.has(x.label)&&seen.add(x.label));
+  const raw=$('adr').value.split('\n').map(s=>s.trim()).filter(Boolean),qs=[...new Set(raw)];
+  if(!picked.length&&!qs.length)return alert('Ajoute au moins une adresse.');
+  if(picked.length+qs.length>99)return alert('Maximum 99 adresses avec le serveur de routage de démonstration.');
   $('verif').disabled=true;$('verif').textContent='Vérification en cours…';
-  S.start=($('dep').value==='Ma position'&&S.gps)?{...S.gps,status:'ok',label:'Ma position',q:'Ma position'}:{...await geocode($('dep').value.trim()),q:$('dep').value.trim()};
-  S.items=[];for(const q of qs)S.items.push({q,...await geocode(q,cp,city),valid:false});
+  S.start={...S.pick};S.sec=picked[0]||null;S.items=picked;
+  for(const q of qs)S.items.push({q,...await geocode(q,S.sec?S.sec.postcode:'',S.sec?S.sec.city:'',S.ref),valid:false});
+  const cn=S.items.filter(x=>x.city).reduce((a,x)=>(a[x.city]=(a[x.city]||0)+1,a),{}),top=Object.entries(cn).sort((a,b)=>b[1]-a[1])[0];
+  if(top)S.items.forEach(x=>{if(x.city&&x.city!==top[0]&&x.status==='ok'){x.status='warn';x.msg='commune différente du reste : '+x.city}});
   S.dup=raw.length-qs.length;
   $('verif').disabled=false;$('verif').textContent='Vérifier les adresses';
   go(2);renderCheck();
@@ -179,12 +219,12 @@ $('verif').onclick=async()=>{
 function renderCheck(){
   const all=[S.start,...S.items];
   $('lst').innerHTML=all.map((it,i)=>`<div class="it"><span class="dot ${it.status==='warn'&&it.valid?'':it.status}"></span>
-  <div class="t"><input class="ed" data-i="${i}" value="${esc(it.q)}" aria-label="Adresse" ${it.label==='Ma position'?'disabled':''}>
+  <div class="t"><input class="ed" data-i="${i}" value="${esc(it.q)}" aria-label="Adresse" ${i===0?'disabled':''}>
   <small>${esc(it.label||'')}${it.msg?' · '+esc(it.msg):''}</small></div>
   ${it.status==='warn'&&!it.valid?`<button class="ghost" data-v="${i}">Valider</button>`:''}
   ${i?`<button class="ghost" data-d="${i}" aria-label="Supprimer">✕</button>`:''}</div>`).join('');
   document.querySelectorAll('.ed').forEach(el=>el.onchange=async()=>{const i=+el.dataset.i,it=i?S.items[i-1]:S.start;it.q=el.value;
-    Object.assign(it,await geocode(el.value,i?$('cp').value.trim():'',i?$('com').value.trim():''),{valid:false});renderCheck()});
+    Object.assign(it,await geocode(el.value,i&&S.sec?S.sec.postcode:'',i&&S.sec?S.sec.city:'',S.ref),{valid:false});renderCheck()});
   document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{const i=+b.dataset.v;(i?S.items[i-1]:S.start).valid=true;renderCheck()});
   document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{S.items.splice(+b.dataset.d-1,1);renderCheck()});
   const bad=all.filter(x=>x.status==='error'||(x.status==='warn'&&!x.valid)).length;
