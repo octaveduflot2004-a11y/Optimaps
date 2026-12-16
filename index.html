@@ -129,7 +129,7 @@ let S={start:null,items:[],order:[],geo:null,tot:null,app:localStorage.getItem('
 // ---- Carte ----
 const dark=matchMedia('(prefers-color-scheme:dark)').matches;
 const FONDS=[
- {u:`https://{s}.basemaps.cartocdn.com/${dark?'dark_all':'light_all'}/{z}/{x}/{y}{r}.png`,a:'© OpenStreetMap © CARTO'},
+ {u:'https://tile.openstreetmap.org/{z}/{x}/{y}.png',a:'© OpenStreetMap'},
  {u:'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',a:'Esri'}];
 let fi=0,tl,layer;
 const map=L.map('map',{zoomControl:false}).setView([50.63,3.07],11);
