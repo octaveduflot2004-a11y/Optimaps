@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>OptiMaps</title>
-<meta name="theme-color" content="#0F172A">
+<meta name="theme-color" content="#0B1220">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-v3-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="OptiMaps">
@@ -60,9 +60,9 @@ details summary{cursor:pointer;color:var(--ac);font-weight:600;margin-top:14px}
 .pin{width:30px;height:30px;border-radius:50% 50% 50% 4px;transform:rotate(-45deg);background:var(--ink);border:2px solid #fff;box-shadow:0 2px 8px #0005;display:grid;place-items:center}
 .pin b{transform:rotate(45deg);color:#fff;font:700 12px Inter}
 .pin.nx{background:var(--ac);width:38px;height:38px}.pin.dn{background:var(--mint)}.pin.st{background:#fff}.pin.st b{color:var(--ink)}
-@media(prefers-color-scheme:dark){:root{--sheet:#111827;--mapbg:#0E0E0E}}
+@media(prefers-color-scheme:dark){:root{--sheet:#0B1220;--mapbg:#0B1220}}
 :root{--sheet:#fff;--mapbg:#F2F3F0}
-@media(prefers-color-scheme:dark){:root{--sheet:#111827;--mapbg:#0E0E0E}}
+@media(prefers-color-scheme:dark){:root{--sheet:#0B1220;--mapbg:#0B1220}}
 html{background:var(--mapbg)}#map{background:var(--mapbg)}
 #sheet.glass{background:var(--sheet);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 -8px 32px rgba(15,23,42,.16)}
 .sd{width:18px;height:18px;border-radius:50%;background:#6366F1;border:3px solid #fff;box-shadow:0 2px 8px #0006}
@@ -81,7 +81,7 @@ body.nav #sheet,body.nav .top{display:none}
 .sg{position:absolute;top:100%;left:0;right:0;margin-top:6px;background:var(--pop);border-radius:14px;box-shadow:0 10px 30px rgba(15,23,42,.3);overflow:hidden;z-index:5}
 .sg button{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--ln);padding:12px 14px;color:var(--tx);font:500 14px Inter,sans-serif;border-radius:0}
 .sg button:first-child{border-top:0}.sg small{display:block;color:var(--mu);font-weight:400;font-size:12px}
-#splash{position:fixed;inset:0;z-index:2000;background:#0F172A;display:grid;place-items:center;transition:opacity .5s ease,transform .5s ease}
+#splash{position:fixed;inset:0;z-index:2000;background:#0B1220;display:grid;place-items:center;transition:opacity .5s ease,transform .5s ease}
 #splash.out{opacity:0;transform:scale(1.05);pointer-events:none}
 #splash .w{display:flex;flex-direction:column;align-items:center;gap:20px}
 #splash .logo{width:104px;height:120px;overflow:visible;animation:hop .7s 1.7s ease-out}
@@ -111,6 +111,33 @@ html,body{position:fixed;inset:0;width:100%;height:100%;overflow:hidden;overscro
 #map{position:fixed;inset:0;width:100%;height:100%;overflow:hidden}
 .maplibregl-map,.maplibregl-canvas-container{overflow:hidden}
 #navtop,#navbot,#nSpeed,#nStreet,#nside,#nDone{max-width:100vw}
+html,body{background:var(--sheet)}html:has(body.nav),html:has(body.nav) body{background:#0B1220}
+.tl{display:flex;gap:8px;align-items:center}
+.fab{width:48px;height:48px}
+a.ghost{display:block;text-align:center;text-decoration:none;flex:1}.ghost.pri{background:var(--ac);color:#fff}
+#cmp{position:fixed;right:12px;top:calc(72px + env(safe-area-inset-top,0px));z-index:700;display:none}
+#cmp.show,body.nav #cmp{display:grid}
+body.nav #cmp{right:auto;left:12px;top:calc(154px + env(safe-area-inset-top,0px))}
+.rb,body #nside button,body #nleft button,#cmp{width:56px;height:56px;border-radius:50%;border:0;padding:0;background:#0B1220;color:#fff;display:grid;place-items:center;font-size:22px;box-shadow:0 4px 14px #0006,inset 0 0 0 1.5px rgba(255,255,255,.1);cursor:pointer}
+body #nside{top:calc(88px + env(safe-area-inset-top,0px));gap:10px}
+#nleft{position:fixed;left:12px;top:calc(88px + env(safe-area-inset-top,0px));z-index:700}
+body #nSpeed{width:68px;height:68px;left:12px;box-shadow:0 4px 14px #0006,inset 0 0 0 2px rgba(255,255,255,.12)}body #nSpeed b{font-size:25px}
+body #nStreet{font-size:18px;font-weight:700;padding:10px 20px;max-width:50vw}
+#xapp{position:fixed;right:80px;top:calc(88px + env(safe-area-inset-top,0px) + 132px);z-index:800;background:#0B1220;border-radius:18px;padding:6px;box-shadow:0 10px 30px #0008;display:flex;flex-direction:column;min-width:170px}
+#xapp a{color:#fff;text-decoration:none;font:600 16px Inter,sans-serif;padding:14px 16px;border-radius:12px}#xapp a:active{background:rgba(255,255,255,.1)}
+#set{position:fixed;inset:0;z-index:1800;background:var(--sheet);color:var(--tx);overflow:auto;padding:calc(14px + env(safe-area-inset-top,0px)) 18px calc(30px + env(safe-area-inset-bottom,0px));-webkit-overflow-scrolling:touch}
+#set .sh{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}#set .sh h1{margin:0}
+#set .x{width:44px;height:44px;border-radius:50%;border:0;background:var(--fl);color:var(--tx);font-size:18px;cursor:pointer}
+.sec{margin:22px 4px 8px;font-size:12px;font-weight:600;color:var(--mu);text-transform:uppercase;letter-spacing:.06em}
+.cd{background:var(--fl);border-radius:18px;padding:2px 16px}
+.rw{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 0;border-top:1px solid var(--ln)}.rw:first-child{border-top:0}
+.rw span small{display:block;color:var(--mu);font-size:12px;margin-top:2px}
+.rw input[type=number]{width:96px;text-align:right;padding:10px 12px;background:var(--sheet)}
+input.sw{-webkit-appearance:none;appearance:none;flex:0 0 52px;width:52px;height:32px;padding:0;border-radius:16px;background:#94A3B8;position:relative;transition:background .2s}
+input.sw:checked{background:var(--mint)}
+input.sw::after{content:'';position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:left .2s;box-shadow:0 1px 3px #0004}
+input.sw:checked::after{left:23px}
+#set .seg{margin:0;min-width:190px}
 @media(min-width:900px){#sheet,#sheet.min{left:16px;right:auto;top:72px;bottom:16px;width:410px;max-height:none;border-radius:24px}#grip{display:none}.top{left:442px}}
 #navtop{top:0;left:0;right:0;border-radius:0 0 24px 24px;padding:calc(12px + env(safe-area-inset-top,0px)) 20px 16px;background:#0B1220}
 #nDist{font-size:32px;font-weight:700;letter-spacing:-1px;line-height:1.05}#navtop b{color:#A5B4FC;font-size:23px}
@@ -132,11 +159,26 @@ html,body{position:fixed;inset:0;width:100%;height:100%;overflow:hidden;overscro
 </head>
 <body>
 <div id="map"></div>
+<div id="set" class="hide"><div class="sh"><h1>Paramètres</h1><button class="x" id="setx" aria-label="Fermer">✕</button></div>
+<div class="sec">Navigation</div><div class="cd">
+ <div class="rw"><span>Application externe<small>Mise en avant pour « Ouvrir dans »</small></span><div class="seg" id="sApp"><button data-sa="g">Google</button><button data-sa="w">Waze</button><button data-sa="a">Plans</button></div></div>
+ <div class="rw"><span>Guidage vocal</span><input type="checkbox" class="sw" id="sVoice"></div>
+ <div class="rw"><span>Nord en haut<small>Carte à plat, sans tourner avec la route</small></span><input type="checkbox" class="sw" id="sNorth"></div>
+ <div class="rw"><span>Temps par adresse<small>Minutes passées sur place</small></span><input id="dwell" type="number" value="0" min="0"></div></div>
+<div class="sec">Véhicule</div><div class="cd">
+ <div class="rw"><span>Consommation<small>L pour 100 km</small></span><input id="conso" type="number" value="6.5" step=".1"></div>
+ <div class="rw"><span>Prix du carburant<small>€ par litre</small></span><input id="prix" type="number" value="1.80" step=".01"></div></div>
+<div class="sec">Carte et affichage</div><div class="cd">
+ <div class="rw"><span>Vue satellite</span><input type="checkbox" class="sw" id="sSat"></div>
+ <div class="rw"><span>Compteur de vitesse</span><input type="checkbox" class="sw" id="sSpeed"></div>
+ <div class="rw"><span>Nom de la rue en cours</span><input type="checkbox" class="sw" id="sStreet"></div></div>
+<div class="sec">Autres</div><div class="cd"><div class="rw"><button class="ghost" id="sReset" style="width:100%">Réinitialiser les réglages</button></div></div>
+<p class="msg" style="text-align:center;margin-top:18px">OptiMaps · Prospectez plus, roulez moins.</p></div>
 <div id="splash" aria-hidden="true"><div class="w">
  <svg class="logo" viewBox="6 6 26 30"><path class="p" pathLength="1" d="M11 29C11 18 27 24 27 13" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle class="s1" cx="11" cy="29" r="3" fill="#fff"/><circle class="rg" cx="27" cy="12" r="4" fill="none" stroke="#818CF8" stroke-width="1.2"/><circle class="s2" cx="27" cy="12" r="4" fill="#818CF8"/></svg>
  <div class="wm">OptiMaps</div><div class="tg">Prospectez plus, roulez moins.</div></div></div>
 <div class="top">
- <div class="brand glass"><svg width="32" height="32" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#0F172A"/><path d="M11 29C11 18 27 24 27 13" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="11" cy="29" r="3" fill="#fff"/><circle cx="27" cy="12" r="4" fill="#818CF8"/></svg>OptiMaps</div>
+ <div class="tl"><button class="fab glass" id="setb" aria-label="Paramètres"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><div class="brand glass"><svg width="32" height="32" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#0F172A"/><path d="M11 29C11 18 27 24 27 13" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="11" cy="29" r="3" fill="#fff"/><circle cx="27" cy="12" r="4" fill="#818CF8"/></svg>OptiMaps</div></div>
  <div class="fabs"><button class="fab glass" id="lay" aria-label="Changer le fond de carte"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg></button>
  <button class="fab glass" id="ctr" aria-label="Recentrer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button></div>
 </div>
@@ -156,16 +198,13 @@ html,body{position:fixed;inset:0;width:100%;height:100%;overflow:hidden;overscro
  <div id="pastebox"><label for="adr">Ou colle ta liste : une adresse par ligne. Ajoute la commune à la fin de chaque ligne, ou choisis d'abord une adresse du secteur ci-dessus.</label>
  <textarea id="adr" placeholder="41 rue Henri Barbusse&#10;3 rue du 19 Mars 1962"></textarea>
  <label class="ghost" style="display:inline-block;margin-top:8px;cursor:pointer;color:var(--tx)">Importer un fichier<input type="file" id="file" accept=".csv,.txt" class="hide"></label></div>
- <details><summary>Véhicule et carburant</summary>
-  <div class="two"><div><label for="conso">Conso (L/100 km)</label><input id="conso" type="number" value="6.5" step=".1"></div>
-  <div><label for="prix">Prix (€/L)</label><input id="prix" type="number" value="1.80" step=".01"></div></div>
-  <label for="dwell">Temps passé à chaque adresse (min)</label><input id="dwell" type="number" value="0" min="0"></details>
+ 
  <button class="cta" id="verif">Optimiser mon itinéraire</button>
  <p class="cr">Carte © OpenStreetMap contributors · OpenFreeMap · Esri (satellite)</p>
 </div>
 
 <div id="v2" class="hide">
- <h1>Vérification</h1><div id="lst"></div><div class="msg" id="warn"></div>
+ <div class="row" style="justify-content:space-between;flex-wrap:nowrap"><h1 style="margin:2px 0 14px">Vérification</h1><button class="ghost hide" id="allv" style="flex:0 0 auto;margin-bottom:10px"></button></div><div id="lst"></div><div class="msg" id="warn"></div>
  <button class="cta" id="opt" disabled>Optimiser mon itinéraire</button>
  <button class="link" id="back2">‹ Modifier la liste</button>
 </div>
@@ -175,7 +214,7 @@ html,body{position:fixed;inset:0;width:100%;height:100%;overflow:hidden;overscro
  <div id="pills"></div>
  <div class="bar"><i id="prog"></i></div>
  <div class="nxt" id="next"></div>
- <div class="seg" id="seg"><button data-a="g">Google Maps</button><button data-a="w">Waze</button><button data-a="a">Plans</button></div>
+ 
  <div id="ord" style="margin-top:12px"></div>
  <div class="row" style="flex-wrap:wrap;margin-top:6px"><button class="link" id="recalc">Recalculer le reste</button><button class="link" id="csv">Exporter</button><button class="link" id="new">Nouvelle tournée</button></div>
  <p class="msg" id="note" style="font-size:12px"></p>
@@ -185,7 +224,10 @@ html,body{position:fixed;inset:0;width:100%;height:100%;overflow:hidden;overscro
 <div id="navtop" class="hide"><span id="nArr">↑</span><div><div id="nDist"></div><b id="nIns"></b></div></div>
 <div id="nSpeed" class="hide"><b id="nKmh">0</b><small>km/h</small></div>
 <div id="nStreet"></div>
-<div id="nside" class="hide"><button id="nSim" aria-label="Démonstration du trajet">▶</button><button id="nCtr" aria-label="Recentrer">⌖</button><button id="nMute" aria-label="Voix">🔊</button></div>
+<div id="nleft" class="hide"><button id="nSet" aria-label="Paramètres"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
+<button id="cmp" aria-label="Boussole"><svg id="cmpI" viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><path d="M20 3l8 17H12z" fill="#F43F5E"/><path d="M20 37l-8-17h16z" fill="#fff"/><circle cx="20" cy="20" r="2.6" fill="#0B1220"/></svg></button>
+<div id="nside" class="hide"><button id="nCtr" aria-label="Recentrer"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button><button id="nMute" aria-label="Voix">🔊</button><button id="nSat" aria-label="Satellite"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg></button><button id="nOpen" aria-label="Ouvrir dans une autre application"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></button><button id="nSim" aria-label="Démonstration du trajet">▶</button></div>
+<div id="xapp" class="hide"><a id="xg" target="_blank" rel="noopener">Google Maps</a><a id="xw" target="_blank" rel="noopener">Waze</a><a id="xa" target="_blank" rel="noopener">Plans</a></div>
 <button id="nDone" class="hide">✓ Fait</button>
 <div id="navbot" class="hide"><div class="eta"><b id="nEta"></b><span id="nRest"></span><small id="nInfo"></small></div><button id="nQuit" aria-label="Quitter la navigation">✕</button></div>
 <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
@@ -195,14 +237,16 @@ const norm=s=>(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCas
 const OSRM='https://router.project-osrm.org';
 const esc=s=>(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let S={start:null,items:[],order:[],geo:null,tot:null,app:localStorage.getItem('om_app')||'g'};
+const DEF={app:S.app,voice:true,dwell:0,conso:6.5,prix:1.8,sat:false,north:false,speed:true,street:true};
+let SET={...DEF};try{SET={...DEF,...JSON.parse(localStorage.getItem('om_set')||'{}')}}catch(e){}
+S.app=SET.app;
 
 // ---- Carte ----
 const dark=matchMedia('(prefers-color-scheme:dark)').matches;
 const STY={plan:'https://tiles.openfreemap.org/styles/'+(dark?'dark':'positron'),
-  sat:{version:8,sources:{s:{type:'raster',tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],tileSize:256,maxzoom:19}},layers:[{id:'s',type:'raster',source:'s'}]}};
-let sat=false,M=[];
-const map=new maplibregl.Map({container:'map',style:STY.plan,center:[3.07,50.63],zoom:11,attributionControl:false,dragRotate:false,pitchWithRotate:false});
-map.touchZoomRotate.disableRotation();
+  sat:{version:8,sources:{s:{type:'raster',tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],tileSize:256,maxzoom:19}},layers:[{id:'s',type:'raster',source:'s',paint:{'raster-fade-duration':0}}]}};
+let sat=!!SET.sat,M=[];
+const map=new maplibregl.Map({container:'map',style:SET.sat?STY.sat:STY.plan,center:[3.07,50.63],zoom:11,attributionControl:false,pitchWithRotate:false});
 const fly=(lat,lon,z)=>map.flyTo({center:[lon,lat],zoom:z,duration:900,essential:true});
 function routeLayers(){
   if(!S.geo)return;const d={type:'Feature',geometry:S.geo};
@@ -211,7 +255,8 @@ function routeLayers(){
   map.addLayer({id:'rc',type:'line',source:'route',layout:l,paint:{'line-color':'#ffffff','line-width':10}});
   map.addLayer({id:'rl',type:'line',source:'route',layout:l,paint:{'line-color':'#6366F1','line-width':6}});if(N.on)['rc','rl'].forEach(x=>map.setLayoutProperty(x,'visibility','none'))}
 map.on('style.load',()=>{try{routeLayers();if(N.on&&N.guide)paintGuide()}catch(e){}});
-$('lay').onclick=()=>{sat=!sat;map.setStyle(sat?STY.sat:STY.plan)};
+function toggleSat(){sat=!sat;map.setStyle(sat?STY.sat:STY.plan);if($('sSat'))$('sSat').checked=sat}
+$('lay').onclick=toggleSat;
 $('ctr').onclick=()=>{S.geo?fit():navigator.geolocation.getCurrentPosition(p=>fly(p.coords.latitude,p.coords.longitude,15))};
 function go(v){$('sheet').classList.remove('shut');[1,2,3].forEach(i=>$('v'+i).classList.toggle('hide',i!==v));$('sheet').classList.toggle('min',v===3);$('sheet').scrollTop=0}
 (()=>{const sh=$('sheet'),gr=$('grip');let y0=null,dy=0,st='open',pv='open';
@@ -317,10 +362,12 @@ function renderCheck(){
   document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{S.items.splice(+b.dataset.d-1,1);renderCheck()});
   const bad=all.filter(x=>x.status==='error'||(x.status==='warn'&&!x.valid)).length;
   $('opt').disabled=bad>0||!S.items.length;
+  const nw=all.filter(x=>x.status==='warn'&&!x.valid).length;$('allv').classList.toggle('hide',!nw);$('allv').textContent='✓ Tout valider ('+nw+')';
   $('opt').textContent=bad?`${bad} adresse${bad>1?'s':''} à corriger ou valider`:'Optimiser mon itinéraire';
   $('warn').textContent=S.dup?`${S.dup} doublon(s) retiré(s).`:'';
 }
 $('back2').onclick=()=>go(1);
+$('allv').onclick=()=>{[S.start,...S.items].forEach(x=>{if(x.status==='warn')x.valid=true});renderCheck()};
 
 // ---- Optimisation (OSRM + plus proche voisin + 2-opt) ----
 async function matrix(pts){
@@ -356,7 +403,8 @@ $('new').onclick=()=>{S.geo=null;if(layer)layer.remove();go(1)};
 
 // ---- Affichage ----
 const f1=x=>(Math.round(x*10)/10).toLocaleString('fr-FR');
-const navUrl=p=>S.app==='w'?`https://waze.com/ul?ll=${p.lat},${p.lon}&navigate=yes`:S.app==='a'?`https://maps.apple.com/?daddr=${p.lat},${p.lon}`:`https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lon}&travelmode=driving`;
+const navUrlA=(a,p)=>a==='w'?`https://waze.com/ul?ll=${p.lat},${p.lon}&navigate=yes`:a==='a'?`https://maps.apple.com/?daddr=${p.lat},${p.lon}`:`https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lon}&travelmode=driving`;
+const navUrl=p=>navUrlA(S.app,p);
 function show(){
   go(3);const t=S.tot,km=t.dist/1000,ini=t.initD/1000,sav=Math.max(0,ini-km),conso=+$('conso').value||0,prix=+$('prix').value||0;
   $('sum').innerHTML=`${f1(km)} <span>km · ${Math.round(t.dur/60)} min</span>`;
@@ -370,7 +418,8 @@ function list(){
   $('prog').style.width=(d/S.order.length*100)+'%';
   $('next').innerHTML=nx?`<div class="msg" style="margin:0 0 2px">Étape ${idx+1} sur ${S.order.length}</div><div style="font-weight:600;font-size:17px">${esc(nx.q)}</div><small style="color:var(--mu)">${esc(nx.label)}</small>
    <button class="cta" id="go" style="margin:12px 0 0">Démarrer la navigation</button>
-   <div class="row" style="margin-top:8px"><a class="ghost" style="flex:1;text-align:center;text-decoration:none" target="_blank" rel="noopener" href="${navUrl(nx)}">Ouvrir dans ${S.app==='w'?'Waze':S.app==='a'?'Plans':'Google Maps'}</a><button class="ghost" data-t="${idx}">Fait ✓</button></div>`
+   <div class="row" style="margin-top:8px">${[['g','Google Maps'],['w','Waze'],['a','Plans']].map(([k,n])=>`<a class="ghost ${S.app===k?'pri':''}" target="_blank" rel="noopener" href="${navUrlA(k,nx)}">${n}</a>`).join('')}</div>
+   <button class="ghost" data-t="${idx}" style="width:100%;margin-top:8px">Fait ✓</button>`
    :'<b>Tournée terminée 🎉</b>';
   if($('go'))$('go').onclick=startNav;
   document.querySelectorAll('#seg button').forEach(b=>b.classList.toggle('on',b.dataset.a===S.app));
@@ -413,7 +462,7 @@ const ARR={left:'↰','slight left':'↖','sharp left':'↲',right:'↱','slight
 const arrow=m=>m.type==='arrive'?'⚑':/roundabout|rotary/.test(m.type)?'⟳':ARR[m.modifier]||'↑';
 const fd=s=>{const m=Math.max(1,Math.round(s/60));return m>=60?Math.floor(m/60)+' h '+String(m%60).padStart(2,'0'):m+' min'};
 const CAR='<svg class="car" width="34" height="56" viewBox="0 0 34 56"><g fill="#0F172A"><rect x="1.5" y="10" width="5.5" height="12" rx="2.5"/><rect x="27" y="10" width="5.5" height="12" rx="2.5"/><rect x="1.5" y="34" width="5.5" height="12" rx="2.5"/><rect x="27" y="34" width="5.5" height="12" rx="2.5"/></g><rect x="5" y="3" width="24" height="50" rx="12" fill="#6366F1" stroke="#fff" stroke-width="2.5"/><rect x="9.5" y="14" width="15" height="9" rx="3" fill="#0F172A"/><rect x="10" y="24.5" width="14" height="11" rx="4" fill="#A5B4FC"/><rect x="9.5" y="38" width="15" height="6" rx="2.5" fill="#0F172A" opacity=".85"/><circle cx="10.5" cy="6.5" r="2" fill="#FDE68A"/><circle cx="23.5" cy="6.5" r="2" fill="#FDE68A"/></svg>';
-const NUI=['navtop','nSpeed','nside','nDone','navbot'];
+const NUI=['navtop','nSpeed','nside','nleft','nDone','navbot'];
 const ang=(a,b,k)=>a+(((b-a+540)%360)-180)*k;
 const brgOf=(a,b)=>{const k=Math.cos(a[1]*RAD);return(Math.atan2((b[0]-a[0])*k,b[1]-a[1])/RAD+360)%360};
 function setLine(id,coords,color,w,op){
@@ -480,9 +529,9 @@ function tick(now){
   if(!N.car){const e=document.createElement('div');e.style.zIndex=10;e.innerHTML=CAR;
     N.car=new maplibregl.Marker({element:e,rotationAlignment:'map',pitchAlignment:'map'}).setLngLat([pos.lon,pos.lat]).addTo(map)}
   N.car.setLngLat([pos.lon,pos.lat]).setRotation(N.brg);
-  if(N.follow){const sp=N.sim?N.v:N.spd,zt=sp>20?15.6:sp>10?16.3:17;
+  if(N.follow){const sp=N.sim?N.v:N.spd,zb=sp>20?15.6:sp>10?16.3:17,zt=sat?Math.min(zb,16.6):zb,nu=!!N.north;
     N.cz=N.cz==null?zt:N.cz+(zt-N.cz)*Math.min(1,dt*.8);N.cb=N.cb==null?N.brg:ang(N.cb,N.brg,Math.min(1,dt*2.5));
-    map.jumpTo({center:[pos.lon,pos.lat],bearing:N.cb,pitch:55,zoom:N.cz,padding:{top:Math.round(innerHeight*.36),bottom:0,left:0,right:0}})}
+    map.jumpTo({center:[pos.lon,pos.lat],bearing:nu?0:N.cb,pitch:nu?0:(sat?42:55),zoom:N.cz,padding:{top:Math.round(innerHeight*(nu?.12:.36)),bottom:0,left:0,right:0}})}
   if(now-(N.ui||0)>250){N.ui=now;ui(pos)}}
 // bandeau, barre du bas, durées : distance restante de l'étape en cours + étapes suivantes (jamais depuis le départ)
 function ui(pos){
@@ -500,7 +549,7 @@ function ui(pos){
   $('nEta').textContent=new Date(Date.now()+totT*1000).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
   $('nRest').textContent=`${fd(totT)} · ${f1(totD/1000)} km`;
   $('nInfo').textContent=`${nx.fin?'Arrivée':'Étape '+(idx+1)+'/'+S.order.length} · ${fd(tLeg)} · ${fm(rl)}`;
-  const st=leg.steps[k].name||'';$('nStreet').textContent=st;$('nStreet').style.visibility=st?'visible':'hidden';
+  const st=leg.steps[k].name||'';$('nStreet').textContent=st;$('nStreet').style.visibility=st&&SET.street?'visible':'hidden';
   if(N.arr){$('nArr').textContent='⚑';$('nDist').textContent='Arrivé';$('nIns').textContent=nx.q}
   else{$('nArr').textContent=arrow(up.maneuver);$('nDist').textContent=fm(dm);$('nIns').textContent=up.name||fr(up)}
   $('nDone').textContent=N.arr?"✓ Valider l'arrivée":'✓ Fait';$('nDone').classList.toggle('arr',!!N.arr);
@@ -545,9 +594,36 @@ $('nDone').onclick=()=>{ // valider : l'étape suivante repart de CETTE étape, 
   loadGuide()};
 map.on('dragstart',()=>{N.follow=false});
 addEventListener('scroll',()=>scrollTo(0,0),{passive:true});
-document.addEventListener('touchmove',e=>{if(!e.target.closest('#sheet,.sg'))e.preventDefault()},{passive:false});
+document.addEventListener('touchmove',e=>{if(!e.target.closest('#sheet,.sg,#set'))e.preventDefault()},{passive:false});
 addEventListener('resize',()=>map.resize());
 if(location.hash==='#sim')map.on('click',e=>onpos({coords:{latitude:e.lngLat.lat,longitude:e.lngLat.lng}}));
+(()=>{
+ const sv=()=>{try{localStorage.setItem('om_set',JSON.stringify(SET))}catch(e){}};
+ function fill(){$('conso').value=SET.conso;$('prix').value=SET.prix;$('dwell').value=SET.dwell;
+  [['sVoice','voice'],['sNorth','north'],['sSpeed','speed'],['sStreet','street']].forEach(([i,k])=>$(i).checked=!!SET[k]);$('sSat').checked=sat;
+  document.querySelectorAll('#sApp button').forEach(b=>b.classList.toggle('on',b.dataset.sa===SET.app));
+  S.app=SET.app;N.mute=!SET.voice;N.north=!!SET.north;$('nMute').textContent=N.mute?'🔇':'🔊';$('nSpeed').style.display=SET.speed?'':'none'}
+ fill();
+ const open=()=>{$('sSat').checked=sat;$('set').classList.remove('hide')};
+ $('setb').onclick=open;$('nSet').onclick=open;$('setx').onclick=()=>$('set').classList.add('hide');
+ [['conso'],['prix'],['dwell']].forEach(([k])=>$(k).addEventListener('change',()=>{SET[k]=+$(k).value||0;sv()}));
+ $('sVoice').onchange=e=>{SET.voice=e.target.checked;N.mute=!SET.voice;$('nMute').textContent=N.mute?'🔇':'🔊';if(N.mute&&'speechSynthesis' in window)speechSynthesis.cancel();sv()};
+ $('sNorth').onchange=e=>{SET.north=N.north=e.target.checked;sv()};
+ $('sSpeed').onchange=e=>{SET.speed=e.target.checked;$('nSpeed').style.display=SET.speed?'':'none';sv()};
+ $('sStreet').onchange=e=>{SET.street=e.target.checked;sv()};
+ $('sSat').onchange=e=>{if(e.target.checked!==sat)toggleSat();SET.sat=sat;sv()};
+ document.querySelectorAll('#sApp button').forEach(b=>b.onclick=()=>{SET.app=S.app=b.dataset.sa;try{localStorage.setItem('om_app',S.app)}catch(e){}sv();fill();if(S.order.length)list()});
+ $('sReset').onclick=()=>{SET={...DEF,app:'g'};sv();if($('sSat').checked!==false&&sat)toggleSat();fill();if(S.order.length)list()};
+ // boussole
+ const cm=()=>{const b=map.getBearing();$('cmpI').style.transform='rotate('+(-b)+'deg)';$('cmp').classList.toggle('show',Math.abs(b)>1)};
+ map.on('rotate',cm);cm();
+ $('cmp').onclick=()=>{if(N.on){N.north=!N.north;N.follow=true;SET.north=N.north;sv();$('sNorth').checked=N.north}else map.easeTo({bearing:0,pitch:0,duration:500})};
+ // satellite et ouvrir dans, en navigation
+ $('nSat').onclick=toggleSat;
+ $('nOpen').onclick=()=>{const nx=S.order.find(i=>!i.done);if(!nx)return;
+  $('xg').href=navUrlA('g',nx);$('xw').href=navUrlA('w',nx);$('xa').href=navUrlA('a',nx);$('xapp').classList.toggle('hide')};
+ $('xapp').onclick=()=>$('xapp').classList.add('hide');
+})();
 (()=>{const sp=$('splash');if(matchMedia('(prefers-reduced-motion:reduce)').matches){sp.remove();return}
   const end=()=>{sp.classList.add('out');setTimeout(()=>sp.remove(),600)};setTimeout(end,3000);sp.onclick=end})();
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
