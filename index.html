@@ -146,6 +146,7 @@ input[type=range]{accent-color:var(--ac)}
 #nSpeed{border:2px solid rgba(255,255,255,.12)}
 #navtop *,#navbot *{text-shadow:none!important;filter:none!important}
 #nIns{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.15}
+@media(prefers-color-scheme:dark){.top .glass,.top .fab{background:#172135!important}}
 @media(prefers-reduced-motion:reduce){#splash{display:none}}
 @media(min-width:900px){#navtop,#navbot{left:50%;right:auto;width:440px;transform:translateX(-50%)}}
 html{background:var(--mapbg)}
@@ -193,11 +194,11 @@ html{--gap:0px}
 #splash{height:calc(100% + var(--gap))}
 body #sheet{bottom:calc(-1 * var(--gap));padding-bottom:calc(20px + env(safe-area-inset-bottom,0px) + var(--gap))}
 body #navbot{bottom:calc(-1 * var(--gap));padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var(--gap))}
-#safetop{position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--sheet);z-index:550;pointer-events:none}
+#safetop{position:fixed;top:0;left:0;right:0;height:calc(env(safe-area-inset-top,0px) + 66px);background:#0B1220;z-index:550;pointer-events:none}
 body.nav #safetop{display:none}
 body.kb #sheet{top:calc(var(--vt,0px) + env(safe-area-inset-top,0px));bottom:auto;height:calc(var(--vh,100%) - env(safe-area-inset-top,0px));max-height:none;transform:none;border-radius:0;transition:none;padding-bottom:24px}
 body.kb .top,body.kb #cmp{display:none}
-body #navtop{flex-wrap:wrap;align-items:center;gap:6px 16px;padding:calc(10px + env(safe-area-inset-top,0px)) 20px 14px;background:#0B1220}
+body #navtop{flex-wrap:wrap;align-items:center;gap:6px 16px;padding:calc(34px + env(safe-area-inset-top,0px)) 20px 14px;background:#0B1220}
 body #nArr{font-size:64px;min-width:68px;display:grid;place-items:center;color:#fff;line-height:1}
 body #nDist{font-size:42px;letter-spacing:-1.2px;line-height:1.05}
 body #navtop b#nIns{font-size:28px;line-height:1.15;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -218,7 +219,7 @@ body #nDone{bottom:calc(var(--bb,150px) - var(--gap,0px) + 14px)}
 body #nSpeed{bottom:calc(var(--bb,150px) - var(--gap,0px) + 14px)}
 body #nStreet{bottom:calc(var(--bb,150px) - var(--gap,0px) + 18px)}
 @media(min-width:900px){#sheet,#sheet.min{left:16px;right:auto;top:72px;bottom:16px;width:410px;max-height:none;border-radius:24px}#grip{display:none}.top{left:442px}}
-#navtop{top:0;left:0;right:0;border-radius:0 0 24px 24px;padding:calc(12px + env(safe-area-inset-top,0px)) 20px 16px;background:#0B1220}
+#navtop{top:0;left:0;right:0;border-radius:0 0 24px 24px;padding:calc(34px + env(safe-area-inset-top,0px)) 20px 16px;background:#0B1220}
 #nDist{font-size:32px;font-weight:700;letter-spacing:-1px;line-height:1.05}#navtop b{color:#A5B4FC;font-size:23px}
 #navbot{left:0;right:0;bottom:0;border-radius:24px 24px 0 0;padding:14px 22px calc(14px + env(safe-area-inset-bottom,0px));background:#0B1220;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 -6px 24px rgba(0,0,0,.25)}
 .eta{text-align:center}.eta b{font-size:28px;letter-spacing:-.8px;display:block;line-height:1.1}.eta span{font-size:16px;font-weight:600}.eta small{display:block;color:#94A3B8;font-size:13px;margin-top:2px}
@@ -568,7 +569,7 @@ function pin(p,txt,cls,sz){
   const pop=new maplibregl.Popup({offset:[0,-sz],closeButton:false}).setHTML(`<b>${esc(p.q)}</b><br>${esc(p.label)}`);
   M.push(new maplibregl.Marker({element:e,anchor:'bottom'}).setLngLat([p.lon,p.lat]).setPopup(pop).addTo(map))}
 function fit(){const b=new maplibregl.LngLatBounds();S.geo.coordinates.forEach(c=>b.extend(c));
-  map.fitBounds(b,{padding:innerWidth>=900?{top:60,bottom:60,left:450,right:60}:{top:90,bottom:330,left:40,right:40},duration:900,maxZoom:17,pitch:0,bearing:0})}
+  map.fitBounds(b,{padding:innerWidth>=900?{top:60,bottom:60,left:450,right:60}:{top:160,bottom:330,left:40,right:40},duration:900,maxZoom:17,pitch:0,bearing:0})}
 function draw(refit){
   M.forEach(m=>m.remove());M=[];
   try{routeLayers()}catch(e){map.once('idle',routeLayers)}
