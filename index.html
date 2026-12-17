@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>OptiMaps</title>
 <meta name="theme-color" content="#0F172A">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-v3-180.png">
@@ -107,6 +107,10 @@ html{background:var(--mapbg)}
 #sheet.shut{transform:translateY(calc(100% - 34px));overflow:hidden}
 #grip{height:34px;touch-action:none}
 #grip i{width:44px;height:5px;filter:none;background:var(--mu);opacity:.5}
+html,body{position:fixed;inset:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none;touch-action:manipulation;-webkit-text-size-adjust:100%}
+#map{position:fixed;inset:0;width:100%;height:100%;overflow:hidden}
+.maplibregl-map,.maplibregl-canvas-container{overflow:hidden}
+#navtop,#navbot,#nSpeed,#nStreet,#nside,#nDone{max-width:100vw}
 @media(min-width:900px){#sheet,#sheet.min{left:16px;right:auto;top:72px;bottom:16px;width:410px;max-height:none;border-radius:24px}#grip{display:none}.top{left:442px}}
 #navtop{top:0;left:0;right:0;border-radius:0 0 24px 24px;padding:calc(12px + env(safe-area-inset-top,0px)) 20px 16px;background:#0B1220}
 #nDist{font-size:32px;font-weight:700;letter-spacing:-1px;line-height:1.05}#navtop b{color:#A5B4FC;font-size:23px}
@@ -540,6 +544,9 @@ $('nDone').onclick=()=>{ // valider : l'étape suivante repart de CETTE étape, 
   if(S.order.every(i=>i.done)){say('Tournée terminée');stopNav();return}
   loadGuide()};
 map.on('dragstart',()=>{N.follow=false});
+addEventListener('scroll',()=>scrollTo(0,0),{passive:true});
+document.addEventListener('touchmove',e=>{if(!e.target.closest('#sheet,.sg'))e.preventDefault()},{passive:false});
+addEventListener('resize',()=>map.resize());
 if(location.hash==='#sim')map.on('click',e=>onpos({coords:{latitude:e.lngLat.lat,longitude:e.lngLat.lng}}));
 (()=>{const sp=$('splash');if(matchMedia('(prefers-reduced-motion:reduce)').matches){sp.remove();return}
   const end=()=>{sp.classList.add('out');setTimeout(()=>sp.remove(),600)};setTimeout(end,3000);sp.onclick=end})();
