@@ -100,6 +100,13 @@ body.nav #sheet,body.nav .top{display:none}
 @keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){#splash{display:none}}
 @media(min-width:900px){#navtop,#navbot{left:50%;right:auto;width:440px;transform:translateX(-50%)}}
+html{background:var(--mapbg)}
+.top .glass{background:var(--sheet);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 2px 10px rgba(15,23,42,.22)}
+#sheet{transition:max-height .28s ease,transform .3s cubic-bezier(.2,.8,.2,1);touch-action:pan-y;will-change:transform}
+#sheet.dragging{transition:none}
+#sheet.shut{transform:translateY(calc(100% - 34px));overflow:hidden}
+#grip{height:34px;touch-action:none}
+#grip i{width:44px;height:5px;filter:none;background:var(--mu);opacity:.5}
 @media(min-width:900px){#sheet,#sheet.min{left:16px;right:auto;top:72px;bottom:16px;width:410px;max-height:none;border-radius:24px}#grip{display:none}.top{left:442px}}
 #navtop{top:0;left:0;right:0;border-radius:0 0 24px 24px;padding:calc(12px + env(safe-area-inset-top,0px)) 20px 16px;background:#0B1220}
 #nDist{font-size:32px;font-weight:700;letter-spacing:-1px;line-height:1.05}#navtop b{color:#A5B4FC;font-size:23px}
@@ -141,8 +148,8 @@ body.nav #sheet,body.nav .top{display:none}
  <label class="chk"><input type="checkbox" id="ret"> Revenir au point de départ</label>
  <label>Adresses à visiter</label>
  <div id="rows"></div>
- <div class="row" style="margin-top:4px"><button class="ghost" id="addr" style="flex:1">+ Ajouter une adresse</button><button class="ghost" id="pasteb" style="flex:1">Coller une liste</button></div>
- <div id="pastebox" class="hide"><label for="adr">Une adresse par ligne. Elles sont cherchées autour de la première adresse que tu as choisie.</label>
+ <div class="row" style="margin-top:4px"><button class="ghost" id="addr" style="flex:1">+ Ajouter une adresse</button></div>
+ <div id="pastebox"><label for="adr">Ou colle ta liste : une adresse par ligne. Ajoute la commune à la fin de chaque ligne, ou choisis d'abord une adresse du secteur ci-dessus.</label>
  <textarea id="adr" placeholder="41 rue Henri Barbusse&#10;3 rue du 19 Mars 1962"></textarea>
  <label class="ghost" style="display:inline-block;margin-top:8px;cursor:pointer;color:var(--tx)">Importer un fichier<input type="file" id="file" accept=".csv,.txt" class="hide"></label></div>
  <details><summary>Véhicule et carburant</summary>
@@ -202,8 +209,20 @@ function routeLayers(){
 map.on('style.load',()=>{try{routeLayers();if(N.on&&N.guide)paintGuide()}catch(e){}});
 $('lay').onclick=()=>{sat=!sat;map.setStyle(sat?STY.sat:STY.plan)};
 $('ctr').onclick=()=>{S.geo?fit():navigator.geolocation.getCurrentPosition(p=>fly(p.coords.latitude,p.coords.longitude,15))};
-function go(v){[1,2,3].forEach(i=>$('v'+i).classList.toggle('hide',i!==v));$('sheet').classList.toggle('min',v===3);$('sheet').scrollTop=0}
-$('grip').onclick=()=>$('sheet').classList.toggle('min');
+function go(v){$('sheet').classList.remove('shut');[1,2,3].forEach(i=>$('v'+i).classList.toggle('hide',i!==v));$('sheet').classList.toggle('min',v===3);$('sheet').scrollTop=0}
+(()=>{const sh=$('sheet'),gr=$('grip');let y0=null,dy=0,st='open',pv='open';
+  const set=n=>{if(n==='shut')pv=st;st=n;sh.classList.toggle('shut',n==='shut');sh.classList.toggle('min',n==='min')};
+  const base=()=>sh.classList.contains('min')?'min':'open';
+  gr.addEventListener('pointerdown',e=>{y0=e.clientY;dy=0;gr.setPointerCapture(e.pointerId);sh.classList.add('dragging')});
+  gr.addEventListener('pointermove',e=>{if(y0==null)return;dy=e.clientY-y0;
+    const sh0=sh.classList.contains('shut')?sh.offsetHeight-34:0;sh.style.transform='translateY('+Math.max(-40,sh0+dy)+'px)'});
+  const end=()=>{if(y0==null)return;sh.classList.remove('dragging');sh.style.transform='';
+    if(Math.abs(dy)<6){set(st==='shut'?pv:st==='min'?'open':'min')}
+    else if(dy>50)set('shut');else if(dy<-50)set(st==='shut'?(pv==='shut'?'open':pv):'open');
+    y0=null};
+  gr.addEventListener('pointerup',end);gr.addEventListener('pointercancel',end);
+  window.sheetOpen=()=>{sh.classList.remove('shut')};
+})();
 
 // ---- Géocodage ----
 async function geocode(q,cp,city,ref){
@@ -250,11 +269,11 @@ function addRow(){
   const d=document.createElement('div');d.className='row';d.style.cssText='position:relative;margin-bottom:8px';
   d.innerHTML='<input placeholder="Rechercher une adresse" autocomplete="off" aria-label="Adresse à visiter"><button type="button" class="ghost" aria-label="Retirer">✕</button><div class="sg hide"></div>';
   const inp=d.querySelector('input'),o={pick:null};rows.push(o);
-  auto(inp,d.querySelector('.sg'),p=>{o.pick=p;if(p&&!S.ref)S.ref={lat:p.lat,lon:p.lon}},()=>S.ref||mc());
+  auto(inp,d.querySelector('.sg'),p=>{o.pick=p;if(p&&!S.ref)S.ref={lat:p.lat,lon:p.lon}},()=>S.ref||S.pick||mc());
   d.querySelector('button').onclick=()=>{rows.splice(rows.indexOf(o),1);d.remove();if(!rows.length)addRow()};
   $('rows').appendChild(d);return inp}
 $('addr').onclick=()=>addRow().focus();
-$('pasteb').onclick=()=>$('pastebox').classList.toggle('hide');
+
 document.addEventListener('click',e=>{if(!e.target.closest('.sg,input'))document.querySelectorAll('.sg').forEach(x=>x.classList.add('hide'))});
 addRow();
 $('file').onchange=async e=>{const t=await e.target.files[0].text();
@@ -272,7 +291,7 @@ $('verif').onclick=async()=>{
   if(picked.length+qs.length>99)return alert('Maximum 99 adresses avec le serveur de routage de démonstration.');
   $('verif').disabled=true;$('verif').textContent='Analyse des adresses…';
   S.start={...S.pick};S.sec=picked[0]||null;S.items=picked;
-  for(const q of qs)S.items.push({q,...await geocode(q,S.sec?S.sec.postcode:'',S.sec?S.sec.city:'',S.ref),valid:false});
+  for(const q of qs)S.items.push({q,...await geocode(q,S.sec?S.sec.postcode:'',S.sec?S.sec.city:'',S.ref||S.pick),valid:false});
   const cn=S.items.filter(x=>x.city).reduce((a,x)=>(a[x.city]=(a[x.city]||0)+1,a),{}),top=Object.entries(cn).sort((a,b)=>b[1]-a[1])[0];
   if(top)S.items.forEach(x=>{if(x.city&&x.city!==top[0]&&x.status==='ok'){x.status='warn';x.msg='commune différente du reste : '+x.city}});
   S.dup=raw.length-qs.length;
