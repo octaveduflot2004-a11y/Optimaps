@@ -138,6 +138,15 @@ input.sw:checked{background:var(--mint)}
 input.sw::after{content:'';position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:left .2s;box-shadow:0 1px 3px #0004}
 input.sw:checked::after{left:23px}
 #set .seg{margin:0;min-width:190px}
+html{--gap:0px}
+#map{height:calc(100% + var(--gap))}
+#splash{height:calc(100% + var(--gap))}
+body #sheet{bottom:calc(-1 * var(--gap));padding-bottom:calc(20px + env(safe-area-inset-bottom,0px) + var(--gap))}
+body #navbot{bottom:calc(-1 * var(--gap));padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + var(--gap))}
+#safetop{position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--sheet);z-index:550;pointer-events:none}
+body.nav #safetop{display:none}
+body.kb #sheet{top:calc(var(--vt,0px) + env(safe-area-inset-top,0px));bottom:auto;height:calc(var(--vh,100%) - env(safe-area-inset-top,0px));max-height:none;transform:none;border-radius:0;transition:none;padding-bottom:24px}
+body.kb .top,body.kb #cmp{display:none}
 @media(min-width:900px){#sheet,#sheet.min{left:16px;right:auto;top:72px;bottom:16px;width:410px;max-height:none;border-radius:24px}#grip{display:none}.top{left:442px}}
 #navtop{top:0;left:0;right:0;border-radius:0 0 24px 24px;padding:calc(12px + env(safe-area-inset-top,0px)) 20px 16px;background:#0B1220}
 #nDist{font-size:32px;font-weight:700;letter-spacing:-1px;line-height:1.05}#navtop b{color:#A5B4FC;font-size:23px}
@@ -159,6 +168,7 @@ input.sw:checked::after{left:23px}
 </head>
 <body>
 <div id="map"></div>
+<div id="safetop"></div>
 <div id="set" class="hide"><div class="sh"><h1>Paramètres</h1><button class="x" id="setx" aria-label="Fermer">✕</button></div>
 <div class="sec">Navigation</div><div class="cd">
  <div class="rw"><span>Application externe<small>Mise en avant pour « Ouvrir dans »</small></span><div class="seg" id="sApp"><button data-sa="g">Google</button><button data-sa="w">Waze</button><button data-sa="a">Plans</button></div></div>
@@ -233,6 +243,10 @@ input.sw:checked::after{left:23px}
 <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script>
 const $=i=>document.getElementById(i);
+function fitGap(){const st=navigator.standalone||matchMedia('(display-mode: standalone)').matches;let g=0;
+  if(st&&innerHeight>innerWidth)g=Math.max(0,Math.round(screen.height-innerHeight));if(g>120)g=0;
+  document.documentElement.style.setProperty('--gap',g+'px')}
+fitGap();addEventListener('resize',fitGap);addEventListener('orientationchange',()=>setTimeout(fitGap,300));
 const norm=s=>(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
 const OSRM='https://router.project-osrm.org';
 const esc=s=>(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -593,7 +607,7 @@ $('nDone').onclick=()=>{ // valider : l'étape suivante repart de CETTE étape, 
   if(S.order.every(i=>i.done)){say('Tournée terminée');stopNav();return}
   loadGuide()};
 map.on('dragstart',()=>{N.follow=false});
-addEventListener('scroll',()=>scrollTo(0,0),{passive:true});
+addEventListener('scroll',()=>{if(!document.body.classList.contains('kb'))scrollTo(0,0)},{passive:true});
 document.addEventListener('touchmove',e=>{if(!e.target.closest('#sheet,.sg,#set'))e.preventDefault()},{passive:false});
 addEventListener('resize',()=>map.resize());
 if(location.hash==='#sim')map.on('click',e=>onpos({coords:{latitude:e.lngLat.lat,longitude:e.lngLat.lng}}));
@@ -623,6 +637,16 @@ if(location.hash==='#sim')map.on('click',e=>onpos({coords:{latitude:e.lngLat.lat
  $('nOpen').onclick=()=>{const nx=S.order.find(i=>!i.done);if(!nx)return;
   $('xg').href=navUrlA('g',nx);$('xw').href=navUrlA('w',nx);$('xa').href=navUrlA('a',nx);$('xapp').classList.toggle('hide')};
  $('xapp').onclick=()=>$('xapp').classList.add('hide');
+})();
+(()=>{const vv=window.visualViewport;if(!vv)return;const root=document.documentElement;
+ const isEd=el=>el&&/^(INPUT|TEXTAREA)$/.test(el.tagName)&&!!el.closest('#sheet');
+ const upd=()=>{const open=innerHeight-vv.height>120&&isEd(document.activeElement);
+  document.body.classList.toggle('kb',open);
+  if(open){root.style.setProperty('--vt',vv.offsetTop+'px');root.style.setProperty('--vh',vv.height+'px')}};
+ vv.addEventListener('resize',upd);vv.addEventListener('scroll',upd);
+ document.addEventListener('focusin',e=>{if(!isEd(e.target))return;
+  [60,350,700].forEach(t=>setTimeout(()=>{upd();if(document.activeElement===e.target&&t>=350)e.target.scrollIntoView({block:'center',behavior:'smooth'})},t))});
+ document.addEventListener('focusout',()=>setTimeout(()=>{if(!isEd(document.activeElement))document.body.classList.remove('kb')},120));
 })();
 (()=>{const sp=$('splash');if(matchMedia('(prefers-reduced-motion:reduce)').matches){sp.remove();return}
   const end=()=>{sp.classList.add('out');setTimeout(()=>sp.remove(),600)};setTimeout(end,3000);sp.onclick=end})();
