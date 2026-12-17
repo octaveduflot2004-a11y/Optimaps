@@ -68,6 +68,10 @@ html{background:var(--mapbg)}#map{background:var(--mapbg)}
 .sd{width:18px;height:18px;border-radius:50%;background:#6366F1;border:3px solid #fff;box-shadow:0 2px 8px #0006}
 .cr{font-size:11px;color:var(--mu);text-align:center;margin:12px 0 0}
 .maplibregl-popup-content{border-radius:12px;padding:10px 14px;font:500 13px Inter,sans-serif;color:#0F172A}
+#navtop{display:flex;align-items:center;gap:14px}
+#nArr{font-size:44px;line-height:1;color:#A5B4FC;font-weight:700;min-width:44px;text-align:center}
+#nInfo{display:block;line-height:1.5}#nInfo b{color:var(--tx)}
+.car{filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}
 #navtop{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:10px;right:10px;z-index:700;background:var(--ink);color:#fff;border-radius:20px;padding:14px 18px;box-shadow:0 8px 30px rgba(15,23,42,.4)}
 #navtop b{font-size:23px;display:block;letter-spacing:-.4px;line-height:1.2}#navtop small{color:#A5B4FC;font-size:16px;font-weight:600}
 #navbot{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:700;border-radius:22px;padding:14px 16px}
@@ -125,7 +129,8 @@ body.nav #sheet,body.nav .top{display:none}
  <label class="ghost" style="display:inline-block;margin-top:8px;cursor:pointer;color:var(--tx)">Importer un fichier<input type="file" id="file" accept=".csv,.txt" class="hide"></label></div>
  <details><summary>Véhicule et carburant</summary>
   <div class="two"><div><label for="conso">Conso (L/100 km)</label><input id="conso" type="number" value="6.5" step=".1"></div>
-  <div><label for="prix">Prix (€/L)</label><input id="prix" type="number" value="1.80" step=".01"></div></div></details>
+  <div><label for="prix">Prix (€/L)</label><input id="prix" type="number" value="1.80" step=".01"></div></div>
+  <label for="dwell">Temps passé à chaque adresse (min)</label><input id="dwell" type="number" value="5" min="0"></details>
  <button class="cta" id="verif">Vérifier les adresses</button>
  <p class="cr">Carte © OpenStreetMap contributors · OpenFreeMap · Esri (satellite)</p>
 </div>
@@ -148,7 +153,7 @@ body.nav #sheet,body.nav .top{display:none}
 </div>
 </div>
 
-<div id="navtop" class="hide"><b id="nIns"></b><small id="nDist"></small></div>
+<div id="navtop" class="hide"><span id="nArr">↑</span><div><b id="nIns"></b><small id="nDist"></small></div></div>
 <div id="navbot" class="glass hide">
  <div class="row"><div style="flex:1;min-width:0"><div id="nAdr" style="font-weight:600;font-size:16px"></div><small id="nInfo" style="color:var(--mu)"></small></div><button class="ghost" id="nMute" aria-label="Activer ou couper la voix">🔊</button></div>
  <div class="row" style="margin-top:12px"><button class="ghost" id="nQuit">Quitter</button><button class="ghost" id="nCtr" aria-label="Recentrer">📍</button><button class="cta ok" id="nDone" style="flex:1;height:50px">Fait ✓</button></div>
@@ -174,8 +179,8 @@ function routeLayers(){
   if(map.getSource('route')){map.getSource('route').setData(d);return}
   map.addSource('route',{type:'geojson',data:d});const l={'line-cap':'round','line-join':'round'};
   map.addLayer({id:'rc',type:'line',source:'route',layout:l,paint:{'line-color':'#ffffff','line-width':10}});
-  map.addLayer({id:'rl',type:'line',source:'route',layout:l,paint:{'line-color':'#6366F1','line-width':6}})}
-map.on('style.load',()=>{try{routeLayers()}catch(e){}});
+  map.addLayer({id:'rl',type:'line',source:'route',layout:l,paint:{'line-color':'#6366F1','line-width':6}});if(N.on)['rc','rl'].forEach(x=>map.setLayoutProperty(x,'visibility','none'))}
+map.on('style.load',()=>{try{routeLayers();if(N.on&&N.guide)paintGuide()}catch(e){}});
 $('lay').onclick=()=>{sat=!sat;map.setStyle(sat?STY.sat:STY.plan)};
 $('ctr').onclick=()=>{S.geo?fit():navigator.geolocation.getCurrentPosition(p=>fly(p.coords.latitude,p.coords.longitude,15))};
 function go(v){[1,2,3].forEach(i=>$('v'+i).classList.toggle('hide',i!==v));$('sheet').classList.toggle('min',v===3);$('sheet').scrollTop=0}
@@ -306,7 +311,7 @@ const navUrl=p=>S.app==='w'?`https://waze.com/ul?ll=${p.lat},${p.lon}&navigate=y
 function show(){
   go(3);const t=S.tot,km=t.dist/1000,ini=t.initD/1000,sav=Math.max(0,ini-km),conso=+$('conso').value||0,prix=+$('prix').value||0;
   $('sum').innerHTML=`${f1(km)} <span>km · ${Math.round(t.dur/60)} min</span>`;
-  $('sub').textContent=`${f1((t.dist-t.legs[0])/1000)} km dans le secteur · ${f1(t.legs[0]/1000)} km pour y aller`;
+  $('sub').textContent=`${f1((t.dist-t.legs[0])/1000)} km dans le secteur · ${f1(t.legs[0]/1000)} km pour y aller · ${Math.round((t.dur+(+$('dwell').value||0)*60*S.order.length)/60)} min au total (${+$('dwell').value||0} min par adresse)`;
   $('pills').innerHTML=t.partial?'<span class="pill">Trajet restant recalculé</span>':
    `<span class="pill g">−${f1(sav)} km (${ini?Math.round(sav/ini*100):0} %)</span> <span class="pill">≈ ${f1(sav*conso/100*prix)} € économisés</span> <span class="pill">≈ ${f1(sav*conso/100*2.3)} kg CO₂ évités</span>`;
   $('note').textContent='Économies = ordre saisi comparé à l\'ordre optimisé. Carburant et CO₂ estimés (2,3 kg CO₂/L). Distances OSRM, sans trafic en temps réel. Ordre calculé par heuristique : très bon, sans garantie d\'optimum absolu. Carte © OpenStreetMap contributors, OpenFreeMap.';
@@ -355,52 +360,98 @@ function fr(s){const m=s.maneuver,n=s.name?' sur '+s.name:'',d=DIR[m.modifier]||
   if(m.type==='continue'||m.type==='new name'||m.modifier==='straight')return 'Continuez tout droit'+n;
   return d?'Tournez '+d+n:'Continuez'+n}
 function say(t){if(N.mute||!('speechSynthesis' in window))return;const u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';speechSynthesis.cancel();speechSynthesis.speak(u)}
+const ARR={left:'↰','slight left':'↖','sharp left':'↲',right:'↱','slight right':'↗','sharp right':'↳',straight:'↑',uturn:'↶'};
+const arrow=m=>m.type==='arrive'?'⚑':/roundabout|rotary/.test(m.type)?'⟳':ARR[m.modifier]||'↑';
+const fd=s=>{const m=Math.max(1,Math.round(s/60));return m>=60?Math.floor(m/60)+' h '+String(m%60).padStart(2,'0'):m+' min'};
+const CAR='<svg class="car" width="30" height="48" viewBox="0 0 30 48"><rect x="3" y="2" width="24" height="44" rx="11" fill="#6366F1" stroke="#fff" stroke-width="3"/><rect x="8" y="12" width="14" height="10" rx="4" fill="#0F172A" opacity=".85"/><rect x="9" y="31" width="12" height="6" rx="3" fill="#0F172A" opacity=".5"/></svg>';
+function setLine(id,coords,color,w,op){
+  const d={type:'Feature',geometry:{type:'LineString',coordinates:coords.length>1?coords:[[0,0],[0,0]]}};
+  if(map.getSource(id)){map.getSource(id).setData(d);return}
+  map.addSource(id,{type:'geojson',data:d});const ly={'line-cap':'round','line-join':'round'};
+  map.addLayer({id:id+'c',type:'line',source:id,layout:ly,paint:{'line-color':'#fff','line-width':w+4,'line-opacity':op}});
+  map.addLayer({id,type:'line',source:id,layout:ly,paint:{'line-color':color,'line-width':w,'line-opacity':op}})}
+function paintGuide(){const g=N.guide;if(!g)return;
+  setLine('gfut',g.legs.slice(1).flatMap(l=>l.coords),'#6366F1',6,.35);setLine('gcur',N.rem||g.legs[0].coords,'#6366F1',7,1)}
+function snap(p,cs){ // projette la position GPS sur le tracé
+  let b={d:1e9,i:0,pt:[p.lon,p.lat],brg:0};const k=Math.cos(p.lat*RAD);
+  for(let i=0;i<cs.length-1;i++){const a=cs[i],c=cs[i+1],ax=(a[0]-p.lon)*k,ay=a[1]-p.lat,dx=(c[0]-a[0])*k,dy=c[1]-a[1],l=dx*dx+dy*dy;
+    let t=l?-(ax*dx+ay*dy)/l:0;t=Math.max(0,Math.min(1,t));
+    const px=ax+t*dx,py=ay+t*dy,d=Math.hypot(px,py)*111320;
+    if(d<b.d)b={d,i,pt:[p.lon+px/k,p.lat+py],brg:(Math.atan2(dx,dy)/RAD+360)%360}}
+  return b}
+function moveCar(pos,brg){ // déplacement fluide de la voiture
+  if(!N.car){const e=document.createElement('div');e.style.zIndex=10;e.innerHTML=CAR;
+    N.car=new maplibregl.Marker({element:e,rotationAlignment:'map',pitchAlignment:'map'}).setLngLat([pos.lon,pos.lat]).addTo(map);N.cp={...pos};N.cb=brg}
+  const from={...N.cp},fb=N.cb,t0=performance.now();cancelAnimationFrame(N.raf);
+  const step=t=>{const k=Math.min(1,(t-t0)/900),e=k*(2-k),b=fb+(((brg-fb+540)%360)-180)*e;
+    const lat=from.lat+(pos.lat-from.lat)*e,lon=from.lon+(pos.lon-from.lon)*e;
+    N.car.setLngLat([lon,lat]).setRotation(b);N.cp={lat,lon};N.cb=(b+360)%360;if(k<1)N.raf=requestAnimationFrame(step)};
+  N.raf=requestAnimationFrame(step)}
 async function loadGuide(){
-  const nx=S.order.find(i=>!i.done);if(!nx||!N.pos)return;N.lt=Date.now();N.last='';
-  try{const r=await(await fetch(`${OSRM}/route/v1/driving/${N.pos.lon},${N.pos.lat};${nx.lon},${nx.lat}?overview=false&steps=true&geometries=geojson`)).json();
-    if(r.code!=='Ok')throw 0;const R=r.routes[0];N.guide={t:nx,dist:R.distance,dur:R.duration,steps:R.legs[0].steps}}
-  catch(e){N.guide=null}
+  const rest=S.order.filter(i=>!i.done);if(!rest.length||!N.pos)return;N.lt=Date.now();N.last='';
+  try{const cs=[N.pos,...rest].map(q=>q.lon+','+q.lat).join(';');
+    const r=await(await fetch(`${OSRM}/route/v1/driving/${cs}?overview=false&steps=true&geometries=geojson`)).json();
+    if(r.code!=='Ok')throw 0;
+    N.guide={t:rest[0],legs:r.routes[0].legs.map(l=>({dist:l.distance,dur:l.duration,steps:l.steps,coords:l.steps.flatMap(s=>s.geometry.coordinates)}))};
+    N.rem=null;try{paintGuide()}catch(e){}
+  }catch(e){N.guide=null}
   upd()}
 function upd(){
-  if(!N.on)return;const nx=S.order.find(i=>!i.done);
-  if(!nx){$('nIns').textContent='Tournée terminée';$('nDist').textContent='';return}
+  if(!N.on)return;
+  const rest=S.order.filter(i=>!i.done),nx=rest[0];
+  if(!nx){$('nArr').textContent='✓';$('nIns').textContent='Tournée terminée';$('nDist').textContent='';return}
   const idx=S.order.indexOf(nx),p=N.pos;$('nAdr').textContent=nx.q;
-  if(!p){$('nIns').textContent='Recherche du signal GPS…';$('nDist').textContent='';return}
+  if(!p){$('nArr').textContent='⌖';$('nIns').textContent='Recherche du signal GPS…';$('nDist').textContent='';return}
+  const dw=(+$('dwell').value||0)*60;
   if(hav(p.lat,p.lon,nx.lat,nx.lon)<40){
-    $('nIns').textContent='Vous êtes arrivé';$('nDist').textContent=nx.q;$('nInfo').textContent='Valide l\'étape pour continuer';
+    $('nArr').textContent='⚑';$('nIns').textContent='Vous êtes arrivé';$('nDist').textContent=nx.q;
+    $('nInfo').innerHTML=`<b>Étape ${idx+1}/${S.order.length}</b> · valide pour passer à la suivante`;$('nDone').textContent='Valider ✓';
     if(!N.arr){N.arr=true;navigator.vibrate&&navigator.vibrate(200);say('Vous êtes arrivé')}return}
-  N.arr=false;const g=N.guide;
-  if(!g||g.t!==nx){if(Date.now()-N.lt>3000)loadGuide();$('nIns').textContent='Calcul de l\'itinéraire…';$('nDist').textContent='';return}
+  N.arr=false;$('nDone').textContent='Fait ✓';
+  const g=N.guide;
+  if(!g||g.t!==nx){if(Date.now()-N.lt>3000)loadGuide();$('nArr').textContent='⌖';$('nIns').textContent='Calcul de l\'itinéraire…';$('nDist').textContent='';return}
+  const leg=g.legs[0],sn=snap(p,leg.coords),on=sn.d<35;
+  const pos=on?{lon:sn.pt[0],lat:sn.pt[1]}:p,brg=on?sn.brg:(N.hd??N.cb??0);
+  if(sn.d>60&&Date.now()-N.lt>8000)loadGuide();
+  N.rem=[sn.pt,...leg.coords.slice(sn.i+1)];
   let k=0,best=1e9;
-  g.steps.forEach((s,i)=>{for(const c of s.geometry.coordinates){const dd=hav(p.lat,p.lon,c[1],c[0]);if(dd<best){best=dd;k=i}}});
-  if(best>80&&Date.now()-N.lt>15000)loadGuide();
-  const up=g.steps[Math.min(k+1,g.steps.length-1)],dm=hav(p.lat,p.lon,up.maneuver.location[1],up.maneuver.location[0]);
-  const rem=dm+g.steps.slice(k+1).reduce((a,s)=>a+s.distance,0),txt=fr(up);
-  $('nIns').textContent=txt;$('nDist').textContent='dans '+fm(dm);
-  $('nInfo').textContent=`Étape ${idx+1}/${S.order.length} · ${fm(rem)} · ${Math.max(1,Math.round(g.dur*rem/Math.max(g.dist,1)/60))} min`;
-  const key=k+'|'+(dm<300);
-  if(key!==N.last&&dm<300){N.last=key;say('Dans '+fm(dm).replace(',',' virgule ')+', '+txt)}}
+  leg.steps.forEach((s,i)=>{for(const c of s.geometry.coordinates){const d=hav(pos.lat,pos.lon,c[1],c[0]);if(d<best){best=d;k=i}}});
+  const up=leg.steps[Math.min(k+1,leg.steps.length-1)],dm=hav(pos.lat,pos.lon,up.maneuver.location[1],up.maneuver.location[0]);
+  const remLeg=dm+leg.steps.slice(k+1).reduce((a,s)=>a+s.distance,0),tLeg=leg.dur*remLeg/Math.max(leg.dist,1);
+  const fut=g.legs.slice(1),totD=remLeg+fut.reduce((a,l)=>a+l.dist,0),totT=tLeg+fut.reduce((a,l)=>a+l.dur,0)+dw*rest.length;
+  const eta=new Date(Date.now()+totT*1000).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+  $('nArr').textContent=arrow(up.maneuver);$('nIns').textContent=fr(up);$('nDist').textContent='dans '+fm(dm);
+  $('nInfo').innerHTML=`<b>Étape ${idx+1}/${S.order.length}</b> · ${fd(tLeg)} · ${fm(remLeg)}<br>Reste ${fd(totT)} · ${f1(totD/1000)} km · arrivée ${eta}`;
+  moveCar(pos,brg);try{setLine('gcur',N.rem,'#6366F1',7,1)}catch(e){}
+  if(N.follow){const z=(N.spd||0)>20?15.5:(N.spd||0)>10?16:17;map.easeTo({center:[pos.lon,pos.lat],zoom:z,bearing:brg,pitch:55,offset:[0,120],duration:900})}
+  const key=k+'|'+(dm<300);if(key!==N.last&&dm<300){N.last=key;say('Dans '+fm(dm).replace(',',' virgule ')+', '+fr(up))}}
 function onpos(p){
-  const c=p.coords;N.pos={lat:c.latitude,lon:c.longitude};
-  if(!N.me){const e=document.createElement('div');e.innerHTML='<div class="me"></div>';N.me=new maplibregl.Marker({element:e}).setLngLat([N.pos.lon,N.pos.lat]).addTo(map)}
-  else N.me.setLngLat([N.pos.lon,N.pos.lat]);
-  if(N.on&&N.follow){const hd=(typeof c.heading==='number'&&!isNaN(c.heading)&&(c.speed||0)>1)?c.heading:map.getBearing();
-    map.easeTo({center:[N.pos.lon,N.pos.lat],zoom:Math.max(map.getZoom(),16),bearing:hd,pitch:55,offset:[0,110],duration:900})}
+  const c=p.coords;N.pos={lat:c.latitude,lon:c.longitude};N.spd=c.speed||0;
+  if(typeof c.heading==='number'&&!isNaN(c.heading)&&(c.speed||0)>1)N.hd=c.heading;
+  if(!N.on){
+    if(!N.me){const e=document.createElement('div');e.innerHTML='<div class="me"></div>';N.me=new maplibregl.Marker({element:e}).setLngLat([N.pos.lon,N.pos.lat]).addTo(map)}
+    else N.me.setLngLat([N.pos.lon,N.pos.lat])}
   upd()}
 async function startNav(){
   if(!navigator.geolocation)return alert('Géolocalisation indisponible sur cet appareil.');
-  N.on=true;N.follow=true;N.arr=false;N.guide=null;document.body.classList.add('nav');
+  N.on=true;N.follow=true;N.arr=false;N.guide=null;N.lt=0;document.body.classList.add('nav');
+  ['rc','rl'].forEach(l=>map.getLayer(l)&&map.setLayoutProperty(l,'visibility','none'));
+  if(N.me)N.me.getElement().style.display='none';
   $('navtop').classList.remove('hide');$('navbot').classList.remove('hide');
   N.wid=navigator.geolocation.watchPosition(onpos,()=>{$('nIns').textContent='GPS indisponible';$('nDist').textContent='Autorise la localisation pour ce site'},{enableHighAccuracy:true,maximumAge:2000});
   try{N.wl=await navigator.wakeLock.request('screen')}catch(e){}
   upd()}
 function stopNav(){
-  N.on=false;navigator.geolocation.clearWatch(N.wid);if(N.wl)N.wl.release().catch(()=>{});
+  N.on=false;navigator.geolocation.clearWatch(N.wid);if(N.wl)N.wl.release().catch(()=>{});cancelAnimationFrame(N.raf);
+  if(N.car){N.car.remove();N.car=null}
+  ['gcur','gfut'].forEach(id=>{[id+'c',id].forEach(l=>map.getLayer(l)&&map.removeLayer(l));map.getSource(id)&&map.removeSource(id)});
+  N.guide=null;N.rem=null;if(N.me)N.me.getElement().style.display='';
+  ['rc','rl'].forEach(l=>map.getLayer(l)&&map.setLayoutProperty(l,'visibility','visible'));
   document.body.classList.remove('nav');$('navtop').classList.add('hide');$('navbot').classList.add('hide');
   if('speechSynthesis' in window)speechSynthesis.cancel();list();draw(true)}
 $('nQuit').onclick=stopNav;
 $('nMute').onclick=()=>{N.mute=!N.mute;$('nMute').textContent=N.mute?'🔇':'🔊';if('speechSynthesis' in window)speechSynthesis.cancel()};
-$('nCtr').onclick=()=>{N.follow=true;if(N.pos)fly(N.pos.lat,N.pos.lon,17)};
+$('nCtr').onclick=()=>{N.follow=true;upd()};
 $('nDone').onclick=()=>{
   const nx=S.order.find(i=>!i.done);if(!nx)return stopNav();
   nx.done=true;N.guide=null;N.arr=false;list();draw(false);
