@@ -4,7 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>OptiMaps</title>
-<meta name="theme-color" content="#0B1220">
+<meta name="theme-color" content="#0B1220"><script>(function(){var t='dark',a='blue',A={blue:['#6366F1','#4F46E5','#A5B4FC'],red:['#EF4444','#DC2626','#FCA5A5'],pink:['#EC4899','#DB2777','#F9A8D4'],green:['#22C55E','#16A34A','#86EFAC']};
+try{var q=JSON.parse(localStorage.getItem('om_set')||'{}');if(q.theme)t=q.theme;if(q.acc&&A[q.acc])a=q.acc}catch(e){}
+if(t==='auto')t=matchMedia('(prefers-color-scheme:light)').matches?'light':'dark';
+var r=document.documentElement;r.dataset.theme=t;r.dataset.acc=a;r.style.setProperty('--ac',A[a][0]);r.style.setProperty('--ac2',A[a][1]);r.style.setProperty('--ac3',A[a][2]);
+var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='dark'?'#0B1220':'#FFFFFF'})()</script>
+
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-v3-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="OptiMaps">
@@ -12,8 +17,8 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#0F172A;--ac:#6366F1;--ac2:#4F46E5;--mint:#10B981;--wa:#F59E0B;--er:#E11D48;--sf:rgba(255,255,255,.88);--tx:#0F172A;--mu:#64748B;--ln:rgba(15,23,42,.08);--fl:#F1F5F9}
-@media(prefers-color-scheme:dark){:root{--sf:rgba(15,23,42,.9);--tx:#F1F5F9;--mu:#94A3B8;--ln:rgba(255,255,255,.1);--fl:rgba(255,255,255,.07)}}
+:root{--ink:#0F172A;--ac:#6366F1;--ac2:#4F46E5;--ac3:#A5B4FC;--mint:#10B981;--wa:#F59E0B;--er:#E11D48;--sf:rgba(255,255,255,.88);--tx:#0F172A;--mu:#64748B;--ln:rgba(15,23,42,.08);--fl:#F1F5F9}
+html[data-theme=dark]{--sf:rgba(15,23,42,.9);--tx:#F1F5F9;--mu:#94A3B8;--ln:rgba(255,255,255,.1);--fl:rgba(255,255,255,.07)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0}
 body{font:15px/1.4 Inter,system-ui,sans-serif;color:var(--tx);overflow:hidden}
@@ -60,24 +65,24 @@ details summary{cursor:pointer;color:var(--ac);font-weight:600;margin-top:14px}
 .pin{width:30px;height:30px;border-radius:50% 50% 50% 4px;transform:rotate(-45deg);background:var(--ink);border:2px solid #fff;box-shadow:0 2px 8px #0005;display:grid;place-items:center}
 .pin b{transform:rotate(45deg);color:#fff;font:700 12px Inter}
 .pin.nx{background:var(--ac);width:38px;height:38px}.pin.dn{background:var(--mint)}.pin.st{background:#fff}.pin.st b{color:var(--ink)}
-@media(prefers-color-scheme:dark){:root{--sheet:#0B1220;--mapbg:#0B1220}}
+html[data-theme=dark]{--sheet:#0B1220;--mapbg:#0B1220}
 :root{--sheet:#fff;--mapbg:#F2F3F0}
-@media(prefers-color-scheme:dark){:root{--sheet:#0B1220;--mapbg:#0B1220}}
+html[data-theme=dark]{--sheet:#0B1220;--mapbg:#0B1220}
 html{background:var(--mapbg)}#map{background:var(--mapbg)}
 #sheet.glass{background:var(--sheet);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 -8px 32px rgba(15,23,42,.16)}
-.sd{width:18px;height:18px;border-radius:50%;background:#6366F1;border:3px solid #fff;box-shadow:0 2px 8px #0006}
+.sd{width:18px;height:18px;border-radius:50%;background:var(--ac);border:3px solid #fff;box-shadow:0 2px 8px #0006}
 .cr{font-size:11px;color:var(--mu);text-align:center;margin:12px 0 0}
 .maplibregl-popup-content{border-radius:12px;padding:10px 14px;font:500 13px Inter,sans-serif;color:#0F172A}
 #navtop{display:flex;align-items:center;gap:14px}
-#nArr{font-size:44px;line-height:1;color:#A5B4FC;font-weight:700;min-width:44px;text-align:center}
+#nArr{font-size:44px;line-height:1;color:var(--ac3);font-weight:700;min-width:44px;text-align:center}
 #nInfo{display:none!important}#nInfo b{color:var(--tx)}
 .car{filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}
 #navtop{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:10px;right:10px;z-index:700;background:var(--ink);color:#fff;border-radius:20px;padding:14px 18px;box-shadow:0 8px 30px rgba(15,23,42,.4)}
-#navtop b{font-size:23px;display:block;letter-spacing:-.4px;line-height:1.2}#navtop small{color:#A5B4FC;font-size:16px;font-weight:600}
+#navtop b{font-size:23px;display:block;letter-spacing:-.4px;line-height:1.2}#navtop small{color:var(--ac3);font-size:16px;font-weight:600}
 #navbot{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:700;border-radius:22px;padding:14px 16px}
 body.nav #sheet,body.nav .top{display:none}
-.me{width:20px;height:20px;border-radius:50%;background:var(--ac);border:3px solid #fff;box-shadow:0 0 0 9px rgba(99,102,241,.25)}
-:root{--pop:#fff}@media(prefers-color-scheme:dark){:root{--pop:#1E293B}}
+.me{width:20px;height:20px;border-radius:50%;background:var(--ac);border:3px solid #fff;box-shadow:0 0 0 9px color-mix(in srgb,var(--ac) 25%,transparent)}
+:root{--pop:#fff}html[data-theme=dark]{--pop:#1E293B}
 .sg{position:absolute;top:100%;left:0;right:0;margin-top:6px;background:var(--pop);border-radius:14px;box-shadow:0 10px 30px rgba(15,23,42,.3);overflow:hidden;z-index:5}
 .sg button{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--ln);padding:12px 14px;color:var(--tx);font:500 14px Inter,sans-serif;border-radius:0}
 .sg button:first-child{border-top:0}.sg small{display:block;color:var(--mu);font-weight:400;font-size:12px}
@@ -135,7 +140,7 @@ input[type=range]{accent-color:var(--ac)}
 #subs h1{margin:0;font-size:30px;letter-spacing:-.6px}#subs .sb0 p{color:var(--mu);margin:6px 0 0}
 #subs .tag{background:var(--mint);color:#fff;border-radius:99px;padding:1px 7px;font-size:11px;margin-left:4px}
 .pl{position:relative;background:var(--fl);border-radius:20px;padding:16px;margin-top:12px;border:2px solid transparent}
-.pl.hi{border-color:var(--ac);background:rgba(99,102,241,.08)}
+.pl.hi{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 8%,transparent)}
 .pl .bd{position:absolute;top:-11px;right:16px;background:var(--ac);color:#fff;font-size:11px;font-weight:700;padding:3px 10px;border-radius:99px}
 .pl .ph{display:flex;justify-content:space-between;align-items:baseline}.pl .ph b{font-size:20px}.pl .ph span{font-size:22px;font-weight:800}.pl .ph small{display:inline;font-size:13px;font-weight:500}
 .pl .pn{margin:2px 0 0}
@@ -146,9 +151,23 @@ input[type=range]{accent-color:var(--ac)}
 #nSpeed{border:2px solid rgba(255,255,255,.12)}
 #navtop *,#navbot *{text-shadow:none!important;filter:none!important}
 #nIns{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.15}
-@media(prefers-color-scheme:dark){.top .glass,.top .fab{background:#172135!important}}
-#nCtr.off{background:#6366F1!important;color:#fff!important;animation:ctr 1.6s ease-in-out infinite}
+html[data-theme=dark] .top .glass,html[data-theme=dark] .top .fab{background:#172135!important}
+#nCtr.off{background:var(--ac)!important;color:#fff!important;animation:ctr 1.6s ease-in-out infinite}
 @keyframes ctr{50%{transform:scale(1.08)}}
+html[data-theme=dark]{color-scheme:dark}html[data-theme=light]{color-scheme:light}html{background:var(--sheet)!important}
+.sw3{display:flex;gap:12px;margin:14px 0}
+.thc{flex:1;border:2px solid var(--ln);border-radius:20px;padding:10px 10px 12px;background:var(--fl);color:var(--tx);font:600 14px Inter,sans-serif;cursor:pointer;text-align:center}
+.thc.on{border-color:var(--ac)}
+.thc .pv{height:92px;border-radius:12px;margin-bottom:8px;position:relative;overflow:hidden;display:block}
+.thc .pv i{position:absolute;left:8px;right:8px;bottom:0;height:42px;border-radius:10px 10px 0 0}
+.thc .pv u{position:absolute;left:14px;top:12px;width:44px;height:7px;border-radius:4px}
+.thc .pv s{position:absolute;right:14px;top:36px;width:7px;height:34px;border-radius:4px;transform:rotate(25deg)}
+.pvd{background:#0C0C0C}.pvd i{background:#0B1220}.pvd u{background:#334155}.pvd s{background:var(--ac)}
+.pvl{background:#E8EAE6}.pvl i{background:#fff}.pvl u{background:#CBD5E1}.pvl s{background:var(--ac)}
+.accs{display:flex;justify-content:space-between;margin:16px 0 8px}
+.acb{background:none;border:0;color:var(--tx);font:600 13px Inter,sans-serif;display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;flex:1}
+.acb b{width:46px;height:46px;border-radius:50%;display:block;box-shadow:inset 0 0 0 3px var(--sheet),0 0 0 2px transparent;transition:box-shadow .15s}
+.acb.on b{box-shadow:inset 0 0 0 3px var(--sheet),0 0 0 3px var(--tx)}
 @media(prefers-reduced-motion:reduce){#splash{display:none}}
 @media(min-width:900px){#navtop,#navbot{left:50%;right:auto;width:440px;transform:translateX(-50%)}}
 html{background:var(--mapbg)}
@@ -205,7 +224,7 @@ body #nArr{font-size:64px;min-width:68px;display:grid;place-items:center;color:#
 body #nDist{font-size:42px;letter-spacing:-1.2px;line-height:1.05}
 body #navtop b#nIns{font-size:28px;line-height:1.15;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #nThen{flex-basis:100%;align-items:center;gap:10px;background:rgba(255,255,255,.08);border-radius:14px;padding:6px 14px;color:#fff;font:600 15px Inter,sans-serif}
-#nThen i{font-style:normal;font-weight:600;color:#A5B4FC;font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#nThen i{font-style:normal;font-weight:600;color:var(--ac3);font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 body #navbot{display:block;padding:9px 16px calc(14px + env(safe-area-inset-bottom,0px) + var(--gap,0px));border-radius:26px 26px 0 0;overflow:visible;height:auto}
 #navbot .gr{display:block;width:44px;height:5px;border-radius:3px;background:rgba(255,255,255,.28);margin:0 auto 8px}
 #navbot .nb{display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -222,7 +241,7 @@ body #nSpeed{bottom:calc(var(--bb,150px) - var(--gap,0px) + 14px)}
 body #nStreet{bottom:calc(var(--bb,150px) - var(--gap,0px) + 18px)}
 @media(min-width:900px){#sheet,#sheet.min{left:16px;right:auto;top:72px;bottom:16px;width:410px;max-height:none;border-radius:24px}#grip{display:none}.top{left:442px}}
 #navtop{top:0;left:0;right:0;border-radius:0 0 24px 24px;padding:calc(34px + env(safe-area-inset-top,0px)) 20px 16px;background:#0B1220}
-#nDist{font-size:32px;font-weight:700;letter-spacing:-1px;line-height:1.05}#navtop b{color:#A5B4FC;font-size:23px}
+#nDist{font-size:32px;font-weight:700;letter-spacing:-1px;line-height:1.05}#navtop b{color:var(--ac3);font-size:23px}
 #navbot{left:0;right:0;bottom:0;border-radius:24px 24px 0 0;padding:14px 22px calc(14px + env(safe-area-inset-bottom,0px));background:#0B1220;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 -6px 24px rgba(0,0,0,.25)}
 .eta{text-align:center}.eta b{font-size:28px;letter-spacing:-.8px;display:block;line-height:1.1}.eta span{font-size:16px;font-weight:600}.eta small{display:block;color:#94A3B8;font-size:13px;margin-top:2px}
 #nQuit{position:absolute;right:16px;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#fff;font-size:18px}
@@ -242,9 +261,9 @@ body #nStreet{bottom:calc(var(--bb,150px) - var(--gap,0px) + 18px)}
 #win.on{display:flex}#win.vis{opacity:1}
 #win .rg{position:relative;width:132px;height:132px;margin-bottom:26px}
 #win .rg svg{width:100%;height:100%;overflow:visible}
-#win .c1{fill:none;stroke:#6366F1;stroke-width:5;stroke-linecap:round;stroke-dasharray:352;stroke-dashoffset:352}
+#win .c1{fill:none;stroke:var(--ac);stroke-width:5;stroke-linecap:round;stroke-dasharray:352;stroke-dashoffset:352}
 #win .ck{fill:none;stroke:#10B981;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:70;stroke-dashoffset:70}
-#win .pu{position:absolute;inset:0;border-radius:50%;border:2px solid #6366F1;opacity:0}
+#win .pu{position:absolute;inset:0;border-radius:50%;border:2px solid var(--ac);opacity:0}
 #win.vis .c1{animation:wd 1s .2s cubic-bezier(.4,0,.2,1) forwards}
 #win.vis .ck{animation:wd .5s 1s ease-out forwards}
 #win.vis .pu{animation:wp 1.6s 1.1s ease-out 2}
@@ -261,7 +280,7 @@ body #nStreet{bottom:calc(var(--bb,150px) - var(--gap,0px) + 18px)}
 #win .cd small{font-size:13px;color:#94A3B8;font-weight:600}
 #win .ft{font-size:12px;color:#64748B;max-width:340px;margin:6px 0 26px;opacity:0}
 #win.vis .ft{animation:wu .6s 2s forwards}
-#win button{width:100%;max-width:380px;border:0;border-radius:18px;padding:18px;font-size:18px;font-weight:700;background:#6366F1;color:#fff;opacity:0;font-family:inherit}
+#win button{width:100%;max-width:380px;border:0;border-radius:18px;padding:18px;font-size:18px;font-weight:700;background:var(--ac);color:#fff;opacity:0;font-family:inherit}
 #win.vis button{animation:wu .6s 2.1s forwards}
 @keyframes wu{to{opacity:1;transform:none}}
 </style>
@@ -269,7 +288,13 @@ body #nStreet{bottom:calc(var(--bb,150px) - var(--gap,0px) + 18px)}
 <body>
 <div id="map"></div>
 <div id="safetop"></div>
-<div id="set" class="hide"><div class="sh"><button class="bk hide" id="setbk" aria-label="Retour">‹</button><h1 id="setT">Paramètres</h1><button class="x" id="setx" aria-label="Fermer">✕</button></div><div class="pg" id="pg-main"><div class="cd nvl"><button class="nv" data-pg="general"><i class="ic" style="background:#06B6D4">⚙</i><span>Général</span><em>›</em></button><button class="nv" data-pg="map"><i class="ic" style="background:#10B981">🗺</i><span>Affichage de la carte</span><em>›</em></button><button class="nv" data-pg="voice"><i class="ic" style="background:#3B82F6">🔊</i><span>Voix et son</span><em>›</em></button></div><div class="sec">Préférences de conduite</div><div class="cd nvl"><button class="nv" data-pg="nav"><i class="ic" style="background:#6366F1">🧭</i><span>Navigation</span><em>›</em></button><button class="nv" data-pg="veh"><i class="ic" style="background:#F97316">⛽</i><span>Véhicule et carburant</span><em>›</em></button><button class="nv" data-pg="pro"><i class="ic" style="background:#EC4899">🏠</i><span>Prospection</span><em>›</em></button></div><div class="sec">Autres</div><div class="cd nvl"><button class="nv" data-pg="data"><i class="ic" style="background:#64748B">🔒</i><span>Données et confidentialité</span><em>›</em></button><button class="nv" data-pg="about"><i class="ic" style="background:#8B5CF6">ℹ</i><span>À propos</span><em>›</em></button></div></div><div class="pg hide" id="pg-general"><div class="cd"><div class="rw"><span>Langue<small>Autres langues bientôt</small></span><em class="val">Français</em></div><div class="rw"><span>Empêcher le verrouillage automatique<small>Écran allumé pendant la navigation</small></span><input type="checkbox" class="sw" id="sAwake"></div></div></div><div class="pg hide" id="pg-map"><div class="sec">Vue carte</div><div class="cd"><div class="seg" id="sView" style="margin:12px 0"><button data-v="3d">3D</button><button data-v="auto">Auto</button><button data-v="2d">2D</button></div><div class="rw"><span>Garder le nord en haut<small>Carte à plat, sans tourner avec la route</small></span><input type="checkbox" class="sw" id="sNorth"></div><div class="rw"><span>Vue satellite</span><input type="checkbox" class="sw" id="sSat"></div></div><div class="sec">Icône du véhicule</div><div class="cd"><div class="seg" id="sIcon" style="margin:12px 0"><button data-i="car">Voiture</button><button data-i="arrow">Flèche</button><button data-i="dot">Point</button></div></div><div class="sec">Informations affichées</div><div class="cd"><div class="rw"><span>Compteur de vitesse<small>Afficher sur la carte</small></span><input type="checkbox" class="sw" id="sSpeed"></div><div class="rw"><span>Nom de la rue en cours</span><input type="checkbox" class="sw" id="sStreet"></div></div></div><div class="pg hide" id="pg-voice"><div class="cd"><div class="rw"><span>Guidage vocal</span><input type="checkbox" class="sw" id="sVoice"></div><div class="rw"><span>Volume</span><input type="range" id="sVol" min="0.2" max="1" step="0.1" style="width:150px"></div><div class="seg" id="sRate" style="margin:4px 0 12px"><button data-r="0.85">Lente</button><button data-r="1">Normale</button><button data-r="1.2">Rapide</button></div><div class="rw"><button class="ghost" id="sTest" style="width:100%">▶ Tester la voix</button></div></div><p class="msg">La voix utilisée est celle de ton téléphone (français).</p></div><div class="pg hide" id="pg-nav"><div class="cd"><div class="rw"><span>Application externe<small>Mise en avant pour « Ouvrir dans »</small></span><div class="seg" id="sApp"><button data-sa="g">Google</button><button data-sa="w">Waze</button><button data-sa="a">Plans</button></div></div></div><p class="msg">Tu peux toujours naviguer directement dans OptiMaps.</p></div><div class="pg hide" id="pg-veh"><div class="cd"><div class="rw"><span>Consommation<small>L pour 100 km</small></span><input id="conso" type="number" value="6.5" step=".1"></div><div class="rw"><span>Prix du carburant<small>€ par litre</small></span><input id="prix" type="number" value="1.80" step=".01"></div></div><p class="msg">Sert à estimer l'argent économisé sur chaque tournée.</p></div><div class="pg hide" id="pg-pro"><div class="cd"><div class="rw"><span>Temps par adresse<small>Minutes passées sur place, ajoutées à l'heure d'arrivée</small></span><input id="dwell" type="number" value="0" min="0"></div></div></div><div class="pg hide" id="pg-data"><div class="cd"><div class="rw"><span>Position<small>Utilisée uniquement pendant l'usage, pour te guider</small></span><em class="val">Sur l'appareil</em></div><div class="rw"><span>Stockage<small>Réglages et adresses restent sur ton téléphone</small></span><em class="val">Local</em></div><div class="rw"><button class="ghost" id="sReset" style="width:100%">Réinitialiser les réglages</button></div></div><p class="msg">Pour chercher une adresse, le texte tapé est envoyé au service public Base Adresse Nationale, et les points au serveur de calcul d'itinéraire. Aucun compte n'est créé pour l'instant.</p></div><div class="pg hide" id="pg-about"><div class="cd"><div class="rw"><span>Version</span><em class="val">0.9 bêta</em></div><div class="rw"><span>Fondateur</span><em class="val">Octave Duflot</em></div></div><p class="msg" style="line-height:1.5">Cartes © OpenStreetMap contributors, OpenFreeMap, imagerie Esri. Adresses : Base Adresse Nationale. Itinéraires : OSRM.<br><br>OptiMaps · Prospectez plus, roulez moins.</p></div></div>
+<div id="set" class="hide"><div class="sh"><button class="bk hide" id="setbk" aria-label="Retour">‹</button><h1 id="setT">Paramètres</h1><button class="x" id="setx" aria-label="Fermer">✕</button></div><div class="pg" id="pg-main"><div class="cd nvl"><button class="nv" data-pg="look"><i class="ic" style="background:#F59E0B">◐</i><span>Apparence</span><em>›</em></button><button class="nv" data-pg="general"><i class="ic" style="background:#06B6D4">⚙</i><span>Général</span><em>›</em></button><button class="nv" data-pg="map"><i class="ic" style="background:#10B981">🗺</i><span>Affichage de la carte</span><em>›</em></button><button class="nv" data-pg="voice"><i class="ic" style="background:#3B82F6">🔊</i><span>Voix et son</span><em>›</em></button></div><div class="sec">Préférences de conduite</div><div class="cd nvl"><button class="nv" data-pg="nav"><i class="ic" style="background:#6366F1">🧭</i><span>Navigation</span><em>›</em></button><button class="nv" data-pg="veh"><i class="ic" style="background:#F97316">⛽</i><span>Véhicule et carburant</span><em>›</em></button><button class="nv" data-pg="pro"><i class="ic" style="background:#EC4899">🏠</i><span>Prospection</span><em>›</em></button></div><div class="sec">Autres</div><div class="cd nvl"><button class="nv" data-pg="data"><i class="ic" style="background:#64748B">🔒</i><span>Données et confidentialité</span><em>›</em></button><button class="nv" data-pg="about"><i class="ic" style="background:#8B5CF6">ℹ</i><span>À propos</span><em>›</em></button></div></div><div class="pg hide" id="pg-look"><div class="sec">Thème</div>
+<div class="sw3" id="sTheme"><button class="thc" data-t="dark"><span class="pv pvd"><u></u><s></s><i></i></span>Sombre</button><button class="thc" data-t="light"><span class="pv pvl"><u></u><s></s><i></i></span>Clair</button></div>
+<div class="cd"><div class="rw"><span>Automatique<small>Suit le réglage de ton téléphone</small></span><input type="checkbox" class="sw" id="sAutoTh"></div></div>
+<div class="sec">Couleur du tracé et de la voiture</div>
+<div class="cd" style="padding:6px 12px 10px"><div class="accs" id="sAcc"><button class="acb" data-a="blue"><b style="background:#6366F1"></b>Bleu</button><button class="acb" data-a="red"><b style="background:#EF4444"></b>Rouge</button><button class="acb" data-a="pink"><b style="background:#EC4899"></b>Rose</button><button class="acb" data-a="green"><b style="background:#22C55E"></b>Vert</button></div></div>
+<p class="msg">La couleur s'applique au tracé, à la voiture, aux flèches et aux boutons principaux. Le bandeau du haut reste bleu nuit pour garder l'heure et la batterie lisibles.</p></div>
+<div class="pg hide" id="pg-general"><div class="cd"><div class="rw"><span>Langue<small>Autres langues bientôt</small></span><em class="val">Français</em></div><div class="rw"><span>Empêcher le verrouillage automatique<small>Écran allumé pendant la navigation</small></span><input type="checkbox" class="sw" id="sAwake"></div></div></div><div class="pg hide" id="pg-map"><div class="sec">Vue carte</div><div class="cd"><div class="seg" id="sView" style="margin:12px 0"><button data-v="3d">3D</button><button data-v="auto">Auto</button><button data-v="2d">2D</button></div><div class="rw"><span>Garder le nord en haut<small>Carte à plat, sans tourner avec la route</small></span><input type="checkbox" class="sw" id="sNorth"></div><div class="rw"><span>Vue satellite</span><input type="checkbox" class="sw" id="sSat"></div></div><div class="sec">Icône du véhicule</div><div class="cd"><div class="seg" id="sIcon" style="margin:12px 0"><button data-i="car">Voiture</button><button data-i="arrow">Flèche</button><button data-i="dot">Point</button></div></div><div class="sec">Informations affichées</div><div class="cd"><div class="rw"><span>Compteur de vitesse<small>Afficher sur la carte</small></span><input type="checkbox" class="sw" id="sSpeed"></div><div class="rw"><span>Nom de la rue en cours</span><input type="checkbox" class="sw" id="sStreet"></div></div></div><div class="pg hide" id="pg-voice"><div class="cd"><div class="rw"><span>Guidage vocal</span><input type="checkbox" class="sw" id="sVoice"></div><div class="rw"><span>Volume</span><input type="range" id="sVol" min="0.2" max="1" step="0.1" style="width:150px"></div><div class="seg" id="sRate" style="margin:4px 0 12px"><button data-r="0.85">Lente</button><button data-r="1">Normale</button><button data-r="1.2">Rapide</button></div><div class="rw"><button class="ghost" id="sTest" style="width:100%">▶ Tester la voix</button></div></div><p class="msg">La voix utilisée est celle de ton téléphone (français).</p></div><div class="pg hide" id="pg-nav"><div class="cd"><div class="rw"><span>Application externe<small>Mise en avant pour « Ouvrir dans »</small></span><div class="seg" id="sApp"><button data-sa="g">Google</button><button data-sa="w">Waze</button><button data-sa="a">Plans</button></div></div></div><p class="msg">Tu peux toujours naviguer directement dans OptiMaps.</p></div><div class="pg hide" id="pg-veh"><div class="cd"><div class="rw"><span>Consommation<small>L pour 100 km</small></span><input id="conso" type="number" value="6.5" step=".1"></div><div class="rw"><span>Prix du carburant<small>€ par litre</small></span><input id="prix" type="number" value="1.80" step=".01"></div></div><p class="msg">Sert à estimer l'argent économisé sur chaque tournée.</p></div><div class="pg hide" id="pg-pro"><div class="cd"><div class="rw"><span>Temps par adresse<small>Minutes passées sur place, ajoutées à l'heure d'arrivée</small></span><input id="dwell" type="number" value="0" min="0"></div></div></div><div class="pg hide" id="pg-data"><div class="cd"><div class="rw"><span>Position<small>Utilisée uniquement pendant l'usage, pour te guider</small></span><em class="val">Sur l'appareil</em></div><div class="rw"><span>Stockage<small>Réglages et adresses restent sur ton téléphone</small></span><em class="val">Local</em></div><div class="rw"><button class="ghost" id="sReset" style="width:100%">Réinitialiser les réglages</button></div></div><p class="msg">Pour chercher une adresse, le texte tapé est envoyé au service public Base Adresse Nationale, et les points au serveur de calcul d'itinéraire. Aucun compte n'est créé pour l'instant.</p></div><div class="pg hide" id="pg-about"><div class="cd"><div class="rw"><span>Version</span><em class="val">0.9 bêta</em></div><div class="rw"><span>Fondateur</span><em class="val">Octave Duflot</em></div></div><p class="msg" style="line-height:1.5">Cartes © OpenStreetMap contributors, OpenFreeMap, imagerie Esri. Adresses : Base Adresse Nationale. Itinéraires : OSRM.<br><br>OptiMaps · Prospectez plus, roulez moins.</p></div></div>
 <div id="menu" class="hide"><div class="mc"><button class="x" id="menux" aria-label="Fermer">✕</button>
 <div class="mh"><div class="av"><svg width="34" height="34" viewBox="0 0 40 40"><path d="M11 29C11 18 27 24 27 13" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="11" cy="29" r="3" fill="#fff"/><circle cx="27" cy="12" r="4" fill="#818CF8"/></svg></div><div><b>Bonjour !</b><small>Compte et profil : bientôt</small></div></div>
 <button class="mi pro" id="mSub"><i>★</i><span>OptiMaps Pro<small>Sans pub, plus de fonctionnalités</small></span><em>›</em></button>
@@ -355,13 +380,16 @@ const norm=s=>(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCas
 const OSRM='https://router.project-osrm.org';
 const esc=s=>(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let S={start:null,items:[],order:[],geo:null,tot:null,app:localStorage.getItem('om_app')||'g'};
-const DEF={app:S.app,voice:true,dwell:0,conso:6.5,prix:1.8,sat:false,north:false,speed:true,street:true,awake:true,view:'auto',icon:'car',vol:1,rate:1};
+const DEF={theme:'dark',acc:'blue',app:S.app,voice:true,dwell:0,conso:6.5,prix:1.8,sat:false,north:false,speed:true,street:true,awake:true,view:'auto',icon:'car',vol:1,rate:1};
+const ACCS={blue:['#6366F1','#4F46E5','#A5B4FC'],red:['#EF4444','#DC2626','#FCA5A5'],pink:['#EC4899','#DB2777','#F9A8D4'],green:['#22C55E','#16A34A','#86EFAC']};
 let SET={...DEF};try{SET={...DEF,...JSON.parse(localStorage.getItem('om_set')||'{}')}}catch(e){}
 S.app=SET.app;
 
 // ---- Carte ----
-const dark=matchMedia('(prefers-color-scheme:dark)').matches;
-const STY={plan:'https://tiles.openfreemap.org/styles/'+(dark?'dark':'positron'),
+const dark=document.documentElement.dataset.theme==='dark';
+const AC=()=>(ACCS[SET.acc]||ACCS.blue)[0];
+const tint=t=>t.replaceAll('#6366F1',(ACCS[SET.acc]||ACCS.blue)[0]).replaceAll('#818CF8',(ACCS[SET.acc]||ACCS.blue)[0]).replaceAll('#A5B4FC',(ACCS[SET.acc]||ACCS.blue)[2]);
+const STY={get plan(){return 'https://tiles.openfreemap.org/styles/'+(document.documentElement.dataset.theme==='dark'?'dark':'positron')},
   sat:{version:8,sources:{s:{type:'raster',tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],tileSize:256,maxzoom:19}},layers:[{id:'s',type:'raster',source:'s',paint:{'raster-fade-duration':0}}]}};
 let sat=!!SET.sat,M=[];
 const map=new maplibregl.Map({container:'map',style:SET.sat?STY.sat:STY.plan,center:[3.07,50.63],zoom:11,attributionControl:false,pitchWithRotate:false});
@@ -371,7 +399,7 @@ function routeLayers(){
   if(map.getSource('route')){map.getSource('route').setData(d);return}
   map.addSource('route',{type:'geojson',data:d});const l={'line-cap':'round','line-join':'round'};
   map.addLayer({id:'rc',type:'line',source:'route',layout:l,paint:{'line-color':'#ffffff','line-width':10}});
-  map.addLayer({id:'rl',type:'line',source:'route',layout:l,paint:{'line-color':'#6366F1','line-width':6}});if(N.on)['rc','rl'].forEach(x=>map.setLayoutProperty(x,'visibility','none'))}
+  map.addLayer({id:'rl',type:'line',source:'route',layout:l,paint:{'line-color':AC(),'line-width':6}});if(N.on)['rc','rl'].forEach(x=>map.setLayoutProperty(x,'visibility','none'))}
 map.on('style.load',()=>{try{routeLayers();if(N.on&&N.guide)paintGuide()}catch(e){}});
 function toggleSat(){sat=!sat;map.setStyle(sat?STY.sat:STY.plan);if($('sSat'))$('sSat').checked=sat}
 $('lay').onclick=toggleSat;
@@ -603,8 +631,9 @@ const fd=s=>{const m=Math.max(1,Math.round(s/60));return m>=60?Math.floor(m/60)+
 const CAR='<svg class="car" width="34" height="56" viewBox="0 0 34 56"><g fill="#0F172A"><rect x="1.5" y="10" width="5.5" height="12" rx="2.5"/><rect x="27" y="10" width="5.5" height="12" rx="2.5"/><rect x="1.5" y="34" width="5.5" height="12" rx="2.5"/><rect x="27" y="34" width="5.5" height="12" rx="2.5"/></g><rect x="5" y="3" width="24" height="50" rx="12" fill="#6366F1" stroke="#fff" stroke-width="2.5"/><rect x="9.5" y="14" width="15" height="9" rx="3" fill="#0F172A"/><rect x="10" y="24.5" width="14" height="11" rx="4" fill="#A5B4FC"/><rect x="9.5" y="38" width="15" height="6" rx="2.5" fill="#0F172A" opacity=".85"/><circle cx="10.5" cy="6.5" r="2" fill="#FDE68A"/><circle cx="23.5" cy="6.5" r="2" fill="#FDE68A"/></svg>';
 const ICONS={arrow:'<svg class="car" width="44" height="44" viewBox="0 0 44 44"><path d="M22 4L37 38 22 30 7 38z" fill="#6366F1" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>',
  dot:'<svg class="car" width="40" height="40" viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="#6366F1" fill-opacity=".25"/><circle cx="20" cy="20" r="9" fill="#6366F1" stroke="#fff" stroke-width="3.5"/><path d="M20 1l5 8h-10z" fill="#6366F1" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>'};
-const carIcon=()=>ICONS[SET.icon]||CAR;
-function arrowSvg(m,sz){sz=sz||64;const t=m.type,md=m.modifier||'straight',H=pt=>`<polygon points="${pt}" fill="currentColor" stroke="none"/>`;
+const carIcon=()=>tint(ICONS[SET.icon]||CAR);
+function arrowSvg(m,sz){return tint(arrowSvg0(m,sz))}
+function arrowSvg0(m,sz){sz=sz||64;const t=m.type,md=m.modifier||'straight',H=pt=>`<polygon points="${pt}" fill="currentColor" stroke="none"/>`;
   const st='<path d="M32 60V26"/>'+H('16,30 32,6 48,30'),rt='<path d="M16 60V40a16 16 0 0 1 16-16h10"/>'+H('40,10 60,24 40,38');
   let b;
   if(t==='arrive')b='<path d="M18 60V8" stroke-width="7"/><path d="M18 10h32l-9 11 9 11H18z" fill="currentColor" stroke-width="3"/>';
@@ -626,7 +655,7 @@ function setLine(id,coords,color,w,op){
   map.addLayer({id:id+'c',type:'line',source:id,layout:ly,paint:{'line-color':'#fff','line-width':w+4,'line-opacity':op}});
   map.addLayer({id,type:'line',source:id,layout:ly,paint:{'line-color':color,'line-width':w,'line-opacity':op}})}
 function paintGuide(){const g=N.guide;if(!g)return;
-  setLine('gfut',g.legs.slice(1).flatMap(l=>l.coords),'#6366F1',6,.35);setLine('gcur',N.rem||g.legs[0].coords,'#6366F1',8,1)}
+  setLine('gfut',g.legs.slice(1).flatMap(l=>l.coords),AC(),6,.35);setLine('gcur',N.rem||g.legs[0].coords,AC(),8,1)}
 function buildLeg(l){
   const coords=l.steps.flatMap(s=>s.geometry.coordinates),cum=[0],off=[];let o=0;
   l.steps.forEach(s=>{off.push(o);o+=s.geometry.coordinates.length});
@@ -713,7 +742,7 @@ function ui(pos){
   if(!N.tb){const e=document.createElement('div');e.className='tb';N.tb=new maplibregl.Marker({element:e,anchor:'bottom-left',offset:[8,-8]}).setLngLat(l).addTo(map)}
   if(N.bk!==bk){N.bk=bk;N.tb.setLngLat(l);N.tb.getElement().textContent=arrow(up.maneuver)+' '+(up.name||'')}
   N.tb.getElement().style.display=(up.maneuver.type==='arrive'||N.arr)?'none':'';
-  const i0=seg(leg,N.s);N.rem=[at(leg,N.s),...leg.coords.slice(i0+1)];try{setLine('gcur',N.rem,'#6366F1',8,1)}catch(e){}
+  const i0=seg(leg,N.s);N.rem=[at(leg,N.s),...leg.coords.slice(i0+1)];try{setLine('gcur',N.rem,AC(),8,1)}catch(e){}
   const key=k+'|'+(dm<300);if(!N.arr&&key!==N.last&&dm<300){N.last=key;say('Dans '+fm(dm).replace(',',' virgule ')+', '+fr(up))}}
 function gpsFallback(msg){
   if(!N.on||N.gps||N.pos)return;
@@ -774,7 +803,7 @@ if(location.hash==='#sim')map.on('click',e=>onpos({coords:{latitude:e.lngLat.lat
   document.querySelectorAll('#sRate button').forEach(b=>b.classList.toggle('on',+b.dataset.r===SET.rate));
   S.app=SET.app;N.mute=!SET.voice;N.north=!!SET.north;$('nMute').textContent=N.mute?'🔇':'🔊';$('nSpeed').style.display=SET.speed?'':'none'}
  fill();
-const PT={main:'Paramètres',general:'Général',map:'Affichage de la carte',voice:'Voix et son',nav:'Navigation',veh:'Véhicule et carburant',pro:'Prospection',data:'Données et confidentialité',about:'À propos'};
+const PT={main:'Paramètres',look:'Apparence',general:'Général',map:'Affichage de la carte',voice:'Voix et son',nav:'Navigation',veh:'Véhicule et carburant',pro:'Prospection',data:'Données et confidentialité',about:'À propos'};
  let pgs=['main'];
  const showPg=id=>{document.querySelectorAll('#set .pg').forEach(x=>x.classList.toggle('hide',x.id!=='pg-'+id));$('setT').textContent=PT[id];$('setbk').classList.toggle('hide',id==='main');$('set').scrollTop=0};
  const open=(pg)=>{pgs=['main'];if(pg&&pg!=='main')pgs.push(pg);$('sSat').checked=sat;fill();showPg(pgs[pgs.length-1]);$('menu').classList.add('hide');$('set').classList.remove('hide')};
@@ -802,7 +831,29 @@ const PT={main:'Paramètres',general:'Général',map:'Affichage de la carte',voi
  $('sStreet').onchange=e=>{SET.street=e.target.checked;sv()};
  $('sSat').onchange=e=>{if(e.target.checked!==sat)toggleSat();SET.sat=sat;sv()};
  document.querySelectorAll('#sApp button').forEach(b=>b.onclick=()=>{SET.app=S.app=b.dataset.sa;try{localStorage.setItem('om_app',S.app)}catch(e){}sv();fill();if(S.order.length)list()});
- $('sReset').onclick=()=>{SET={...DEF,app:'g'};sv();if($('sSat').checked!==false&&sat)toggleSat();fill();if(S.order.length)list()};
+ $('sReset').onclick=()=>{SET={...DEF,app:'g'};sv();applyLook(true);if($('sSat').checked!==false&&sat)toggleSat();fill();if(S.order.length)list()};
+
+ // ---- apparence ----
+ const effTheme=()=>SET.theme==='auto'?(matchMedia('(prefers-color-scheme:light)').matches?'light':'dark'):SET.theme;
+ function applyLook(redraw){
+  const r=document.documentElement,a=ACCS[SET.acc]||ACCS.blue,t=effTheme(),was=r.dataset.theme;
+  r.dataset.theme=t;r.dataset.acc=SET.acc;r.style.setProperty('--ac',a[0]);r.style.setProperty('--ac2',a[1]);r.style.setProperty('--ac3',a[2]);
+  const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='dark'?'#0B1220':'#FFFFFF';
+  if(redraw){
+   if(was!==t&&!sat)map.setStyle(STY.plan);
+   try{if(map.getLayer('rl'))map.setPaintProperty('rl','line-color',a[0])}catch(e){}
+   try{if(N.on&&N.guide)paintGuide()}catch(e){}
+   if(N.car)N.car.getElement().innerHTML=carIcon();
+   if(S.order&&S.order.length)try{draw(false)}catch(e){}
+   if(N.on)ui(N.pos||{lat:0,lon:0})}
+  document.querySelectorAll('#sTheme .thc').forEach(b=>b.classList.toggle('on',SET.theme!=='auto'&&b.dataset.t===SET.theme));
+  document.querySelectorAll('#sAcc .acb').forEach(b=>b.classList.toggle('on',b.dataset.a===SET.acc));
+  $('sAutoTh').checked=SET.theme==='auto'}
+ document.querySelectorAll('#sTheme .thc').forEach(b=>b.onclick=()=>{SET.theme=b.dataset.t;sv();applyLook(true)});
+ $('sAutoTh').onchange=e=>{SET.theme=e.target.checked?'auto':effTheme();sv();applyLook(true)};
+ document.querySelectorAll('#sAcc .acb').forEach(b=>b.onclick=()=>{SET.acc=b.dataset.a;sv();applyLook(true)});
+ matchMedia('(prefers-color-scheme:light)').addEventListener&&matchMedia('(prefers-color-scheme:light)').addEventListener('change',()=>{if(SET.theme==='auto')applyLook(true)});
+ applyLook(false);
  // boussole
  const cm=()=>{const b=map.getBearing();$('cmpI').style.transform='rotate('+(-b)+'deg)';$('cmp').classList.toggle('show',Math.abs(b)>1)};
  map.on('rotate',cm);cm();
