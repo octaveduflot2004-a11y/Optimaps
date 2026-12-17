@@ -147,6 +147,26 @@ body #navbot{bottom:calc(-1 * var(--gap));padding-bottom:calc(14px + env(safe-ar
 body.nav #safetop{display:none}
 body.kb #sheet{top:calc(var(--vt,0px) + env(safe-area-inset-top,0px));bottom:auto;height:calc(var(--vh,100%) - env(safe-area-inset-top,0px));max-height:none;transform:none;border-radius:0;transition:none;padding-bottom:24px}
 body.kb .top,body.kb #cmp{display:none}
+body #navtop{flex-wrap:wrap;align-items:center;gap:6px 16px;padding:calc(10px + env(safe-area-inset-top,0px)) 20px 14px;background:#0B1220}
+body #nArr{font-size:64px;min-width:68px;display:grid;place-items:center;color:#fff;line-height:1}
+body #nDist{font-size:42px;letter-spacing:-1.2px;line-height:1.05}
+body #navtop b#nIns{font-size:28px;line-height:1.15;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#nThen{flex-basis:100%;align-items:center;gap:10px;background:rgba(255,255,255,.08);border-radius:14px;padding:6px 14px;color:#fff;font:600 15px Inter,sans-serif}
+#nThen i{font-style:normal;font-weight:600;color:#A5B4FC;font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body #navbot{display:block;padding:9px 16px calc(10px + env(safe-area-inset-bottom,0px));border-radius:26px 26px 0 0}
+#navbot .gr{display:block;width:44px;height:5px;border-radius:3px;background:rgba(255,255,255,.28);margin:0 auto 8px}
+#navbot .nb{display:flex;align-items:center;justify-content:space-between;gap:12px}
+body .eta{flex:1;text-align:center}body .eta b{font-size:38px;letter-spacing:-1.2px;line-height:1.05}
+body .eta span{font-size:24px;font-weight:600;display:block;line-height:1.25}body .eta small{font-size:15px;margin-top:1px}
+.rb2{width:56px;height:56px;flex:0 0 56px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font:700 15px Inter,sans-serif;display:grid;place-items:center;cursor:pointer}
+.rb2.ring{background:transparent;box-shadow:inset 0 0 0 2.5px rgba(255,255,255,.3);cursor:default}
+body #nQuit{position:static;transform:none;width:56px;height:56px;font-size:22px}
+body #nside,body #nleft{top:calc(var(--bh,150px) + 12px)}
+body.nav #cmp{top:calc(var(--bh,150px) + 12px + 66px)}
+#xapp{top:calc(var(--bh,150px) + 12px + 132px)}
+body #nDone{bottom:calc(var(--bb,150px) + 14px)}
+body #nSpeed{bottom:calc(var(--bb,150px) + 14px)}
+body #nStreet{bottom:calc(var(--bb,150px) + 18px)}
 @media(min-width:900px){#sheet,#sheet.min{left:16px;right:auto;top:72px;bottom:16px;width:410px;max-height:none;border-radius:24px}#grip{display:none}.top{left:442px}}
 #navtop{top:0;left:0;right:0;border-radius:0 0 24px 24px;padding:calc(12px + env(safe-area-inset-top,0px)) 20px 16px;background:#0B1220}
 #nDist{font-size:32px;font-weight:700;letter-spacing:-1px;line-height:1.05}#navtop b{color:#A5B4FC;font-size:23px}
@@ -231,7 +251,7 @@ body.kb .top,body.kb #cmp{display:none}
 </div>
 </div>
 
-<div id="navtop" class="hide"><span id="nArr">↑</span><div><div id="nDist"></div><b id="nIns"></b></div></div>
+<div id="navtop" class="hide"><span id="nArr">↑</span><div style="flex:1;min-width:0"><div id="nDist"></div><b id="nIns"></b></div><div id="nThen" style="display:none"></div></div>
 <div id="nSpeed" class="hide"><b id="nKmh">0</b><small>km/h</small></div>
 <div id="nStreet"></div>
 <div id="nleft" class="hide"><button id="nSet" aria-label="Paramètres"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
@@ -239,7 +259,7 @@ body.kb .top,body.kb #cmp{display:none}
 <div id="nside" class="hide"><button id="nCtr" aria-label="Recentrer"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button><button id="nMute" aria-label="Voix">🔊</button><button id="nSat" aria-label="Satellite"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg></button><button id="nOpen" aria-label="Ouvrir dans une autre application"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></button><button id="nSim" aria-label="Démonstration du trajet">▶</button></div>
 <div id="xapp" class="hide"><a id="xg" target="_blank" rel="noopener">Google Maps</a><a id="xw" target="_blank" rel="noopener">Waze</a><a id="xa" target="_blank" rel="noopener">Plans</a></div>
 <button id="nDone" class="hide">✓ Fait</button>
-<div id="navbot" class="hide"><div class="eta"><b id="nEta"></b><span id="nRest"></span><small id="nInfo"></small></div><button id="nQuit" aria-label="Quitter la navigation">✕</button></div>
+<div id="navbot" class="hide"><i class="gr"></i><div class="nb"><button id="nQuit" class="rb2" aria-label="Quitter la navigation">✕</button><div class="eta"><b id="nEta"></b><span id="nRest"></span><small id="nInfo"></small></div><div class="rb2 ring" id="nStep"></div></div></div>
 <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script>
 const $=i=>document.getElementById(i);
@@ -476,6 +496,18 @@ const ARR={left:'↰','slight left':'↖','sharp left':'↲',right:'↱','slight
 const arrow=m=>m.type==='arrive'?'⚑':/roundabout|rotary/.test(m.type)?'⟳':ARR[m.modifier]||'↑';
 const fd=s=>{const m=Math.max(1,Math.round(s/60));return m>=60?Math.floor(m/60)+' h '+String(m%60).padStart(2,'0'):m+' min'};
 const CAR='<svg class="car" width="34" height="56" viewBox="0 0 34 56"><g fill="#0F172A"><rect x="1.5" y="10" width="5.5" height="12" rx="2.5"/><rect x="27" y="10" width="5.5" height="12" rx="2.5"/><rect x="1.5" y="34" width="5.5" height="12" rx="2.5"/><rect x="27" y="34" width="5.5" height="12" rx="2.5"/></g><rect x="5" y="3" width="24" height="50" rx="12" fill="#6366F1" stroke="#fff" stroke-width="2.5"/><rect x="9.5" y="14" width="15" height="9" rx="3" fill="#0F172A"/><rect x="10" y="24.5" width="14" height="11" rx="4" fill="#A5B4FC"/><rect x="9.5" y="38" width="15" height="6" rx="2.5" fill="#0F172A" opacity=".85"/><circle cx="10.5" cy="6.5" r="2" fill="#FDE68A"/><circle cx="23.5" cy="6.5" r="2" fill="#FDE68A"/></svg>';
+function arrowSvg(m,sz){sz=sz||64;const t=m.type,md=m.modifier||'straight',H=pt=>`<polygon points="${pt}" fill="currentColor" stroke="none"/>`;
+  const st='<path d="M32 60V26"/>'+H('16,30 32,6 48,30'),rt='<path d="M16 60V40a16 16 0 0 1 16-16h10"/>'+H('40,10 60,24 40,38');
+  let b;
+  if(t==='arrive')b='<path d="M18 60V8" stroke-width="7"/><path d="M18 10h32l-9 11 9 11H18z" fill="currentColor" stroke-width="3"/>';
+  else if(/roundabout|rotary/.test(t))b='<circle cx="32" cy="42" r="13"/><path d="M32 29V16"/>'+H('20,20 32,3 44,20');
+  else if(md==='uturn')b='<path d="M20 60V26a12 12 0 0 1 24 0v16"/>'+H('32,40 56,40 44,58');
+  else if(md==='slight right')b=`<g transform="rotate(38 32 40)">${st}</g>`;
+  else if(md==='slight left')b=`<g transform="rotate(-38 32 40)">${st}</g>`;
+  else if(/right/.test(md))b=rt;
+  else if(/left/.test(md))b=`<g transform="translate(64 0) scale(-1 1)">${rt}</g>`;
+  else b=st;
+  return `<svg width="${sz}" height="${sz}" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${b}</svg>`}
 const NUI=['navtop','nSpeed','nside','nleft','nDone','navbot'];
 const ang=(a,b,k)=>a+(((b-a+540)%360)-180)*k;
 const brgOf=(a,b)=>{const k=Math.cos(a[1]*RAD);return(Math.atan2((b[0]-a[0])*k,b[1]-a[1])/RAD+360)%360};
@@ -549,6 +581,7 @@ function tick(now){
   if(now-(N.ui||0)>250){N.ui=now;ui(pos)}}
 // bandeau, barre du bas, durées : distance restante de l'étape en cours + étapes suivantes (jamais depuis le départ)
 function ui(pos){
+  {const bh=$('navtop').offsetHeight,bb=$('navbot').offsetHeight;if(bh!==N.bh||bb!==N.bb){N.bh=bh;N.bb=bb;const r=document.documentElement.style;r.setProperty('--bh',bh+'px');r.setProperty('--bb',bb+'px')}}
   const rest=S.order.filter(i=>!i.done),nx=rest[0];
   if(!nx){$('nArr').textContent='✓';$('nDist').textContent='';$('nIns').textContent='Tournée terminée';return}
   const idx=S.order.indexOf(nx),dw=(+$('dwell').value||0)*60,nbS=rest.filter(i=>!i.fin).length,g=N.guide;
@@ -561,11 +594,12 @@ function ui(pos){
   const tLeg=leg.dur*rl/leg.total,fut=g.legs.slice(1);
   const totD=rl+fut.reduce((a,l)=>a+l.dist,0),totT=tLeg+fut.reduce((a,l)=>a+l.dur,0)+dw*nbS;
   $('nEta').textContent=new Date(Date.now()+totT*1000).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
-  $('nRest').textContent=`${fd(totT)} · ${f1(totD/1000)} km`;
+  $('nRest').textContent=`${fd(totT)} • ${f1(totD/1000)} km`;$('nStep').textContent=nx.fin?'⚑':(idx+1)+'/'+S.order.length;
   $('nInfo').textContent=`${nx.fin?'Arrivée':'Étape '+(idx+1)+'/'+S.order.length} · ${fd(tLeg)} · ${fm(rl)}`;
   const st=leg.steps[k].name||'';$('nStreet').textContent=st;$('nStreet').style.visibility=st&&SET.street?'visible':'hidden';
   if(N.arr){$('nArr').textContent='⚑';$('nDist').textContent='Arrivé';$('nIns').textContent=nx.q}
-  else{$('nArr').textContent=arrow(up.maneuver);$('nDist').textContent=fm(dm);$('nIns').textContent=up.name||fr(up)}
+  else{$('nArr').innerHTML=arrowSvg(up.maneuver,64);$('nDist').textContent=fm(dm);$('nIns').textContent=up.name||fr(up)}
+  {const n2=leg.steps[ju+1],th=$('nThen');if(!N.arr&&n2&&n2.maneuver.type!=='arrive'&&up.distance<450){th.innerHTML='<span>puis</span>'+arrowSvg(n2.maneuver,26)+'<i>'+esc(n2.name||'')+'</i>';th.style.display='flex'}else th.style.display='none'}
   $('nDone').textContent=N.arr?"✓ Valider l'arrivée":'✓ Fait';$('nDone').classList.toggle('arr',!!N.arr);
   const bk=k+'|'+idx,l=up.maneuver.location;
   if(!N.tb){const e=document.createElement('div');e.className='tb';N.tb=new maplibregl.Marker({element:e,anchor:'bottom-left',offset:[8,-8]}).setLngLat(l).addTo(map)}
