@@ -70,7 +70,7 @@ html{background:var(--mapbg)}#map{background:var(--mapbg)}
 .maplibregl-popup-content{border-radius:12px;padding:10px 14px;font:500 13px Inter,sans-serif;color:#0F172A}
 #navtop{display:flex;align-items:center;gap:14px}
 #nArr{font-size:44px;line-height:1;color:#A5B4FC;font-weight:700;min-width:44px;text-align:center}
-#nInfo{display:block;line-height:1.5}#nInfo b{color:var(--tx)}
+#nInfo{display:none!important}#nInfo b{color:var(--tx)}
 .car{filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}
 #navtop{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:10px;right:10px;z-index:700;background:var(--ink);color:#fff;border-radius:20px;padding:14px 18px;box-shadow:0 8px 30px rgba(15,23,42,.4)}
 #navtop b{font-size:23px;display:block;letter-spacing:-.4px;line-height:1.2}#navtop small{color:#A5B4FC;font-size:16px;font-weight:600}
@@ -145,6 +145,7 @@ input[type=range]{accent-color:var(--ac)}
 #navtop,#navbot,#sheet,#sheet.glass,#safetop,.top .glass,.fab,#nside button,#nleft button,#nSpeed,#nStreet,#cmp{box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;text-shadow:none!important}
 #nSpeed{border:2px solid rgba(255,255,255,.12)}
 #navtop *,#navbot *{text-shadow:none!important;filter:none!important}
+#nIns{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.15}
 @media(prefers-reduced-motion:reduce){#splash{display:none}}
 @media(min-width:900px){#navtop,#navbot{left:50%;right:auto;width:440px;transform:translateX(-50%)}}
 html{background:var(--mapbg)}
@@ -711,6 +712,12 @@ function ui(pos){
   N.tb.getElement().style.display=(up.maneuver.type==='arrive'||N.arr)?'none':'';
   const i0=seg(leg,N.s);N.rem=[at(leg,N.s),...leg.coords.slice(i0+1)];try{setLine('gcur',N.rem,'#6366F1',8,1)}catch(e){}
   const key=k+'|'+(dm<300);if(!N.arr&&key!==N.last&&dm<300){N.last=key;say('Dans '+fm(dm).replace(',',' virgule ')+', '+fr(up))}}
+function gpsFallback(msg){
+  if(!N.on||N.gps||N.pos)return;
+  const o=S.order.find(i=>!i.done);if(!o||!S.start)return;
+  N.virt=true;N.base=S.start;N.pos={lat:S.start.lat,lon:S.start.lon};N.guide=null;N.lt=0;
+  $('nArr').textContent='⌖';$('nDist').textContent='';$('nIns').textContent=msg+' · départ depuis ton point de départ';
+  loadGuide()}
 async function startNav(){
   if(!navigator.geolocation)return alert('Géolocalisation indisponible sur cet appareil.');
   Object.assign(N,{on:true,follow:true,arr:false,guide:null,lt:0,virt:false,sim:false,s:0,v:0,cz:null,cb:null,t:0,brg:undefined,ui:0,off:false,bk:null,pos:N.gps?{...N.gps}:null});
@@ -719,7 +726,8 @@ async function startNav(){
   if(N.me)N.me.getElement().style.display='none';
   NUI.forEach(i=>$(i).classList.remove('hide'));
   $('nArr').textContent='⌖';$('nDist').textContent='';$('nIns').textContent='Recherche du signal GPS…';
-  N.wid=navigator.geolocation.watchPosition(onpos,()=>{$('nIns').textContent='GPS indisponible : autorise la localisation'},{enableHighAccuracy:true,maximumAge:1000});
+  N.wid=navigator.geolocation.watchPosition(p=>{clearTimeout(N.fbT);onpos(p)},e=>{if(!N.gps)gpsFallback(e&&e.code===1?'Localisation refusée':'Signal GPS introuvable')},{enableHighAccuracy:true,maximumAge:1000,timeout:15000});
+  clearTimeout(N.fbT);N.fbT=setTimeout(()=>{if(N.on&&!N.gps)gpsFallback('Signal GPS introuvable')},9000);
   if(SET.awake)try{N.wl=await navigator.wakeLock.request('screen')}catch(e){}
   N.raf=requestAnimationFrame(tick)}
 function stopNav(){
