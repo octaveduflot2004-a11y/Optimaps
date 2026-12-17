@@ -147,6 +147,8 @@ input[type=range]{accent-color:var(--ac)}
 #navtop *,#navbot *{text-shadow:none!important;filter:none!important}
 #nIns{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.15}
 @media(prefers-color-scheme:dark){.top .glass,.top .fab{background:#172135!important}}
+#nCtr.off{background:#6366F1!important;color:#fff!important;animation:ctr 1.6s ease-in-out infinite}
+@keyframes ctr{50%{transform:scale(1.08)}}
 @media(prefers-reduced-motion:reduce){#splash{display:none}}
 @media(min-width:900px){#navtop,#navbot{left:50%;right:auto;width:440px;transform:translateX(-50%)}}
 html{background:var(--mapbg)}
@@ -722,7 +724,7 @@ function gpsFallback(msg){
 async function startNav(){
   if(!navigator.geolocation)return alert('Géolocalisation indisponible sur cet appareil.');
   Object.assign(N,{on:true,follow:true,arr:false,guide:null,lt:0,virt:false,sim:false,s:0,v:0,cz:null,cb:null,t:0,brg:undefined,ui:0,off:false,bk:null,pos:N.gps?{...N.gps}:null});
-  $('nSim').textContent='▶';document.body.classList.add('nav');
+  $('nSim').textContent='▶';document.body.classList.add('nav');$('nCtr').classList.remove('off');
   ['rc','rl'].forEach(l=>map.getLayer(l)&&map.setLayoutProperty(l,'visibility','none'));
   if(N.me)N.me.getElement().style.display='none';
   NUI.forEach(i=>$(i).classList.remove('hide'));
@@ -742,7 +744,7 @@ function stopNav(){
   map.easeTo({pitch:0,bearing:0,padding:{top:0,bottom:0,left:0,right:0},duration:400});list();draw(true)}
 $('nQuit').onclick=stopNav;
 $('nMute').onclick=()=>{N.mute=!N.mute;$('nMute').textContent=N.mute?'🔇':'🔊';if('speechSynthesis' in window)speechSynthesis.cancel()};
-$('nCtr').onclick=()=>{N.follow=true};
+$('nCtr').onclick=()=>{N.cz=map.getZoom();N.cb=map.getBearing();N.follow=true;ui2()};
 $('nSim').onclick=()=>{N.sim=!N.sim;$('nSim').textContent=N.sim?'⏸':'▶';
   if(!N.sim){N.v=0;N.virt=false;if(N.gps){N.pos={...N.gps};N.guide=null;loadGuide()}}};
 $('nDone').onclick=()=>{ // valider : l'étape suivante repart de CETTE étape, pas du départ
@@ -753,7 +755,10 @@ $('nDone').onclick=()=>{ // valider : l'étape suivante repart de CETTE étape, 
   list();draw(false);
   if(S.order.every(i=>i.done)){say('Tournée terminée');stopNav();return}
   loadGuide()};
-map.on('dragstart',()=>{N.follow=false});
+// dès que le doigt touche la carte, on lâche la caméra (sinon elle réinitialise le geste à chaque image)
+['touchstart','mousedown','wheel'].forEach(ev=>map.on(ev,()=>{if(N.on&&N.follow){N.follow=false;ui2()}}));
+map.on('dragstart',()=>{N.follow=false;ui2()});
+function ui2(){$('nCtr').classList.toggle('off',!N.follow)}
 addEventListener('scroll',()=>{if(!document.body.classList.contains('kb'))scrollTo(0,0)},{passive:true});
 document.addEventListener('touchmove',e=>{if(!e.target.closest('#sheet,.sg,#set'))e.preventDefault()},{passive:false});
 addEventListener('resize',()=>map.resize());
@@ -801,7 +806,7 @@ const PT={main:'Paramètres',general:'Général',map:'Affichage de la carte',voi
  // boussole
  const cm=()=>{const b=map.getBearing();$('cmpI').style.transform='rotate('+(-b)+'deg)';$('cmp').classList.toggle('show',Math.abs(b)>1)};
  map.on('rotate',cm);cm();
- $('cmp').onclick=()=>{if(N.on){N.north=!N.north;N.follow=true;SET.north=N.north;sv();$('sNorth').checked=N.north}else map.easeTo({bearing:0,pitch:0,duration:500})};
+ $('cmp').onclick=()=>{if(N.on){N.north=!N.north;N.cz=map.getZoom();N.cb=map.getBearing();N.follow=true;ui2();SET.north=N.north;sv();$('sNorth').checked=N.north}else map.easeTo({bearing:0,pitch:0,duration:500})};
  // satellite et ouvrir dans, en navigation
  $('nSat').onclick=toggleSat;
  $('nOpen').onclick=()=>{const nx=S.order.find(i=>!i.done);if(!nx)return;
