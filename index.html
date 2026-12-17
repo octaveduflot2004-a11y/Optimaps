@@ -203,7 +203,7 @@ body #nDist{font-size:42px;letter-spacing:-1.2px;line-height:1.05}
 body #navtop b#nIns{font-size:28px;line-height:1.15;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #nThen{flex-basis:100%;align-items:center;gap:10px;background:rgba(255,255,255,.08);border-radius:14px;padding:6px 14px;color:#fff;font:600 15px Inter,sans-serif}
 #nThen i{font-style:normal;font-weight:600;color:#A5B4FC;font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-body #navbot{display:block;padding:9px 16px calc(10px + env(safe-area-inset-bottom,0px));border-radius:26px 26px 0 0}
+body #navbot{display:block;padding:9px 16px calc(14px + env(safe-area-inset-bottom,0px) + var(--gap,0px));border-radius:26px 26px 0 0;overflow:visible;height:auto}
 #navbot .gr{display:block;width:44px;height:5px;border-radius:3px;background:rgba(255,255,255,.28);margin:0 auto 8px}
 #navbot .nb{display:flex;align-items:center;justify-content:space-between;gap:12px}
 body .eta{flex:1;text-align:center}body .eta b{font-size:38px;letter-spacing:-1.2px;line-height:1.05}
@@ -214,9 +214,9 @@ body #nQuit{position:static;transform:none;width:56px;height:56px;font-size:22px
 body #nside,body #nleft{top:calc(var(--bh,150px) + 12px)}
 body.nav #cmp{top:calc(var(--bh,150px) + 12px + 66px)}
 #xapp{top:calc(var(--bh,150px) + 12px + 132px)}
-body #nDone{bottom:calc(var(--bb,150px) + 14px)}
-body #nSpeed{bottom:calc(var(--bb,150px) + 14px)}
-body #nStreet{bottom:calc(var(--bb,150px) + 18px)}
+body #nDone{bottom:calc(var(--bb,150px) - var(--gap,0px) + 14px)}
+body #nSpeed{bottom:calc(var(--bb,150px) - var(--gap,0px) + 14px)}
+body #nStreet{bottom:calc(var(--bb,150px) - var(--gap,0px) + 18px)}
 @media(min-width:900px){#sheet,#sheet.min{left:16px;right:auto;top:72px;bottom:16px;width:410px;max-height:none;border-radius:24px}#grip{display:none}.top{left:442px}}
 #navtop{top:0;left:0;right:0;border-radius:0 0 24px 24px;padding:calc(12px + env(safe-area-inset-top,0px)) 20px 16px;background:#0B1220}
 #nDist{font-size:32px;font-weight:700;letter-spacing:-1px;line-height:1.05}#navtop b{color:#A5B4FC;font-size:23px}
