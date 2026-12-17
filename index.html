@@ -104,13 +104,52 @@ body.nav #sheet,body.nav .top{display:none}
 #splash .by b{color:#94A3B8;font-weight:600}
 #splash .by i{font-style:normal;display:block;color:#475569;font-size:9px;letter-spacing:2px;text-transform:uppercase;text-align:center;margin-top:3px}
 @keyframes byin{to{opacity:1}}
+
+#set .bk{width:44px;height:44px;border-radius:50%;border:0;background:var(--fl);color:var(--tx);font-size:26px;line-height:1;cursor:pointer;margin-right:8px;padding:0 0 3px}
+#set .sh h1{flex:1;font-size:20px;text-align:center;margin:0}
+#set .sh .bk.hide+h1{text-align:left;font-size:28px}
+#set .pg.hide{display:none}
+.nvl{padding:0 16px}
+.nv{display:flex;align-items:center;gap:14px;width:100%;background:none;border:0;border-top:1px solid var(--ln);padding:13px 0;color:var(--tx);font:500 16px Inter,sans-serif;text-align:left;cursor:pointer}
+.nvl .nv:first-child{border-top:0}
+.nv .ic{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:17px;color:#fff;flex:0 0 36px}
+.nv span{flex:1}.nv em,.mi em{font-style:normal;color:var(--mu);font-size:22px}
+em.val{font-style:normal;color:var(--mu);font-size:14px;text-align:right;max-width:55%}
+input[type=range]{accent-color:var(--ac)}
+#set .msg{margin:10px 6px;font-size:13px;color:var(--mu)}
+#menu{position:fixed;inset:0;z-index:1750;background:rgba(2,6,23,.55)}
+#menu .mc{position:absolute;left:0;top:0;bottom:0;width:min(86%,360px);background:var(--sheet);color:var(--tx);padding:calc(16px + env(safe-area-inset-top,0px)) 16px 20px;overflow:auto;animation:mIn .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes mIn{from{transform:translateX(-100%)}}
+#menu .x,#sub .x{width:44px;height:44px;border-radius:50%;border:0;background:var(--fl);color:var(--tx);font-size:18px;cursor:pointer}
+#menu .mh{display:flex;align-items:center;gap:14px;margin:8px 0 18px}
+#menu .av{width:60px;height:60px;border-radius:50%;background:#0F172A;display:grid;place-items:center}
+#menu .mh b{font-size:22px;display:block}#menu small,#sub small{color:var(--mu);font-size:12px;display:block}
+.mi{display:flex;align-items:center;gap:14px;width:100%;background:none;border:0;border-top:1px solid var(--ln);padding:15px 4px;color:var(--tx);font:500 16px Inter,sans-serif;text-align:left;cursor:pointer}
+.mi i{font-style:normal;width:26px;text-align:center;font-size:18px}.mi span{flex:1}
+.mi.pro{background:linear-gradient(135deg,#4F46E5,#7C3AED);color:#fff;border-radius:16px;border:0;padding:14px;margin-bottom:8px}.mi.pro small,.mi.pro em{color:#E0E7FF}
+.vr{color:var(--mu);font-size:12px;margin-top:20px;text-align:center}
+#sub{position:fixed;inset:0;z-index:1850;background:var(--sheet);color:var(--tx);overflow:auto;padding:calc(14px + env(safe-area-inset-top,0px)) 18px calc(30px + env(safe-area-inset-bottom,0px))}
+#sub .sh{display:flex;justify-content:flex-end}
+#sub .sb0{text-align:center;margin:0 0 18px}
+#sub .crown{width:68px;height:68px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;font-size:32px;color:#fff;background:linear-gradient(135deg,#6366F1,#8B5CF6);box-shadow:0 8px 24px rgba(99,102,241,.45)}
+#sub h1{margin:0;font-size:30px;letter-spacing:-.6px}#sub .sb0 p{color:var(--mu);margin:6px 0 0}
+#sub .tag{background:var(--mint);color:#fff;border-radius:99px;padding:1px 7px;font-size:11px;margin-left:4px}
+.pl{position:relative;background:var(--fl);border-radius:20px;padding:16px;margin-top:12px;border:2px solid transparent}
+.pl.hi{border-color:var(--ac);background:rgba(99,102,241,.08)}
+.pl .bd{position:absolute;top:-11px;right:16px;background:var(--ac);color:#fff;font-size:11px;font-weight:700;padding:3px 10px;border-radius:99px}
+.pl .ph{display:flex;justify-content:space-between;align-items:baseline}.pl .ph b{font-size:20px}.pl .ph span{font-size:22px;font-weight:800}.pl .ph small{display:inline;font-size:13px;font-weight:500}
+.pl .pn{margin:2px 0 0}
+.pl ul{list-style:none;margin:10px 0 0;padding:0}.pl li{padding:5px 0 5px 26px;position:relative;font-size:14px}
+.pl li::before{content:'✓';position:absolute;left:0;color:var(--mint);font-weight:800}.pl li.no::before{content:'•';color:var(--mu)}
 @media(prefers-reduced-motion:reduce){#splash{display:none}}
 @media(min-width:900px){#navtop,#navbot{left:50%;right:auto;width:440px;transform:translateX(-50%)}}
 html{background:var(--mapbg)}
 .top .glass{background:var(--sheet);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 2px 10px rgba(15,23,42,.22)}
 #sheet{transition:max-height .28s ease,transform .3s cubic-bezier(.2,.8,.2,1);touch-action:pan-y;will-change:transform}
 #sheet.dragging{transition:none}
-#sheet.shut{transform:translateY(calc(100% - 34px));overflow:hidden}
+#sheet{--peek:calc(116px + env(safe-area-inset-bottom,0px) + var(--gap,0px));transform:translateY(var(--dy,0px))}
+#sheet.shut{transform:translateY(calc(100% - var(--peek) + var(--dy,0px)));overflow:hidden}
+#sheet.shut #grip i{width:52px;background:var(--ac,#6366F1);opacity:1}
 #grip{height:34px;touch-action:none}
 #grip i{width:44px;height:5px;filter:none;background:var(--mu);opacity:.5}
 html,body{position:fixed;inset:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none;touch-action:manipulation;-webkit-text-size-adjust:100%}
@@ -222,21 +261,21 @@ body #nStreet{bottom:calc(var(--bb,150px) + 18px)}
 <body>
 <div id="map"></div>
 <div id="safetop"></div>
-<div id="set" class="hide"><div class="sh"><h1>Paramètres</h1><button class="x" id="setx" aria-label="Fermer">✕</button></div>
-<div class="sec">Navigation</div><div class="cd">
- <div class="rw"><span>Application externe<small>Mise en avant pour « Ouvrir dans »</small></span><div class="seg" id="sApp"><button data-sa="g">Google</button><button data-sa="w">Waze</button><button data-sa="a">Plans</button></div></div>
- <div class="rw"><span>Guidage vocal</span><input type="checkbox" class="sw" id="sVoice"></div>
- <div class="rw"><span>Nord en haut<small>Carte à plat, sans tourner avec la route</small></span><input type="checkbox" class="sw" id="sNorth"></div>
- <div class="rw"><span>Temps par adresse<small>Minutes passées sur place</small></span><input id="dwell" type="number" value="0" min="0"></div></div>
-<div class="sec">Véhicule</div><div class="cd">
- <div class="rw"><span>Consommation<small>L pour 100 km</small></span><input id="conso" type="number" value="6.5" step=".1"></div>
- <div class="rw"><span>Prix du carburant<small>€ par litre</small></span><input id="prix" type="number" value="1.80" step=".01"></div></div>
-<div class="sec">Carte et affichage</div><div class="cd">
- <div class="rw"><span>Vue satellite</span><input type="checkbox" class="sw" id="sSat"></div>
- <div class="rw"><span>Compteur de vitesse</span><input type="checkbox" class="sw" id="sSpeed"></div>
- <div class="rw"><span>Nom de la rue en cours</span><input type="checkbox" class="sw" id="sStreet"></div></div>
-<div class="sec">Autres</div><div class="cd"><div class="rw"><button class="ghost" id="sReset" style="width:100%">Réinitialiser les réglages</button></div></div>
-<p class="msg" style="text-align:center;margin-top:18px">OptiMaps · Prospectez plus, roulez moins.</p></div>
+<div id="set" class="hide"><div class="sh"><button class="bk hide" id="setbk" aria-label="Retour">‹</button><h1 id="setT">Paramètres</h1><button class="x" id="setx" aria-label="Fermer">✕</button></div><div class="pg" id="pg-main"><div class="cd nvl"><button class="nv" data-pg="general"><i class="ic" style="background:#06B6D4">⚙</i><span>Général</span><em>›</em></button><button class="nv" data-pg="map"><i class="ic" style="background:#10B981">🗺</i><span>Affichage de la carte</span><em>›</em></button><button class="nv" data-pg="voice"><i class="ic" style="background:#3B82F6">🔊</i><span>Voix et son</span><em>›</em></button></div><div class="sec">Préférences de conduite</div><div class="cd nvl"><button class="nv" data-pg="nav"><i class="ic" style="background:#6366F1">🧭</i><span>Navigation</span><em>›</em></button><button class="nv" data-pg="veh"><i class="ic" style="background:#F97316">⛽</i><span>Véhicule et carburant</span><em>›</em></button><button class="nv" data-pg="pro"><i class="ic" style="background:#EC4899">🏠</i><span>Prospection</span><em>›</em></button></div><div class="sec">Autres</div><div class="cd nvl"><button class="nv" data-pg="data"><i class="ic" style="background:#64748B">🔒</i><span>Données et confidentialité</span><em>›</em></button><button class="nv" data-pg="about"><i class="ic" style="background:#8B5CF6">ℹ</i><span>À propos</span><em>›</em></button></div></div><div class="pg hide" id="pg-general"><div class="cd"><div class="rw"><span>Langue<small>Autres langues bientôt</small></span><em class="val">Français</em></div><div class="rw"><span>Empêcher le verrouillage automatique<small>Écran allumé pendant la navigation</small></span><input type="checkbox" class="sw" id="sAwake"></div></div></div><div class="pg hide" id="pg-map"><div class="sec">Vue carte</div><div class="cd"><div class="seg" id="sView" style="margin:12px 0"><button data-v="3d">3D</button><button data-v="auto">Auto</button><button data-v="2d">2D</button></div><div class="rw"><span>Garder le nord en haut<small>Carte à plat, sans tourner avec la route</small></span><input type="checkbox" class="sw" id="sNorth"></div><div class="rw"><span>Vue satellite</span><input type="checkbox" class="sw" id="sSat"></div></div><div class="sec">Icône du véhicule</div><div class="cd"><div class="seg" id="sIcon" style="margin:12px 0"><button data-i="car">Voiture</button><button data-i="arrow">Flèche</button><button data-i="dot">Point</button></div></div><div class="sec">Informations affichées</div><div class="cd"><div class="rw"><span>Compteur de vitesse<small>Afficher sur la carte</small></span><input type="checkbox" class="sw" id="sSpeed"></div><div class="rw"><span>Nom de la rue en cours</span><input type="checkbox" class="sw" id="sStreet"></div></div></div><div class="pg hide" id="pg-voice"><div class="cd"><div class="rw"><span>Guidage vocal</span><input type="checkbox" class="sw" id="sVoice"></div><div class="rw"><span>Volume</span><input type="range" id="sVol" min="0.2" max="1" step="0.1" style="width:150px"></div><div class="seg" id="sRate" style="margin:4px 0 12px"><button data-r="0.85">Lente</button><button data-r="1">Normale</button><button data-r="1.2">Rapide</button></div><div class="rw"><button class="ghost" id="sTest" style="width:100%">▶ Tester la voix</button></div></div><p class="msg">La voix utilisée est celle de ton téléphone (français).</p></div><div class="pg hide" id="pg-nav"><div class="cd"><div class="rw"><span>Application externe<small>Mise en avant pour « Ouvrir dans »</small></span><div class="seg" id="sApp"><button data-sa="g">Google</button><button data-sa="w">Waze</button><button data-sa="a">Plans</button></div></div></div><p class="msg">Tu peux toujours naviguer directement dans OptiMaps.</p></div><div class="pg hide" id="pg-veh"><div class="cd"><div class="rw"><span>Consommation<small>L pour 100 km</small></span><input id="conso" type="number" value="6.5" step=".1"></div><div class="rw"><span>Prix du carburant<small>€ par litre</small></span><input id="prix" type="number" value="1.80" step=".01"></div></div><p class="msg">Sert à estimer l'argent économisé sur chaque tournée.</p></div><div class="pg hide" id="pg-pro"><div class="cd"><div class="rw"><span>Temps par adresse<small>Minutes passées sur place, ajoutées à l'heure d'arrivée</small></span><input id="dwell" type="number" value="0" min="0"></div></div></div><div class="pg hide" id="pg-data"><div class="cd"><div class="rw"><span>Position<small>Utilisée uniquement pendant l'usage, pour te guider</small></span><em class="val">Sur l'appareil</em></div><div class="rw"><span>Stockage<small>Réglages et adresses restent sur ton téléphone</small></span><em class="val">Local</em></div><div class="rw"><button class="ghost" id="sReset" style="width:100%">Réinitialiser les réglages</button></div></div><p class="msg">Pour chercher une adresse, le texte tapé est envoyé au service public Base Adresse Nationale, et les points au serveur de calcul d'itinéraire. Aucun compte n'est créé pour l'instant.</p></div><div class="pg hide" id="pg-about"><div class="cd"><div class="rw"><span>Version</span><em class="val">0.9 bêta</em></div><div class="rw"><span>Fondateur</span><em class="val">Octave Duflot</em></div></div><p class="msg" style="line-height:1.5">Cartes © OpenStreetMap contributors, OpenFreeMap, imagerie Esri. Adresses : Base Adresse Nationale. Itinéraires : OSRM.<br><br>OptiMaps · Prospectez plus, roulez moins.</p></div></div>
+<div id="menu" class="hide"><div class="mc"><button class="x" id="menux" aria-label="Fermer">✕</button>
+<div class="mh"><div class="av"><svg width="34" height="34" viewBox="0 0 40 40"><path d="M11 29C11 18 27 24 27 13" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="11" cy="29" r="3" fill="#fff"/><circle cx="27" cy="12" r="4" fill="#818CF8"/></svg></div><div><b>Bonjour !</b><small>Compte et profil : bientôt</small></div></div>
+<button class="mi pro" id="mSub"><i>★</i><span>OptiMaps Pro<small>Sans pub, plus de fonctionnalités</small></span><em>›</em></button>
+<button class="mi" id="mSet"><i>⚙</i><span>Paramètres</span><em>›</em></button>
+<button class="mi" id="mAbout"><i>ℹ</i><span>À propos</span><em>›</em></button>
+<p class="vr">OptiMaps 0.9 bêta · par Octave Duflot</p></div></div>
+<div id="sub" class="hide"><div class="sh"><button class="x" id="subx" aria-label="Fermer">✕</button></div>
+<div class="sb0"><div class="crown">★</div><h1>OptiMaps Pro</h1><p>Prospecte sans limite, sans publicité.</p></div>
+<div class="seg" id="subP"><button data-p="m">Mensuel</button><button data-p="y" class="on">Annuel <b class="tag">−33 %</b></button></div>
+<div class="pl"><div class="ph"><b>Gratuit</b><span>0 €</span></div><ul><li>Jusqu'à 10 adresses par tournée</li><li>Optimisation et navigation OptiMaps</li><li class="no">Publicités discrètes (jamais pendant la navigation)</li></ul></div>
+<div class="pl hi"><div class="bd">Recommandé</div><div class="ph"><b>Pro</b><span id="proP">39,99 €<small> /an</small></span></div><small id="proS" class="pn">soit 3,33 €/mois</small><ul><li>Zéro publicité</li><li>Jusqu'à 100 adresses par tournée</li><li>Historique et export des tournées</li><li>Notes, photos et statuts par adresse</li><li>Icônes de véhicule exclusives</li></ul></div>
+<div class="pl"><div class="ph"><b>Business</b><span>Sur devis</span></div><ul><li>Équipes et tournées partagées</li><li>Tableau de bord des performances</li><li>Support prioritaire</li></ul></div>
+<button class="cta" id="subGo" style="margin-top:20px">Me prévenir du lancement</button>
+<p class="msg" style="text-align:center">Tarifs proposés, pas encore définitifs. Aucun paiement n'est possible pour l'instant.</p></div>
 <div id="win"><div class="rg"><span class="pu"></span><svg viewBox="0 0 132 132"><circle class="c1" cx="66" cy="66" r="56" transform="rotate(-90 66 66)"/><path class="ck" d="M42 68l17 17 31-36"/></svg></div>
 <h2 id="wT">Itinéraire prêt</h2><div class="sb" id="wS"></div>
 <div class="cd"><div><b id="wA">0</b><small id="wAl">gagnées</small></div><div><b id="wB">0</b><small id="wBl">km en moins</small></div><div><b id="wC">0</b><small id="wCl">€ d'essence</small></div></div>
@@ -308,7 +347,7 @@ const norm=s=>(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCas
 const OSRM='https://router.project-osrm.org';
 const esc=s=>(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let S={start:null,items:[],order:[],geo:null,tot:null,app:localStorage.getItem('om_app')||'g'};
-const DEF={app:S.app,voice:true,dwell:0,conso:6.5,prix:1.8,sat:false,north:false,speed:true,street:true};
+const DEF={app:S.app,voice:true,dwell:0,conso:6.5,prix:1.8,sat:false,north:false,speed:true,street:true,awake:true,view:'auto',icon:'car',vol:1,rate:1};
 let SET={...DEF};try{SET={...DEF,...JSON.parse(localStorage.getItem('om_set')||'{}')}}catch(e){}
 S.app=SET.app;
 
@@ -335,13 +374,14 @@ function go(v){$('sheet').classList.remove('shut');[1,2,3].forEach(i=>$('v'+i).c
   const base=()=>sh.classList.contains('min')?'min':'open';
   gr.addEventListener('pointerdown',e=>{y0=e.clientY;dy=0;gr.setPointerCapture(e.pointerId);sh.classList.add('dragging')});
   gr.addEventListener('pointermove',e=>{if(y0==null)return;dy=e.clientY-y0;
-    const sh0=sh.classList.contains('shut')?sh.offsetHeight-34:0;sh.style.transform='translateY('+Math.max(-40,sh0+dy)+'px)'});
-  const end=()=>{if(y0==null)return;sh.classList.remove('dragging');sh.style.transform='';
+    sh.style.setProperty('--dy',Math.max(-60,dy)+'px')});
+  const end=()=>{if(y0==null)return;sh.classList.remove('dragging');sh.style.removeProperty('--dy');
     if(Math.abs(dy)<6){set(st==='shut'?pv:st==='min'?'open':'min')}
     else if(dy>50)set('shut');else if(dy<-50)set(st==='shut'?(pv==='shut'?'open':pv):'open');
     y0=null};
   gr.addEventListener('pointerup',end);gr.addEventListener('pointercancel',end);
   window.sheetOpen=()=>{sh.classList.remove('shut')};
+  sh.addEventListener('click',e=>{if(sh.classList.contains('shut')&&!e.target.closest('#grip'))set(pv==='shut'?'open':pv)});
 })();
 
 // ---- Géocodage ----
@@ -548,11 +588,14 @@ function fr(s){const m=s.maneuver,n=s.name?' sur '+s.name:'',d=DIR[m.modifier]||
   if(m.modifier==='uturn')return 'Faites demi-tour'+n;
   if(m.type==='continue'||m.type==='new name'||m.modifier==='straight')return 'Continuez tout droit'+n;
   return d?'Tournez '+d+n:'Continuez'+n}
-function say(t){if(N.mute||!('speechSynthesis' in window))return;const u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';speechSynthesis.cancel();speechSynthesis.speak(u)}
+function say(t){if(N.mute||!('speechSynthesis' in window))return;const u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';u.volume=SET.vol;u.rate=SET.rate;speechSynthesis.cancel();speechSynthesis.speak(u)}
 const ARR={left:'↰','slight left':'↖','sharp left':'↲',right:'↱','slight right':'↗','sharp right':'↳',straight:'↑',uturn:'↶'};
 const arrow=m=>m.type==='arrive'?'⚑':/roundabout|rotary/.test(m.type)?'⟳':ARR[m.modifier]||'↑';
 const fd=s=>{const m=Math.max(1,Math.round(s/60));return m>=60?Math.floor(m/60)+' h '+String(m%60).padStart(2,'0'):m+' min'};
 const CAR='<svg class="car" width="34" height="56" viewBox="0 0 34 56"><g fill="#0F172A"><rect x="1.5" y="10" width="5.5" height="12" rx="2.5"/><rect x="27" y="10" width="5.5" height="12" rx="2.5"/><rect x="1.5" y="34" width="5.5" height="12" rx="2.5"/><rect x="27" y="34" width="5.5" height="12" rx="2.5"/></g><rect x="5" y="3" width="24" height="50" rx="12" fill="#6366F1" stroke="#fff" stroke-width="2.5"/><rect x="9.5" y="14" width="15" height="9" rx="3" fill="#0F172A"/><rect x="10" y="24.5" width="14" height="11" rx="4" fill="#A5B4FC"/><rect x="9.5" y="38" width="15" height="6" rx="2.5" fill="#0F172A" opacity=".85"/><circle cx="10.5" cy="6.5" r="2" fill="#FDE68A"/><circle cx="23.5" cy="6.5" r="2" fill="#FDE68A"/></svg>';
+const ICONS={arrow:'<svg class="car" width="44" height="44" viewBox="0 0 44 44"><path d="M22 4L37 38 22 30 7 38z" fill="#6366F1" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>',
+ dot:'<svg class="car" width="40" height="40" viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="#6366F1" fill-opacity=".25"/><circle cx="20" cy="20" r="9" fill="#6366F1" stroke="#fff" stroke-width="3.5"/><path d="M20 1l5 8h-10z" fill="#6366F1" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>'};
+const carIcon=()=>ICONS[SET.icon]||CAR;
 function arrowSvg(m,sz){sz=sz||64;const t=m.type,md=m.modifier||'straight',H=pt=>`<polygon points="${pt}" fill="currentColor" stroke="none"/>`;
   const st='<path d="M32 60V26"/>'+H('16,30 32,6 48,30'),rt='<path d="M16 60V40a16 16 0 0 1 16-16h10"/>'+H('40,10 60,24 40,38');
   let b;
@@ -629,12 +672,12 @@ function tick(now){
   }else if(N.hd!=null)brg=N.hd;
   if(!pos)return;
   N.brg=ang(N.brg??brg,brg,Math.min(1,dt*6));
-  if(!N.car){const e=document.createElement('div');e.style.zIndex=10;e.innerHTML=CAR;
+  if(!N.car){const e=document.createElement('div');e.style.zIndex=10;e.innerHTML=carIcon();
     N.car=new maplibregl.Marker({element:e,rotationAlignment:'map',pitchAlignment:'map'}).setLngLat([pos.lon,pos.lat]).addTo(map)}
   N.car.setLngLat([pos.lon,pos.lat]).setRotation(N.brg);
   if(N.follow){const sp=N.sim?N.v:N.spd,zb=sp>20?15.6:sp>10?16.3:17,zt=sat?Math.min(zb,16.6):zb,nu=!!N.north;
     N.cz=N.cz==null?zt:N.cz+(zt-N.cz)*Math.min(1,dt*.8);N.cb=N.cb==null?N.brg:ang(N.cb,N.brg,Math.min(1,dt*2.5));
-    map.jumpTo({center:[pos.lon,pos.lat],bearing:nu?0:N.cb,pitch:nu?0:(sat?42:55),zoom:N.cz,padding:{top:Math.round(innerHeight*(nu?.12:.36)),bottom:0,left:0,right:0}})}
+    map.jumpTo({center:[pos.lon,pos.lat],bearing:nu?0:N.cb,pitch:nu?0:(SET.view==='2d'?0:SET.view==='3d'?60:(sat?42:55)),zoom:N.cz,padding:{top:Math.round(innerHeight*(nu?.12:.36)),bottom:0,left:0,right:0}})}
   if(now-(N.ui||0)>250){N.ui=now;ui(pos)}}
 // bandeau, barre du bas, durées : distance restante de l'étape en cours + étapes suivantes (jamais depuis le départ)
 function ui(pos){
@@ -673,7 +716,7 @@ async function startNav(){
   NUI.forEach(i=>$(i).classList.remove('hide'));
   $('nArr').textContent='⌖';$('nDist').textContent='';$('nIns').textContent='Recherche du signal GPS…';
   N.wid=navigator.geolocation.watchPosition(onpos,()=>{$('nIns').textContent='GPS indisponible : autorise la localisation'},{enableHighAccuracy:true,maximumAge:1000});
-  try{N.wl=await navigator.wakeLock.request('screen')}catch(e){}
+  if(SET.awake)try{N.wl=await navigator.wakeLock.request('screen')}catch(e){}
   N.raf=requestAnimationFrame(tick)}
 function stopNav(){
   N.on=false;cancelAnimationFrame(N.raf);navigator.geolocation.clearWatch(N.wid);if(N.wl)N.wl.release().catch(()=>{});
@@ -707,10 +750,33 @@ if(location.hash==='#sim')map.on('click',e=>onpos({coords:{latitude:e.lngLat.lat
  function fill(){$('conso').value=SET.conso;$('prix').value=SET.prix;$('dwell').value=SET.dwell;
   [['sVoice','voice'],['sNorth','north'],['sSpeed','speed'],['sStreet','street']].forEach(([i,k])=>$(i).checked=!!SET[k]);$('sSat').checked=sat;
   document.querySelectorAll('#sApp button').forEach(b=>b.classList.toggle('on',b.dataset.sa===SET.app));
+  $('sAwake').checked=!!SET.awake;$('sVol').value=SET.vol;
+  document.querySelectorAll('#sView button').forEach(b=>b.classList.toggle('on',b.dataset.v===SET.view));
+  document.querySelectorAll('#sIcon button').forEach(b=>b.classList.toggle('on',b.dataset.i===SET.icon));
+  document.querySelectorAll('#sRate button').forEach(b=>b.classList.toggle('on',+b.dataset.r===SET.rate));
   S.app=SET.app;N.mute=!SET.voice;N.north=!!SET.north;$('nMute').textContent=N.mute?'🔇':'🔊';$('nSpeed').style.display=SET.speed?'':'none'}
  fill();
- const open=()=>{$('sSat').checked=sat;$('set').classList.remove('hide')};
- $('setb').onclick=open;$('nSet').onclick=open;$('setx').onclick=()=>$('set').classList.add('hide');
+const PT={main:'Paramètres',general:'Général',map:'Affichage de la carte',voice:'Voix et son',nav:'Navigation',veh:'Véhicule et carburant',pro:'Prospection',data:'Données et confidentialité',about:'À propos'};
+ let pgs=['main'];
+ const showPg=id=>{document.querySelectorAll('#set .pg').forEach(x=>x.classList.toggle('hide',x.id!=='pg-'+id));$('setT').textContent=PT[id];$('setbk').classList.toggle('hide',id==='main');$('set').scrollTop=0};
+ const open=(pg)=>{pgs=['main'];if(pg&&pg!=='main')pgs.push(pg);$('sSat').checked=sat;fill();showPg(pgs[pgs.length-1]);$('menu').classList.add('hide');$('set').classList.remove('hide')};
+ document.querySelectorAll('#set .nv').forEach(b=>b.onclick=()=>{pgs.push(b.dataset.pg);showPg(b.dataset.pg)});
+ $('setbk').onclick=()=>{if(pgs.length>1)pgs.pop();showPg(pgs[pgs.length-1])};
+ $('setb').onclick=()=>$('menu').classList.remove('hide');$('nSet').onclick=()=>open('main');$('setx').onclick=()=>$('set').classList.add('hide');
+ $('menux').onclick=()=>$('menu').classList.add('hide');$('menu').onclick=e=>{if(e.target.id==='menu')$('menu').classList.add('hide')};
+ $('mSet').onclick=()=>open('main');$('mAbout').onclick=()=>open('about');
+ $('mSub').onclick=()=>{$('menu').classList.add('hide');$('sub').classList.remove('hide')};$('subx').onclick=()=>$('sub').classList.add('hide');
+ let per='y';document.querySelectorAll('#subP button').forEach(b=>b.onclick=()=>{per=b.dataset.p;document.querySelectorAll('#subP button').forEach(x=>x.classList.toggle('on',x===b));
+  $('proP').innerHTML=per==='y'?'39,99 €<small> /an</small>':'4,99 €<small> /mois</small>';$('proS').textContent=per==='y'?'soit 3,33 €/mois':'sans engagement'});
+ let wait=false;try{wait=localStorage.getItem('om_wait')==='1'}catch(e){}
+ const wr=()=>{$('subGo').textContent=wait?'✓ Intérêt noté sur cet appareil':'Me prévenir du lancement'};wr();
+ $('subGo').onclick=()=>{wait=!wait;try{localStorage.setItem('om_wait',wait?'1':'0')}catch(e){}wr()};
+ $('sAwake').onchange=e=>{SET.awake=e.target.checked;sv()};
+ document.querySelectorAll('#sView button').forEach(b=>b.onclick=()=>{SET.view=b.dataset.v;sv();fill()});
+ document.querySelectorAll('#sIcon button').forEach(b=>b.onclick=()=>{SET.icon=b.dataset.i;sv();fill();if(N.car)N.car.getElement().innerHTML=carIcon()});
+ document.querySelectorAll('#sRate button').forEach(b=>b.onclick=()=>{SET.rate=+b.dataset.r;sv();fill()});
+ $('sVol').oninput=e=>{SET.vol=+e.target.value;sv()};
+ $('sTest').onclick=()=>{const m=N.mute;N.mute=false;say('Dans deux cent mètres, tournez à droite.');N.mute=m};
  [['conso'],['prix'],['dwell']].forEach(([k])=>$(k).addEventListener('change',()=>{SET[k]=+$(k).value||0;sv()}));
  $('sVoice').onchange=e=>{SET.voice=e.target.checked;N.mute=!SET.voice;$('nMute').textContent=N.mute?'🔇':'🔊';if(N.mute&&'speechSynthesis' in window)speechSynthesis.cancel();sv()};
  $('sNorth').onchange=e=>{SET.north=N.north=e.target.checked;sv()};
