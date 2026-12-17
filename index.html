@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#0B1220"><script>(function(){var t='dark',a='blue',A={blue:['#6366F1','#4F46E5','#A5B4FC'],red:['#EF4444','#DC2626','#FCA5A5'],pink:['#EC4899','#DB2777','#F9A8D4'],green:['#22C55E','#16A34A','#86EFAC']};
 try{var q=JSON.parse(localStorage.getItem('om_set')||'{}');if(q.theme)t=q.theme;if(q.acc&&A[q.acc])a=q.acc}catch(e){}
 if(t==='auto')t=matchMedia('(prefers-color-scheme:light)').matches?'light':'dark';
-var r=document.documentElement;r.dataset.theme=t;r.dataset.acc=a;r.style.setProperty('--ac',A[a][0]);r.style.setProperty('--ac2',A[a][1]);r.style.setProperty('--ac3',A[a][2]);
+var r=document.documentElement;r.dataset.theme=t;r.dataset.acc=a;r.style.setProperty('--ac',A[a][0]);r.style.setProperty('--ac2',A[a][1]);r.style.setProperty('--ac3',A[a][2]);r.style.setProperty('--mint',A[a][0]);
 var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='dark'?'#0B1220':'#FFFFFF'})()</script>
 
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-v3-180.png">
@@ -51,7 +51,7 @@ details summary{cursor:pointer;color:var(--ac);font-weight:600;margin-top:14px}
 .it{display:flex;gap:12px;align-items:center;padding:11px 0;border-top:1px solid var(--ln)}
 .it .t{flex:1;min-width:0}.it small{display:block;color:var(--mu);font-size:12px;overflow:hidden;text-overflow:ellipsis}
 .it input{padding:6px 0;background:none;font-weight:500}
-.dot{width:12px;height:12px;border-radius:50%;flex:0 0 12px;background:var(--mint)}.dot.warn{background:var(--wa)}.dot.error{background:var(--er)}
+.dot{width:12px;height:12px;border-radius:50%;flex:0 0 12px;background:#10B981}.dot.warn{background:var(--wa)}.dot.error{background:var(--er)}
 .num{flex:0 0 28px;height:28px;border-radius:50%;background:var(--fl);display:grid;place-items:center;font-weight:700;font-size:13px}
 .num.d{background:var(--mint);color:#fff}
 .big{font-size:34px;font-weight:700;letter-spacing:-1.2px;line-height:1.1}.big span{font-size:17px;font-weight:500;color:var(--mu);letter-spacing:0}
@@ -168,6 +168,13 @@ html[data-theme=dark]{color-scheme:dark}html[data-theme=light]{color-scheme:ligh
 .acb{background:none;border:0;color:var(--tx);font:600 13px Inter,sans-serif;display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;flex:1}
 .acb b{width:46px;height:46px;border-radius:50%;display:block;box-shadow:inset 0 0 0 3px var(--sheet),0 0 0 2px transparent;transition:box-shadow .15s}
 .acb.on b{box-shadow:inset 0 0 0 3px var(--sheet),0 0 0 3px var(--tx)}
+#navbot .gr{width:40px;height:4px;margin:0 auto 6px}
+body .eta b{font-size:27px!important;letter-spacing:-.6px;line-height:1.05}
+body .eta span{font-size:16px!important;font-weight:600;line-height:1.2;color:#CBD5E1}
+.rb2,body #nQuit{width:44px!important;height:44px!important;flex:0 0 44px!important;font-size:18px}
+.rb2.ring{font-size:13px}
+body #navbot{padding:6px 16px calc(2px + env(safe-area-inset-bottom,0px))!important;border-radius:22px 22px 0 0}
+#navbot .nb{gap:8px}
 @media(prefers-reduced-motion:reduce){#splash{display:none}}
 @media(min-width:900px){#navtop,#navbot{left:50%;right:auto;width:440px;transform:translateX(-50%)}}
 html{background:var(--mapbg)}
@@ -252,7 +259,7 @@ body #nStreet{bottom:calc(var(--bb,150px) + 18px)}
 #nStreet{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(122px + env(safe-area-inset-bottom,0px));z-index:700;background:#0B1220;color:#fff;border-radius:14px;padding:8px 16px;font:600 15px Inter,sans-serif;max-width:56vw;text-align:center;box-shadow:0 4px 14px #0006;visibility:hidden}
 #nside{position:fixed;right:12px;top:calc(130px + env(safe-area-inset-top,0px));z-index:700;display:flex;flex-direction:column;gap:10px}
 #nside button{width:46px;height:46px;border-radius:50%;border:0;background:#0B1220;color:#fff;font-size:18px;box-shadow:0 4px 14px #0006}
-#nDone{position:fixed;right:14px;bottom:calc(112px + env(safe-area-inset-bottom,0px));z-index:700;height:60px;padding:0 24px;border:0;border-radius:30px;background:var(--mint);color:#fff;font:700 18px Inter,sans-serif;box-shadow:0 6px 18px rgba(16,185,129,.45)}
+#nDone{position:fixed;right:14px;bottom:calc(112px + env(safe-area-inset-bottom,0px));z-index:700;height:60px;padding:0 24px;border:0;border-radius:30px;background:var(--mint);color:#fff;font:700 18px Inter,sans-serif;box-shadow:none}
 #nDone.arr{animation:pulse 1.2s ease-in-out infinite}@keyframes pulse{50%{transform:scale(1.07)}}
 .tb{background:#0B1220;color:#fff;border-radius:10px;padding:5px 10px;font:600 13px Inter,sans-serif;box-shadow:0 2px 8px #0006;white-space:nowrap}
 .chk{display:flex;gap:10px;align-items:center;margin:12px 0 0;color:var(--tx);font-size:14px}.chk input{width:20px;height:20px;padding:0}
@@ -724,7 +731,7 @@ function ui(pos){
   const rest=S.order.filter(i=>!i.done),nx=rest[0];
   if(!nx){$('nArr').textContent='✓';$('nDist').textContent='';$('nIns').textContent='Tournée terminée';return}
   const idx=S.order.indexOf(nx),dw=(+$('dwell').value||0)*60,nbS=rest.filter(i=>!i.fin).length,g=N.guide;
-  $('nKmh').textContent=Math.round((N.sim?N.v:N.spd)*3.6);
+  $('nKmh').textContent=Math.round(((N.sim?N.v:N.spd)||0)*3.6);
   if(!g||g.t!==nx){if(Date.now()-N.lt>3000&&N.pos)loadGuide();$('nArr').textContent='⌖';$('nDist').textContent='';$('nIns').textContent="Calcul de l'itinéraire…";return}
   const leg=g.legs[0],rl=Math.max(0,leg.total-N.s);
   if(!N.arr&&(rl<30||hav(pos.lat,pos.lon,nx.lat,nx.lon)<30)){N.arr=true;navigator.vibrate&&navigator.vibrate(200);say(nx.fin?'Vous êtes arrivé à destination':'Vous êtes arrivé')}
@@ -839,7 +846,7 @@ const PT={main:'Paramètres',look:'Apparence',general:'Général',map:'Affichage
  const effTheme=()=>SET.theme==='auto'?(matchMedia('(prefers-color-scheme:light)').matches?'light':'dark'):SET.theme;
  function applyLook(redraw){
   const r=document.documentElement,a=ACCS[SET.acc]||ACCS.blue,t=effTheme(),was=r.dataset.theme;
-  r.dataset.theme=t;r.dataset.acc=SET.acc;r.style.setProperty('--ac',a[0]);r.style.setProperty('--ac2',a[1]);r.style.setProperty('--ac3',a[2]);
+  r.dataset.theme=t;r.dataset.acc=SET.acc;r.style.setProperty('--ac',a[0]);r.style.setProperty('--ac2',a[1]);r.style.setProperty('--ac3',a[2]);r.style.setProperty('--mint',a[0]);
   const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='dark'?'#0B1220':'#FFFFFF';
   if(redraw){
    if(was!==t&&!sat)map.setStyle(STY.plan);
