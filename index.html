@@ -225,7 +225,9 @@ body #nDist{font-size:42px;letter-spacing:-1.2px;line-height:1.05}
 body #navtop b#nIns{font-size:28px;line-height:1.15;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #nThen{flex-basis:100%;align-items:center;gap:10px;background:rgba(255,255,255,.08);border-radius:14px;padding:6px 14px;color:#fff;font:600 15px Inter,sans-serif}
 #nThen i{font-style:normal;font-weight:600;color:var(--ac3);font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-body #navbot{display:block;padding:9px 16px calc(14px + env(safe-area-inset-bottom,0px) + var(--gap,0px));border-radius:26px 26px 0 0;overflow:visible;height:auto}
+body #navbot{display:block;bottom:0!important;padding:8px 16px calc(6px + env(safe-area-inset-bottom,0px))!important;border-radius:26px 26px 0 0;overflow:visible;height:auto}
+#navbot::after{content:'';position:absolute;left:0;right:0;top:100%;height:240px;background:#0B1220}
+html:has(body.nav){background:#0B1220!important}
 #navbot .gr{display:block;width:44px;height:5px;border-radius:3px;background:rgba(255,255,255,.28);margin:0 auto 8px}
 #navbot .nb{display:flex;align-items:center;justify-content:space-between;gap:12px}
 body .eta{flex:1;text-align:center}body .eta b{font-size:38px;letter-spacing:-1.2px;line-height:1.05}
@@ -236,9 +238,9 @@ body #nQuit{position:static;transform:none;width:56px;height:56px;font-size:22px
 body #nside,body #nleft{top:calc(var(--bh,150px) + 12px)}
 body.nav #cmp{top:calc(var(--bh,150px) + 12px + 66px)}
 #xapp{top:calc(var(--bh,150px) + 12px + 132px)}
-body #nDone{bottom:calc(var(--bb,150px) - var(--gap,0px) + 14px)}
-body #nSpeed{bottom:calc(var(--bb,150px) - var(--gap,0px) + 14px)}
-body #nStreet{bottom:calc(var(--bb,150px) - var(--gap,0px) + 18px)}
+body #nDone{bottom:calc(var(--bb,150px) + 14px)}
+body #nSpeed{bottom:calc(var(--bb,150px) + 14px)}
+body #nStreet{bottom:calc(var(--bb,150px) + 18px)}
 @media(min-width:900px){#sheet,#sheet.min{left:16px;right:auto;top:72px;bottom:16px;width:410px;max-height:none;border-radius:24px}#grip{display:none}.top{left:442px}}
 #navtop{top:0;left:0;right:0;border-radius:0 0 24px 24px;padding:calc(34px + env(safe-area-inset-top,0px)) 20px 16px;background:#0B1220}
 #nDist{font-size:32px;font-weight:700;letter-spacing:-1px;line-height:1.05}#navtop b{color:var(--ac3);font-size:23px}
@@ -650,7 +652,7 @@ const ang=(a,b,k)=>a+(((b-a+540)%360)-180)*k;
 const brgOf=(a,b)=>{const k=Math.cos(a[1]*RAD);return(Math.atan2((b[0]-a[0])*k,b[1]-a[1])/RAD+360)%360};
 function setLine(id,coords,color,w,op){
   const d={type:'Feature',geometry:{type:'LineString',coordinates:coords.length>1?coords:[[0,0],[0,0]]}};
-  if(map.getSource(id)){map.getSource(id).setData(d);return}
+  if(map.getSource(id)){map.getSource(id).setData(d);if(map.getLayer(id)&&map.getPaintProperty(id,'line-color')!==color)map.setPaintProperty(id,'line-color',color);return}
   map.addSource(id,{type:'geojson',data:d});const ly={'line-cap':'round','line-join':'round'};
   map.addLayer({id:id+'c',type:'line',source:id,layout:ly,paint:{'line-color':'#fff','line-width':w+4,'line-opacity':op}});
   map.addLayer({id,type:'line',source:id,layout:ly,paint:{'line-color':color,'line-width':w,'line-opacity':op}})}
