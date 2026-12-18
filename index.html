@@ -381,11 +381,11 @@ body #navtop b#nIns{display:block!important;white-space:normal!important;overflo
 <div id="subs" class="hide"><div class="sh"><button class="x" id="subx" aria-label="Fermer">✕</button></div>
 <div class="sb0"><div class="crown">★</div><h1>OptiMaps Pro</h1><p>Prospecte sans limite, sans publicité.</p></div>
 <div class="seg" id="subP"><button data-p="m">Mensuel</button><button data-p="y" class="on">Annuel <b class="tag">−33 %</b></button></div>
-<div class="pl"><div class="ph"><b>Gratuit</b><span>0 €</span></div><ul><li>Jusqu'à 10 adresses par tournée</li><li>Optimisation et navigation OptiMaps</li><li class="no">Publicités discrètes (jamais pendant la navigation)</li></ul></div>
-<div class="pl hi"><div class="bd">Recommandé</div><div class="ph"><b>Pro</b><span id="proP">39,99 €<small> /an</small></span></div><small id="proS" class="pn">soit 3,33 €/mois</small><ul><li>Zéro publicité</li><li>Jusqu'à 100 adresses par tournée</li><li>Historique et export des tournées</li><li>Notes, photos et statuts par adresse</li><li>Icônes de véhicule exclusives</li></ul></div>
-<div class="pl"><div class="ph"><b>Business</b><span>Sur devis</span></div><ul><li>Équipes et tournées partagées</li><li>Tableau de bord des performances</li><li>Support prioritaire</li></ul></div>
+<div class="pl" data-plan="free"><div class="ph"><b>Gratuit</b><span>0 €</span></div><ul><li>Jusqu'à 10 adresses par tournée</li><li>Optimisation et navigation OptiMaps</li><li class="no">Publicités discrètes (jamais pendant la navigation)</li></ul></div>
+<div class="pl hi" data-plan="pro"><div class="bd">Recommandé</div><div class="ph"><b>Pro</b><span id="proP">39,99 €<small> /an</small></span></div><small id="proS" class="pn">soit 3,33 €/mois</small><ul><li>Zéro publicité</li><li>Jusqu'à 100 adresses par tournée</li><li>Historique et export des tournées</li><li>Notes, photos et statuts par adresse</li><li>Icônes de véhicule exclusives</li></ul></div>
+<div class="pl" data-plan="biz"><div class="ph"><b>Business</b><span>Sur devis</span></div><ul><li>Équipes et tournées partagées</li><li>Tableau de bord des performances</li><li>Support prioritaire</li></ul></div>
 <button class="cta" id="subGo" style="margin-top:20px">Ça m'intéresse</button>
-<p class="msg" style="text-align:center">Tarifs proposés, pas encore définitifs. Aucun paiement n'est possible pour l'instant.</p></div>
+<p class="msg" style="text-align:center">Tarifs proposés, pas encore définitifs. Aucun paiement n'est possible pour l'instant : ton choix est seulement noté sur ton téléphone.</p></div>
 <div id="win"><div class="rg"><span class="pu"></span><svg viewBox="0 0 132 132"><circle class="c1" cx="66" cy="66" r="56" transform="rotate(-90 66 66)"/><path class="ck" d="M42 68l17 17 31-36"/></svg></div>
 <h2 id="wT">Itinéraire prêt</h2><div class="sb" id="wS"></div>
 <div class="cd"><div><b id="wA">0</b><small id="wAl">gagnées</small></div><div><b id="wB">0</b><small id="wBl">km en moins</small></div><div><b id="wC">0</b><small id="wCl">€ d'essence</small></div></div>
@@ -956,8 +956,16 @@ const PT={main:'Paramètres',look:'Apparence',general:'Général',map:'Affichage
  let per='y';document.querySelectorAll('#subP button').forEach(b=>b.onclick=()=>{per=b.dataset.p;document.querySelectorAll('#subP button').forEach(x=>x.classList.toggle('on',x===b));
   $('proP').innerHTML=per==='y'?'39,99 €<small> /an</small>':'4,99 €<small> /mois</small>';$('proS').textContent=per==='y'?'soit 3,33 €/mois':'sans engagement'});
  let wait=false;try{wait=localStorage.getItem('om_wait')==='1'}catch(e){}
- const wr=()=>{$('subGo').textContent=wait?'✓ Intérêt noté sur cet appareil':'Ça m\'intéresse'};wr();
- $('subGo').onclick=()=>{wait=!wait;try{localStorage.setItem('om_wait',wait?'1':'0')}catch(e){}wr()};
+ let plan='pro',per2=()=>document.querySelector('#subP button.on')&&document.querySelector('#subP button.on').dataset.p==='m';
+ const wr=()=>{const g=$('subGo');
+  document.querySelectorAll('#subs .pl').forEach(x=>{x.style.borderColor=x.dataset.plan===plan?'var(--ac)':'transparent';x.style.cursor='pointer'});
+  g.textContent=plan==='free'?'Continuer en gratuit':plan==='biz'?'Demander un devis':(wait?'✓ Intérêt noté pour Pro':'Passer à Pro · '+(per2()?'4,99 €/mois':'39,99 €/an'))};wr();
+ document.querySelectorAll('#subs .pl').forEach(x=>x.onclick=()=>{plan=x.dataset.plan;wr()});
+ document.querySelectorAll('#subP button').forEach(b=>b.addEventListener('click',()=>setTimeout(wr,0)));
+ $('subGo').onclick=()=>{
+  if(plan==='free'){$('subs').classList.add('hide');return}
+  wait=true;try{localStorage.setItem('om_wait','1');localStorage.setItem('om_plan',plan)}catch(e){}wr();
+  toast(plan==='biz'?'Demande notée. Les offres Business arrivent bientôt, sur devis.':'Choix noté. Le paiement n\'est pas encore ouvert : tu seras le premier informé du lancement de Pro.')};
  $('sAwake').onchange=e=>{SET.awake=e.target.checked;sv()};
  document.querySelectorAll('#sView button').forEach(b=>b.onclick=()=>{SET.view=b.dataset.v;sv();fill()});
  document.querySelectorAll('#sIcon button').forEach(b=>b.onclick=()=>{SET.icon=b.dataset.i;sv();fill();if(N.car)N.car.getElement().innerHTML=carIcon()});
@@ -1044,7 +1052,7 @@ const PT={main:'Paramètres',look:'Apparence',general:'Général',map:'Affichage
   $('resNo').onclick=()=>{lsDel('om_tour');$('resume').classList.add('hide')}}catch(e){lsDel('om_tour')}})();
 (()=>{const sp=$('splash');if(matchMedia('(prefers-reduced-motion:reduce)').matches){sp.remove();return}
   const first=!lsGet('om_seen');lsSet('om_seen','1');
-  const end=()=>{sp.classList.add('out');setTimeout(()=>sp.remove(),600)};setTimeout(end,first?3600:1400);sp.onclick=end})();
+  const end=()=>{sp.classList.add('out');setTimeout(()=>sp.remove(),600)};setTimeout(end,3600);sp.onclick=end})();
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
