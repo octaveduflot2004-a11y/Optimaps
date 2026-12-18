@@ -608,7 +608,27 @@ function routeLayers(){
   map.addSource('route',{type:'geojson',data:d});const l={'line-cap':'round','line-join':'round'};
   map.addLayer({id:'rc',type:'line',source:'route',layout:l,paint:{'line-color':'#ffffff','line-width':10}});
   map.addLayer({id:'rl',type:'line',source:'route',layout:l,paint:{'line-color':AC(),'line-width':6}});if(N.on)['rc','rl'].forEach(x=>map.setLayoutProperty(x,'visibility','none'))}
-map.on('style.load',()=>{try{routeLayers();if(N.on&&N.guide)paintGuide()}catch(e){}});
+// Couleurs de la carte aux couleurs d'OptiMaps : bleu nuit plus clair en sombre, beige en clair.
+const MAPC={dark:{bg:'#18233A',water:'#1F3F66',park:'#1C3B3F',bld:'#22304D',road:'#2F3D5C',major:'#43557C',cas:'#141D31',rail:'#33415F',bnd:'#4A5A80',txt:'#B6C2DC',halo:'#18233A'},
+ light:{bg:'#F3EBDD',water:'#BCD6E3',park:'#D8E1C2',bld:'#E7DAC4',road:'#FFFDF8',major:'#FFF3D6',cas:'#D9CBB1',rail:'#CDBFA6',bnd:'#B9A98E',txt:'#5B5144',halo:'#F3EBDD'}};
+function paintMap(){
+  if(sat)return;const C=MAPC[document.documentElement.dataset.theme==='dark'?'dark':'light'];let L=[];
+  try{L=map.getStyle().layers||[]}catch(e){return}
+  const P=(id,k,v)=>{try{map.setPaintProperty(id,k,v)}catch(e){}};
+  for(const l of L){const id=l.id||'',t=l.type;
+    if(t==='background')P(id,'background-color',C.bg);
+    else if(t==='fill'){const c=/water/i.test(id)?C.water:/park|wood|forest|grass|green|garden|cemetery|golf|pitch|landcover/i.test(id)?C.park:/build/i.test(id)?C.bld:C.bg;P(id,'fill-color',c);P(id,'fill-outline-color',c)}
+    else if(t==='fill-extrusion')P(id,'fill-extrusion-color',C.bld);
+    else if(t==='line'){
+      if(/water/i.test(id))P(id,'line-color',C.water);
+      else if(/rail/i.test(id))P(id,'line-color',C.rail);
+      else if(/bound|admin/i.test(id))P(id,'line-color',C.bnd);
+      else if(/casing|case/i.test(id))P(id,'line-color',C.cas);
+      else if(/motorway|trunk|primary|major/i.test(id))P(id,'line-color',C.major);
+      else if(/road|highway|street|path|bridge|tunnel|minor|service|link|secondary|tertiary|track|pedestrian/i.test(id))P(id,'line-color',C.road)}
+    else if(t==='symbol'&&l.layout&&l.layout['text-field']){P(id,'text-color',C.txt);P(id,'text-halo-color',C.halo)}}
+}
+map.on('style.load',()=>{try{paintMap()}catch(e){}try{routeLayers();if(N.on&&N.guide)paintGuide()}catch(e){}});
 function toggleSat(){sat=!sat;SET.sat=sat;lsSet('om_set',JSON.stringify(SET));map.setStyle(sat?STY.sat:STY.plan);if($('sSat'))$('sSat').checked=sat}
 $('lay').onclick=toggleSat;
 $('ctr').onclick=()=>{S.geo?fit():navigator.geolocation.getCurrentPosition(p=>fly(p.coords.latitude,p.coords.longitude,15),()=>toast('Position indisponible. Autorise la localisation dans les réglages de ton iPhone.'))};
