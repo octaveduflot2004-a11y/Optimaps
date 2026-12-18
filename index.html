@@ -12,13 +12,13 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.content='#0B1220'}
 
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-v3-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="OptiMaps">
+<meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="OptiMaps">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%230F172A'/%3E%3Cpath d='M11 29C11 18 27 24 27 13' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='11' cy='29' r='3' fill='%23fff'/%3E%3Ccircle cx='27' cy='12' r='4' fill='%23818CF8'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#0F172A;--ac:#5558E8;--ac2:#4F46E5;--ac3:#A5B4FC;--mint:#10B981;--wa:#F59E0B;--er:#E11D48;--sf:rgba(255,255,255,.88);--tx:#0F172A;--mu:#64748B;--ln:rgba(15,23,42,.08);--fl:#F1F5F9}
+:root{--ink:#0F172A;--ac:#5558E8;--ac2:#4F46E5;--ac3:#A5B4FC;--mint:#10B981;--wa:#F59E0B;--er:#E11D48;--sf:rgba(244,237,224,.92);--tx:#0F172A;--mu:#6B6454;--ln:rgba(70,50,20,.12);--fl:#F4EDE0}
 html[data-theme=dark]{--sf:rgba(15,23,42,.9);--tx:#F1F5F9;--mu:#94A3B8;--ln:rgba(255,255,255,.1);--fl:rgba(255,255,255,.07)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0}
@@ -67,7 +67,7 @@ details summary{cursor:pointer;color:var(--ac);font-weight:600;margin-top:14px}
 .pin b{transform:rotate(45deg);color:#fff;font:700 12px Inter}
 .pin.nx{background:var(--ac);width:38px;height:38px}.pin.dn{background:var(--mint)}.pin.st{background:#fff}.pin.st b{color:var(--ink)}
 html[data-theme=dark]{--sheet:#0B1220;--mapbg:#0B1220}
-:root{--sheet:#fff;--mapbg:#F2F3F0}
+:root{--sheet:#E8DCC4;--mapbg:#F3EBDD}
 html[data-theme=dark]{--sheet:#0B1220;--mapbg:#0B1220}
 html{background:var(--mapbg)}#map{background:var(--mapbg)}
 #sheet.glass{background:var(--sheet);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 -8px 32px rgba(15,23,42,.16)}
@@ -83,7 +83,7 @@ html{background:var(--mapbg)}#map{background:var(--mapbg)}
 #navbot{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:700;border-radius:22px;padding:14px 16px}
 body.nav #sheet,body.nav .top{display:none}
 .me{width:20px;height:20px;border-radius:50%;background:var(--ac);border:3px solid #fff;box-shadow:0 0 0 9px color-mix(in srgb,var(--ac) 25%,transparent)}
-:root{--pop:#fff}html[data-theme=dark]{--pop:#1E293B}
+:root{--pop:#F4EDE0}html[data-theme=dark]{--pop:#1E293B}
 .sg{position:absolute;top:100%;left:0;right:0;margin-top:6px;background:var(--pop);border-radius:14px;box-shadow:0 10px 30px rgba(15,23,42,.3);overflow:hidden;z-index:5}
 .sg button{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--ln);padding:12px 14px;color:var(--tx);font:500 14px Inter,sans-serif;border-radius:0}
 .sg button:first-child{border-top:0}.sg small{display:block;color:var(--mu);font-weight:400;font-size:12px}
@@ -388,7 +388,7 @@ html.rtl body span,html.rtl body b,html.rtl body small,html.rtl body p,html.rtl 
 .ht .dt{font-weight:700}
 .hs{padding:8px 0 4px 6px}
 .hs div.r{display:flex;gap:9px;align-items:flex-start;padding:6px 0;font-size:14px}
-.dot{width:10px;height:10px;border-radius:50%;flex:none;margin-top:5px;background:var(--ln)}
+.sdt{width:10px;height:10px;border-radius:50%;flex:none;margin-top:5px;background:var(--ln)}
 .hs .th{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
 .th img,.phs img{width:56px;height:56px;object-fit:cover;border-radius:10px;cursor:pointer}
 .hs .ghost{margin-top:8px;font-size:13px;padding:8px 12px;color:#EF4444}
@@ -400,7 +400,7 @@ html.rtl body span,html.rtl body b,html.rtl body small,html.rtl body p,html.rtl 
 .chs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
 .chs button{border:1.5px solid var(--ln);background:none;color:var(--tx);border-radius:99px;padding:9px 13px;font:600 14px Inter,sans-serif;cursor:pointer;display:flex;align-items:center;gap:7px}
 .chs button.on{border-color:var(--ac);background:var(--fl)}
-.chs .dot{margin:0}
+.chs .sdt{margin:0}
 #stN{width:100%;min-height:84px;resize:vertical;border:0;border-radius:14px;background:var(--fl);color:var(--tx);padding:12px;font:15px Inter,sans-serif;box-sizing:border-box}
 .phs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 0}
 .phs .pw{position:relative}.phs .pw b{position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:50%;background:#EF4444;color:#fff;font-size:12px;display:grid;place-items:center;cursor:pointer}
@@ -1261,7 +1261,7 @@ function recTour(){
   try{lsSet('om_hist',JSON.stringify(h))}catch(er){}S._rid=e.id;try{menuHead()}catch(er){}}
 // fiche d'un arrêt
 let SI=null,SS='';
-const stRender=()=>{$('stS').innerHTML=Object.entries(ST).map(([k,v])=>`<button type="button" data-s="${k}" class="${SS===k?'on':''}"><span class="dot" style="background:${v[1]}"></span>${v[0]}</button>`).join('');
+const stRender=()=>{$('stS').innerHTML=Object.entries(ST).map(([k,v])=>`<button type="button" data-s="${k}" class="${SS===k?'on':''}"><span class="sdt" style="background:${v[1]}"></span>${v[0]}</button>`).join('');
   document.querySelectorAll('#stS [data-s]').forEach(b=>b.onclick=()=>{SS=SS===b.dataset.s?'':b.dataset.s;stRender()})};
 const thumbs=async(box,ids,del)=>{box.innerHTML='';for(const id of ids){let d=null;try{d=await PDB.get(id)}catch(e){}if(!d)continue;
   const w=document.createElement('div');w.className='pw';const im=new Image();im.src=d;im.onclick=()=>{$('pvI').src=d;$('pv').classList.remove('hide')};w.appendChild(im);
@@ -1286,7 +1286,7 @@ function hpRender(){
   $('hlist').innerHTML=h.length?h.map((e,i)=>`<div class="ht"><button type="button" data-h="${i}"><span><span class="dt">${new Date(e.ts).toLocaleDateString(speechLang(),{weekday:'short',day:'numeric',month:'short'})}</span><small>${e.done} / ${e.n} adresses · ${fmt(e.km,1)} km${e.sav>0?' · −'+fmt(e.sav,1)+' km':''}</small></span><em style="font-style:normal;color:var(--mu)">›</em></button><div class="hs hide" id="hs${i}"></div></div>`).join(''):'<p class="msg">Aucune tournée pour l\'instant. Elles apparaissent ici dès que tu en termines une.</p>';
   document.querySelectorAll('#hlist [data-h]').forEach(b=>b.onclick=()=>hOpen(+b.dataset.h))}
 async function hOpen(i){const box=$('hs'+i),e=hist()[i];if(!box||!e)return;if(!box.classList.contains('hide')){box.classList.add('hide');return}
-  box.innerHTML=e.stops.map((p,k)=>`<div class="r"><span class="dot" style="${p.st?'background:'+ST[p.st][1]:''}"></span><div style="flex:1;min-width:0"><div>${k+1}. ${esc(p.q)}${p.done?' ✓':''}</div>${p.st?`<small>${ST[p.st][0]}</small>`:''}${p.note?`<small>${esc(p.note)}</small>`:''}<div class="th" id="th${i}_${k}"></div></div></div>`).join('')+'<button type="button" class="ghost" data-d="'+i+'">Supprimer cette tournée</button>';
+  box.innerHTML=e.stops.map((p,k)=>`<div class="r"><span class="sdt" style="${p.st?'background:'+ST[p.st][1]:''}"></span><div style="flex:1;min-width:0"><div>${k+1}. ${esc(p.q)}${p.done?' ✓':''}</div>${p.st?`<small>${ST[p.st][0]}</small>`:''}${p.note?`<small>${esc(p.note)}</small>`:''}<div class="th" id="th${i}_${k}"></div></div></div>`).join('')+'<button type="button" class="ghost" data-d="'+i+'">Supprimer cette tournée</button>';
   box.classList.remove('hide');
   box.querySelector('[data-d]').onclick=()=>{if(!confirm(tr('Supprimer cette tournée de l\'historique ?')))return;const h=hist(),x=h.splice(i,1)[0];(x.stops||[]).forEach(p=>(p.ph||[]).forEach(id=>PDB.del(id)));if(x.id===S._rid)S._rid=null;lsSet('om_hist',JSON.stringify(h));hpRender();menuHead()};
   for(let k=0;k<e.stops.length;k++){const t=$('th'+i+'_'+k);if(t&&(e.stops[k].ph||[]).length)thumbs(t,e.stops[k].ph,false)}}
