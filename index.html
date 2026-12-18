@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>OptiMaps</title>
-<meta name="theme-color" content="#0B1220"><script>(function(){var t='dark',a='blue',A={blue:['#5558E8','#4F46E5','#A5B4FC'],red:['#DC2626','#B91C1C','#FCA5A5'],pink:['#DB2777','#BE185D','#F9A8D4'],green:['#15803D','#166534','#86EFAC']};
+<meta name="theme-color" content="#0B1220"><script>(function(){var t='dark',a='blue',A={blue:['#5558E8','#4F46E5','#A5B4FC'],red:['#DC2626','#B91C1C','#FCA5A5'],pink:['#DB2777','#A3124E','#F9A8D4'],green:['#15803D','#166534','#86EFAC']};
 try{var q=JSON.parse(localStorage.getItem('om_set')||'{}');if(q.theme)t=q.theme;if(q.acc&&A[q.acc])a=q.acc}catch(e){}
 if(t!=='dark'&&t!=='light'&&t!=='auto')t='dark';if(t==='auto')t=matchMedia('(prefers-color-scheme:light)').matches?'light':'dark';
 var r=document.documentElement;r.dataset.theme=t;r.dataset.acc=a;r.style.setProperty('--ac',A[a][0]);r.style.setProperty('--ac2',A[a][1]);r.style.setProperty('--ac3',A[a][2]);r.style.setProperty('--act',t==='dark'?A[a][2]:A[a][1]);r.style.setProperty('--mint',A[a][0]);
@@ -308,7 +308,7 @@ body #nStreet{bottom:calc(var(--bb,150px) + 18px)}
 #win.vis .cd>div:nth-child(1){animation-delay:1.5s}#win.vis .cd>div:nth-child(2){animation-delay:1.65s}#win.vis .cd>div:nth-child(3){animation-delay:1.8s}
 #win .cd b{display:block;font-size:30px;font-weight:800;letter-spacing:-1px;color:#10B981;font-variant-numeric:tabular-nums}
 #win .cd small{font-size:13px;color:#94A3B8;font-weight:600}
-#win .ft{font-size:12px;color:#64748B;max-width:340px;margin:6px 0 26px;opacity:0}
+#win .ft{font-size:12px;color:#94A3B8;max-width:340px;margin:6px 0 26px;opacity:0}
 #win.vis .ft{animation:wu .6s 2s forwards}
 #win button{width:100%;max-width:380px;border:0;border-radius:18px;padding:18px;font-size:18px;font-weight:700;background:var(--ac);color:#fff;opacity:0;font-family:inherit}
 #win.vis button{animation:wu .6s 2.1s forwards}
@@ -411,8 +411,8 @@ html.rtl body span,html.rtl body b,html.rtl body small,html.rtl body p,html.rtl 
 /* correctifs audit */
 html[data-theme=light] .cd .ghost:not(.pri),html[data-theme=light] .nxt .ghost:not(.pri),html[data-theme=light] .cd input:not(.sw):not([type=range]),html[data-theme=light] .cd textarea{background:var(--sheet)}
 html[data-theme=light] #hp .cd .ghost:not(.pri){background:var(--sheet)}
-#menu .mi.pro small,#menu .mi.pro em{color:#E0E7FF}
-:root{--okt:#047857}html[data-theme=dark]{--okt:#6EE7B7}
+#menu .mi.pro small,#menu .mi.pro em{color:#fff;opacity:.92}
+:root{--okt:#066B4E}html[data-theme=dark]{--okt:#6EE7B7}
 .pill.g{color:var(--okt)}
 a.ghost{white-space:nowrap}
 .hs .ghost{color:#B91C1C}html[data-theme=dark] .hs .ghost{color:#F87171}
@@ -442,7 +442,7 @@ a.ghost{white-space:nowrap}
 <div class="pg hide" id="pg-fuel"><div class="cd nvl"><button class="vo" data-fu="sp95"><i class="ic2"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M4 21h12M7.500 8h5M15 10h2a2 2 0 0 1 2 2v4.500a1.500 1.500 0 0 0 3 0V9l-3-3"/></svg></i><span><b>SP95-E10</b></span><i class="ck"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></i></button><button class="vo" data-fu="sp98"><i class="ic2"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M4 21h12M7.500 8h5M15 10h2a2 2 0 0 1 2 2v4.500a1.500 1.500 0 0 0 3 0V9l-3-3"/></svg></i><span><b>SP98</b></span><i class="ck"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></i></button><button class="vo" data-fu="e85"><i class="ic2"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M4 21h12M7.500 8h5M15 10h2a2 2 0 0 1 2 2v4.500a1.500 1.500 0 0 0 3 0V9l-3-3"/></svg></i><span><b>E85</b></span><i class="ck"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></i></button><button class="vo" data-fu="gpl"><i class="ic2"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M4 21h12M7.500 8h5M15 10h2a2 2 0 0 1 2 2v4.500a1.500 1.500 0 0 0 3 0V9l-3-3"/></svg></i><span><b>GPL</b></span><i class="ck"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></i></button><button class="vo" data-fu="gazole"><i class="ic2"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M4 21h12M7.500 8h5M15 10h2a2 2 0 0 1 2 2v4.500a1.500 1.500 0 0 0 3 0V9l-3-3"/></svg></i><span><b>Gazole</b></span><i class="ck"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></i></button><button class="vo" data-fu="elec"><i class="ic2"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3 6 13.500h5L10 21l7-10.500h-5z"/></svg></i><span><b>Électrique</b></span><i class="ck"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></i></button></div></div>
 <div class="pg hide" id="pg-pro"><div class="cd"><div class="rw"><span>Temps par adresse<small>Minutes passées sur place, ajoutées à l'heure d'arrivée</small></span><input id="dwell" type="number" value="0" min="0"></div></div></div><div class="pg hide" id="pg-data"><div class="cd"><div class="rw"><span>Position<small>Envoyée au service d'adresses et au calcul d'itinéraire. OptiMaps ne garde que l'adresse de départ de ta tournée en cours, sur ton téléphone.</small></span></div><div class="rw"><span>Stockage<small>Réglages, profil, historique, notes, statuts et photos : sur ton téléphone seulement. Supprimer l'app ou ses données les efface.</small></span></div><div class="rw"><button class="ghost" id="sReset" style="width:100%">Réinitialiser les réglages</button></div></div><p class="msg" style="line-height:1.5">Services contactés : Base Adresse Nationale (adresses tapées ou collées, et ta position avec « Ma position »), serveur OSRM (coordonnées des étapes pour calculer l'itinéraire), OpenFreeMap et Esri (cartes), Google Fonts et jsDelivr (police et bibliothèque de carte : ton adresse IP leur est visible), TomTom seulement si tu saisis une clé (coordonnées des étapes). Aucun compte, aucune publicité, aucune donnée vendue.<br><br>Les adresses de tes prospects sont des données personnelles de tiers. Cette version de démonstration n'a pas encore de politique de confidentialité complète : elle sera publiée avant la sortie publique.</p></div><div class="pg hide" id="pg-about"><div class="cd"><div class="rw"><span>Version</span><em class="val">0.9 bêta</em></div><div class="rw"><span>Fondateur</span><em class="val">Octave Duflot</em></div></div><p class="msg" style="line-height:1.5">Cartes © OpenStreetMap contributors, OpenFreeMap, imagerie Esri. Adresses : Base Adresse Nationale. Itinéraires : OSRM.<br><br>OptiMaps · Prospectez plus, roulez moins.</p></div></div>
 <div id="menu" class="hide"><div class="mc"><button class="x" id="menux" aria-label="Fermer">✕</button>
-<div class="mh"><div class="av"><svg width="34" height="34" viewBox="0 0 40 40"><path d="M11 29C11 18 27 24 27 13" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="11" cy="29" r="3" fill="#fff"/><circle cx="27" cy="12" r="4" fill="#818CF8"/></svg></div><div style="flex:1;min-width:0"><b id="mhN">Bonjour !</b><small id="mhS">Profil et historique</small></div><em style="font-style:normal;color:var(--mu);font-size:22px">›</em></div>
+<div class="mh" role="button" tabindex="0"><div class="av"><svg width="34" height="34" viewBox="0 0 40 40"><path d="M11 29C11 18 27 24 27 13" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="11" cy="29" r="3" fill="#fff"/><circle cx="27" cy="12" r="4" fill="#818CF8"/></svg></div><div style="flex:1;min-width:0"><b id="mhN">Bonjour !</b><small id="mhS">Profil et historique</small></div><em style="font-style:normal;color:var(--mu);font-size:22px">›</em></div>
 <button class="mi pro" id="mSub"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9 6.8 19.7l1-5.9L3.5 9.7l5.9-.8z"/></svg></i><span>OptiMaps Pro<small>Sans pub, plus de fonctionnalités</small></span><em>›</em></button>
 <button class="mi" id="mSet"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/></svg></i><span>Paramètres</span><em>›</em></button>
 <button class="mi" id="mAbout"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></i><span>À propos</span><em>›</em></button>
@@ -477,7 +477,7 @@ a.ghost{white-space:nowrap}
  <svg class="logo" viewBox="6 6 26 30"><path class="p" pathLength="1" d="M11 29C11 18 27 24 27 13" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle class="s1" cx="11" cy="29" r="3" fill="#fff"/><circle class="rg" cx="27" cy="12" r="4" fill="none" stroke="#818CF8" stroke-width="1.2"/><circle class="s2" cx="27" cy="12" r="4" fill="#818CF8"/></svg>
  <div class="wm">OptiMaps</div><div class="tg">Prospectez plus, roulez moins.</div></div><div class="by"><svg class="mk" viewBox="0 0 22 22"><circle cx="11" cy="11" r="9.5" fill="none" stroke="#475569" stroke-width="1"/><circle cx="11" cy="11" r="4.2" fill="none" stroke="#94A3B8" stroke-width="1.3"/><circle cx="17.2" cy="5.2" r="1.7" fill="#818CF8"/></svg><span>by <b>Octave Duflot</b><i>Fondateur</i></span></div></div>
 <div class="top">
- <div class="tl"><button class="fab glass" id="setb" aria-label="Paramètres"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><div class="brand glass"><svg width="32" height="32" viewBox="0 0 40 40" aria-hidden="true"><path d="M11 29C11 18 27 24 27 13" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="11" cy="29" r="3" fill="currentColor"/><circle cx="27" cy="12" r="4" fill="#818CF8"/></svg>OptiMaps</div></div>
+ <div class="tl"><button class="fab glass" id="setb" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><div class="brand glass"><svg width="32" height="32" viewBox="0 0 40 40" aria-hidden="true"><path d="M11 29C11 18 27 24 27 13" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="11" cy="29" r="3" fill="currentColor"/><circle cx="27" cy="12" r="4" fill="#818CF8"/></svg>OptiMaps</div></div>
  <div class="fabs"><button class="fab glass" id="lay" aria-label="Changer le fond de carte"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg></button>
  <button class="fab glass" id="ctr" aria-label="Recentrer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button></div>
 </div>
@@ -499,7 +499,7 @@ a.ghost{white-space:nowrap}
  <textarea id="adr" placeholder="Une adresse par ligne&#10;numéro, rue, commune"></textarea>
 </div>
  <button class="cta" id="verif">Optimiser mon itinéraire</button>
- <p class="cr">Carte © OpenStreetMap contributors · OpenFreeMap · IGN et Esri (satellite)</p>
+ <p class="cr" data-nt="1">Carte © OpenStreetMap contributors · OpenFreeMap · IGN et Esri (satellite)</p>
 </div>
 
 <div id="v2" class="hide">
@@ -592,17 +592,17 @@ const CURS={EUR:['€','€ EUR'],USD:['$','$ USD'],GBP:['£','£ GBP'],CHF:['CH
 const LCUR={fr:'EUR',de:'EUR',es:'EUR',it:'EUR',pt:'EUR',nl:'EUR',fi:'EUR',el:'EUR',en:'USD',pl:'PLN',cs:'CZK',da:'DKK',no:'NOK',sv:'SEK',hu:'HUF',tr:'TRY',uk:'UAH',ru:'RUB',ja:'JPY',ko:'KRW',zh:'CNY',hi:'INR',id:'IDR',vi:'VND',ro:'RON',he:'ILS',ar:'SAR'};
 const curCode=()=>CURS[SET.cur]?SET.cur:(LCUR[SET.lang]||'EUR');
 const CS=()=>CURS[curCode()][0];
-function curFix(t,p){if(!t||t.indexOf('€')<0||CS()==='€'||(p&&p.closest&&p.closest('#subs')))return t;return t.replace(/€/g,CS())}
+function curFix(t,p){if(!t||t.indexOf('€')<0||CS()==='€'||(p&&p.closest&&p.closest('#subs,[data-nt]')))return t;return t.replace(/€/g,CS())}
 const speechLang=()=>(LANGS[I18.lang]||LANGS.fr)[1];
 
 const OSRM='https://router.project-osrm.org';
 const esc=s=>(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}},lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},lsDel=k=>{try{localStorage.removeItem(k)}catch(e){}};
+const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}},lsSet=(k,v)=>{try{localStorage.setItem(k,v);return true}catch(e){try{window.__lsFail&&window.__lsFail()}catch(_){}return false}},lsDel=k=>{try{localStorage.removeItem(k)}catch(e){}};
 let toastT;function toast(m){const t=document.getElementById('toast');if(!t){return}t.textContent=curFix(tr(m));t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),4200)}
 function fx(u,ms){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms||10000);return fetch(u,{signal:c.signal}).finally(()=>clearTimeout(t))}
 let S={start:null,items:[],order:[],geo:null,tot:null,app:['g','w','a'].includes(lsGet('om_app'))?lsGet('om_app'):'g'};
 const DEF={ttkey:'',theme:'dark',acc:'blue',app:S.app,voice:true,dwell:0,conso:6.5,prix:1.8,sat:false,north:false,speed:true,street:true,awake:true,view:'auto',icon:'car',vol:1,rate:1,lang:'fr',cur:'',vtype:'car',cc:'125',kg:12,fuel:'sp95',avToll:false,avMway:false,avFerry:false,avUnp:false};
-const ACCS={blue:['#5558E8','#4F46E5','#A5B4FC'],red:['#DC2626','#B91C1C','#FCA5A5'],pink:['#DB2777','#BE185D','#F9A8D4'],green:['#15803D','#166534','#86EFAC']};
+const ACCS={blue:['#5558E8','#4F46E5','#A5B4FC'],red:['#DC2626','#B91C1C','#FCA5A5'],pink:['#DB2777','#A3124E','#F9A8D4'],green:['#15803D','#166534','#86EFAC']};
 let SET={...DEF};try{const q=JSON.parse(lsGet('om_set')||'{}');if(q&&typeof q==='object'&&!Array.isArray(q))SET={...DEF,...q}}catch(e){}
 if(!LANGS[SET.lang])SET.lang='fr';if(!['dark','light','auto'].includes(SET.theme))SET.theme='dark';if(!ACCS[SET.acc])SET.acc='blue';
 S.app=SET.app;
@@ -624,10 +624,11 @@ const map=new maplibregl.Map({container:'map',style:SET.sat?STY.sat:STY.plan,cen
 const fly=(lat,lon,z)=>map.flyTo({center:[lon,lat],zoom:z,duration:900,essential:true});
 function routeLayers(){
   if(!S.geo)return;const d={type:'Feature',geometry:S.geo};
-  if(map.getSource('route')){map.getSource('route').setData(d);return}
+  const vis=()=>['rc','rl'].forEach(x=>{try{map.getLayer(x)&&map.setLayoutProperty(x,'visibility',N.on?'none':'visible')}catch(e){}});
+  if(map.getSource('route')){map.getSource('route').setData(d);vis();return}
   map.addSource('route',{type:'geojson',data:d});const l={'line-cap':'round','line-join':'round'};
   map.addLayer({id:'rc',type:'line',source:'route',layout:l,paint:{'line-color':'#ffffff','line-width':10}});
-  map.addLayer({id:'rl',type:'line',source:'route',layout:l,paint:{'line-color':AC(),'line-width':6}});if(N.on)['rc','rl'].forEach(x=>map.setLayoutProperty(x,'visibility','none'))}
+  map.addLayer({id:'rl',type:'line',source:'route',layout:l,paint:{'line-color':AC(),'line-width':6}});if(N.on)vis()}
 // Couleurs de la carte aux couleurs d'OptiMaps : bleu nuit plus clair en sombre, beige en clair.
 const MAPC={dark:{bg:'#18233A',water:'#1F3F66',park:'#1C3B3F',bld:'#22304D',road:'#2F3D5C',major:'#43557C',cas:'#141D31',rail:'#33415F',bnd:'#4A5A80',txt:'#B6C2DC',halo:'#18233A',b3d:['#33466E','#41578A','#5169A0'],edge:'#0F1A30'},
  light:{bg:'#F3EBDD',water:'#BCD6E3',park:'#D8E1C2',bld:'#E7DAC4',road:'#FFFDF8',major:'#FFF3D6',cas:'#D9CBB1',rail:'#CDBFA6',bnd:'#B9A98E',txt:'#5B5144',halo:'#F3EBDD',b3d:['#E8DBBF','#DAC8A2','#CBB68B'],edge:'#A8946F'}};
@@ -654,6 +655,14 @@ function paintMap(){
 const want3D=()=>SET.view==='3d'||(SET.view==='auto'&&N.on);
 const idlePitch=()=>SET.view==='3d'?55:0;
 function sync3D(){try{const v=want3D()&&!sat?'visible':'none';['om-b3d','om-b3d-edge'].forEach(i=>map.getLayer(i)&&map.setLayoutProperty(i,'visibility',v))}catch(e){}}
+const poiCol=()=>['match',['get','class'],
+    ['restaurant','fast_food','cafe','bar','pub','ice_cream','food_court','biergarten'],'#F59E0B',
+    ['hospital','pharmacy','doctor','dentist','veterinary','clinic'],'#EF4444',
+    ['school','college','kindergarten','library','university'],'#8B5CF6',
+    ['lodging','hotel','campsite'],'#0EA5E9',
+    ['bank','atm','post'],'#64748B',
+    ['shop','grocery','clothing_store','jewelry','florist','bakery','butcher','convenience','supermarket','beauty','hairdresser','laundry'],AC(),
+    '#94A3B8'];
 function addExtras(){
   if(sat)return;let st;try{st=map.getStyle()}catch(e){return}if(!st||!st.layers)return;
   const src=Object.keys(st.sources||{}).find(k=>st.sources[k].type==='vector');if(!src)return;
@@ -669,14 +678,7 @@ function addExtras(){
   add({id:'om-b3d-edge',type:'line',source:src,'source-layer':'building',minzoom:15,layout:{visibility:'none'},paint:{'line-color':C.edge,'line-width':['interpolate',['linear'],['zoom'],15,0.4,19,1.2],'line-opacity':0.55}},firstSym);
   try{map.setLight({anchor:'viewport',color:'#FFF4E0',intensity:0.55,position:[1.5,215,42]})}catch(e){}
   if(!font)return;
-  const col=['match',['get','class'],
-    ['restaurant','fast_food','cafe','bar','pub','ice_cream','food_court','biergarten'],'#F59E0B',
-    ['hospital','pharmacy','doctor','dentist','veterinary','clinic'],'#EF4444',
-    ['school','college','kindergarten','library','university'],'#8B5CF6',
-    ['lodging','hotel','campsite'],'#0EA5E9',
-    ['bank','atm','post'],'#64748B',
-    ['shop','grocery','clothing_store','jewelry','florist','bakery','butcher','convenience','supermarket','beauty','hairdresser','laundry'],AC(),
-    '#94A3B8'];
+  const col=poiCol();
   const rk=['coalesce',['get','rank'],99];
   const tiers=[['a',['<=',rk,8],15.6],['b',['all',['>',rk,8],['<=',rk,40]],16.6],['c',['>',rk,40],17.6]];
   for(const [k,fl,mz] of tiers){
@@ -908,7 +910,7 @@ $('opt').onclick=async()=>{
 
 // ---- Animation « itinéraire prêt » ----
 function celebrate(end){
-  const t=S.tot,km=t.dist/1000,ini=t.initD/1000,sav=Math.max(0,ini-km),conso=+$('conso').value||0,prix=+$('prix').value||0;
+  const t=(end&&S.tot0)||S.tot,km=t.dist/1000,ini=t.initD/1000,sav=Math.max(0,ini-km),conso=+$('conso').value||0,prix=+$('prix').value||0;
   const min=ini>0&&t.dist>0?sav*1000*(t.dur/t.dist)/60:0,eur=sav*conso/100*prix;
   const w=$('win'),good=sav>=0.1&&!t.partial;
   $('wT').textContent=end?'Bravo !':good?'Bonne nouvelle !':'Itinéraire prêt';
@@ -967,7 +969,7 @@ function list(){
    :`<b>Tournée terminée</b><div class="msg" style="margin:6px 0 0">${S.order.length} arrêt(s) · ${f1(S.tot.dist/1000)} km · ${Math.round(S.tot.dur/60)} min de route</div>`;
   if($('go'))$('go').onclick=startNav;
   if(S.order.every(i=>i.done)){lsDel('om_tour');try{recTour()}catch(e){}if(!S._cel&&S.tot){S._cel=1;setTimeout(()=>{try{celebrate(true)}catch(e){}},700)}}else{S._cel=0;saveTour()}
-  $('ord').innerHTML=S.order.map((it,i)=>`<div class="it" data-t="${i}" style="cursor:pointer"><span class="num ${it.done?'d':''}">${it.done?'✓':i+1}</span><div class="t"><div style="${it.done?'opacity:.5;text-decoration:line-through':''}">${esc(it.q)}</div></div><button type="button" class="nbt ${it.st||it.note||(it.ph&&it.ph.length)?'on':''}" ${it.st?`style="--dc:${ST[it.st][1]}"`:''} data-n="${i}" aria-label="Notes et photos"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button></div>`).join('');
+  $('ord').innerHTML=S.order.map((it,i)=>`<div class="it" data-t="${i}" style="cursor:pointer"><span class="num ${it.done?'d':''}">${it.done?'✓':i+1}</span><div class="t"><div data-nt="1" style="${it.done?'opacity:.5;text-decoration:line-through':''}">${esc(it.q)}</div></div><button type="button" class="nbt ${it.st||it.note||(it.ph&&it.ph.length)?'on':''}" ${it.st?`style="--dc:${ST[it.st][1]}"`:''} data-n="${i}" aria-label="Notes et photos"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button></div>`).join('');
   document.querySelectorAll('#next [data-n],#ord [data-n]').forEach(b=>b.onclick=e=>{e.stopPropagation();openStop(S.order[+b.dataset.n])});
   document.querySelectorAll('#next [data-t],#ord [data-t]').forEach(b=>b.onclick=()=>{const i=+b.dataset.t;S.order[i].done=!S.order[i].done;list();draw(false)});
 }
@@ -993,7 +995,7 @@ $('csv').onclick=()=>{
 let N={on:false,wid:null,pos:null,guide:null,follow:true,mute:false,last:'',arr:false,lt:0,me:null,wl:null};
 const RAD=Math.PI/180;
 const hav=(a,b,c,d)=>{const x=(c-a)*RAD,y=(d-b)*RAD*Math.cos(a*RAD);return 6371000*Math.sqrt(x*x+y*y)};
-const fm=d=>d>=950?(d/1000).toFixed(1).replace('.',',').replace(',0','')+' km':Math.max(10,Math.round(d/10)*10)+' m';
+const fm=d=>d>=950?f1(d/1000)+' km':Math.max(10,Math.round(d/10)*10)+' m';
 const vf=d=>{if(d>=950){const k=(d/1000).toFixed(1).replace('.',',').replace(',0','');return k+(k==='1'?' kilomètre':' kilomètres')}return(d>=100?Math.round(d/50)*50:Math.max(10,Math.round(d/10)*10))+' mètres'};
 const DIR={left:'à gauche','slight left':'légèrement à gauche','sharp left':'franchement à gauche',right:'à droite','slight right':'légèrement à droite','sharp right':'franchement à droite',straight:'tout droit',uturn:'en demi-tour'};
 function fr(s){const m=s.maneuver,n=s.name?' sur '+s.name:'',d=DIR[m.modifier]||'';
@@ -1059,6 +1061,7 @@ async function loadGuide(){
   try{const cs=[N.pos,...rest].map(q=>q.lon+','+q.lat).join(';');
     const r=await osr(`route/v1/driving/${cs}`,'overview=false&steps=true&geometries=geojson');
     if(r.code!=='Ok')throw 0;
+    if(!r.routes||!r.routes[0]||!(r.routes[0].legs||[]).length)throw 0;
     N.guide={t:rest[0],legs:r.routes[0].legs.map(buildLeg)};N.s=0;
     ttLegs([N.pos,...rest]).then(T=>{if(T&&N.guide&&N.guide.legs.length===T.legs.length){N.guide.legs.forEach((l,i)=>l.dur=T.legs[i]);N.guide.live=true}});N.arr=false;N.off=false;N.rem=null;
     try{paintGuide()}catch(e){}
@@ -1154,7 +1157,7 @@ function stopNav(){
   N.on=false;$('gpsb').classList.add('hide');cancelAnimationFrame(N.raf);navigator.geolocation.clearWatch(N.wid);if(N.wl)N.wl.release().catch(()=>{});
   [N.car,N.tb].forEach(m=>m&&m.remove());N.car=N.tb=null;
   ['gcur','gfut'].forEach(id=>{[id+'c',id].forEach(l=>map.getLayer(l)&&map.removeLayer(l));map.getSource(id)&&map.removeSource(id)});
-  N.guide=null;N.rem=null;if(N.me)N.me.getElement().style.display='';
+  N.guide=null;N.rem=null;if(N.me){try{N.me.remove()}catch(e){}N.me=null}
   ['rc','rl'].forEach(l=>map.getLayer(l)&&map.setLayoutProperty(l,'visibility','visible'));
   document.body.classList.remove('nav');NUI.forEach(i=>$(i).classList.add('hide'));$('nStreet').style.visibility='hidden';
   if('speechSynthesis' in window)speechSynthesis.cancel();
@@ -1206,7 +1209,7 @@ addEventListener('resize',()=>map.resize());
   S.app=SET.app;N.mute=!SET.voice;N.north=!!SET.north;setMute();$('nSpeed').style.display=SET.speed?'':'none'}
  const preset=()=>{const el=SET.fuel==='elec',t=SET.vtype,cc=String(SET.cc);
   const L={car:6.5,van:9,truck:30,taxi:6.5},E={car:16,van:25,truck:120,taxi:16,moto:7},M={50:2.2,125:2.8,big:5.5};
-  SET.conso=el?E[t]:(t==='moto'?M[cc]:L[t])};
+  const nv=el?E[t]:(t==='moto'?M[cc]:L[t]);if(SET._pc==null||Math.abs(+SET.conso-SET._pc)<1e-9||(SET._pe!==el))SET.conso=nv;SET._pc=SET.conso;SET._pe=el};
  document.querySelectorAll('[data-vt]').forEach(b=>b.onclick=()=>{SET.vtype=b.dataset.vt;preset();sv();fill();applyLook(true)});
  document.querySelectorAll('#vCc button').forEach(b=>b.onclick=()=>{SET.cc=b.dataset.cc;preset();sv();fill()});
  $('vKg').addEventListener('change',()=>{let v=+String($('vKg').value).replace(',','.')||12;v=Math.min(60,Math.max(3.5,v));SET.kg=v;sv();fill()});
@@ -1272,6 +1275,7 @@ const PT={main:'Paramètres',look:'Apparence',general:'Général',lang:'Langue',
  function applyLook(redraw){
   const r=document.documentElement,a=ACCS[SET.acc]||ACCS.blue,t=effTheme(),was=r.dataset.theme;
   r.dataset.theme=t;r.dataset.acc=SET.acc;r.style.setProperty('--ac',a[0]);r.style.setProperty('--ac2',a[1]);r.style.setProperty('--ac3',a[2]);r.style.setProperty('--act',t==='dark'?a[2]:a[1]);r.style.setProperty('--mint',a[0]);
+  try{['a','b','c'].forEach(k=>map.getLayer('om-poi-'+k)&&map.setPaintProperty('om-poi-'+k,'circle-color',poiCol()))}catch(e){}
   const m=document.querySelector('meta[name=theme-color]');if(m)m.content='#0B1220';
   if(redraw){
    if(was!==t&&!sat)map.setStyle(STY.plan,{diff:false});
@@ -1326,7 +1330,8 @@ if(SET.lang!=='fr'||CS()!=='€')setLang(SET.lang,()=>{try{lgFill();cuFill()}cat
 // ---- Profil, historique, notes, photos (tout en local) ----
 const ST={vis:['Visité','#10B981'],int:['Intéressé','#2563EB'],rap:['À rappeler','#F59E0B'],abs:['Absent','#94A3B8'],ref:['Pas intéressé','#EF4444']};
 const jget=(k,d)=>{try{const v=JSON.parse(lsGet(k));return v==null?d:v}catch(e){return d}};
-const hist=()=>{const h=jget('om_hist',[]);return Array.isArray(h)?h:[]};
+window.__lsFail=()=>{if(!window.__lf){window.__lf=1;toast("Stockage plein : exporte puis efface l'historique.")}};
+const hist=()=>{const h=jget('om_hist',[]);if(!Array.isArray(h))return[];h.forEach(e=>{if(e&&Array.isArray(e.stops))e.stops.forEach(p=>{if(p&&p.st&&!ST[p.st])p.st=''});else if(e)e.stops=[];if(e){e.done=+e.done||0;e.n=+e.n||0}});return h.filter(e=>e&&typeof e==='object')};
 const PDB={db:null,
  open(){return new Promise((res,rej)=>{if(PDB.db)return res(PDB.db);try{const r=indexedDB.open('om_photos',1);r.onupgradeneeded=()=>r.result.createObjectStore('p');r.onsuccess=()=>{PDB.db=r.result;res(r.result)};r.onerror=()=>rej(r.error)}catch(e){rej(e)}})},
  async tx(mode,fn){const d=await PDB.open();return new Promise((res,rej)=>{const t=d.transaction('p',mode),rq=fn(t.objectStore('p'));t.oncomplete=()=>res(rq&&rq.result);t.onerror=()=>rej(t.error)})},
@@ -1350,8 +1355,7 @@ function recTour(){
 let SI=null,SS='';
 const stRender=()=>{$('stS').innerHTML=Object.entries(ST).map(([k,v])=>`<button type="button" data-s="${k}" class="${SS===k?'on':''}"><span class="sdt" style="background:${v[1]}"></span>${v[0]}</button>`).join('');
   document.querySelectorAll('#stS [data-s]').forEach(b=>b.onclick=()=>{SS=SS===b.dataset.s?'':b.dataset.s;stRender()})};
-let thTok=0;
-const thumbs=async(box,ids,del)=>{const tk=++thTok;box.innerHTML='';for(const id of ids){let d=null;try{d=await PDB.get(id)}catch(e){}if(!d||tk!==thTok)continue;
+const thumbs=async(box,ids,del)=>{const tk=box.__tk=(box.__tk||0)+1;box.innerHTML='';for(const id of ids){let d=null;try{d=await PDB.get(id)}catch(e){}if(!d||tk!==box.__tk)continue;
   const w=document.createElement('div');w.className='pw';const im=new Image();im.src=d;im.onclick=()=>{$('pvI').src=d;$('pv').classList.remove('hide')};w.appendChild(im);
   if(del){const x=document.createElement('b');x.textContent='×';x.onclick=()=>{PDB.del(id);SI.ph=SI.ph.filter(y=>y!==id);thumbs(box,SI.ph,true)};w.appendChild(x)}box.appendChild(w)}};
 function openStop(it){if(!it)return;SI=it;SS=it.st||'';$('stT').textContent=it.q;$('stL').textContent=it.label||'';$('stN').value=it.note||'';it.ph=it.ph||[];stRender();thumbs($('stP'),it.ph,true);$('stp').classList.remove('hide')}
@@ -1374,7 +1378,7 @@ function hpRender(){
   $('hlist').innerHTML=h.length?h.map((e,i)=>`<div class="ht"><button type="button" data-h="${i}"><span><span class="dt">${new Date(e.ts).toLocaleDateString(speechLang(),{weekday:'short',day:'numeric',month:'short'})}</span><small>${e.done} / ${e.n} adresses · ${fmt(e.km,1)} km${e.sav>0?' · −'+fmt(e.sav,1)+' km':''}</small></span><em style="font-style:normal;color:var(--mu)">›</em></button><div class="hs hide" id="hs${i}"></div></div>`).join(''):'<p class="msg">Aucune tournée pour l\'instant. Elles apparaissent ici dès que tu en termines une.</p>';
   document.querySelectorAll('#hlist [data-h]').forEach(b=>b.onclick=()=>hOpen(+b.dataset.h))}
 async function hOpen(i){const box=$('hs'+i),e=hist()[i];if(!box||!e)return;if(!box.classList.contains('hide')){box.classList.add('hide');return}
-  box.innerHTML=e.stops.map((p,k)=>`<div class="r"><span class="sdt" style="${p.st?'background:'+ST[p.st][1]:''}"></span><div style="flex:1;min-width:0"><div>${k+1}. ${esc(p.q)}${p.done?' ✓':''}</div>${p.st?`<small>${ST[p.st][0]}</small>`:''}${p.note?`<small>${esc(p.note)}</small>`:''}<div class="th" id="th${i}_${k}"></div></div></div>`).join('')+'<button type="button" class="ghost" data-d="'+i+'">Supprimer cette tournée</button>';
+  box.innerHTML=e.stops.map((p,k)=>`<div class="r"><span class="sdt" style="${p.st?'background:'+ST[p.st][1]:''}"></span><div style="flex:1;min-width:0"><div data-nt="1">${k+1}. ${esc(p.q)}${p.done?' ✓':''}</div>${p.st?`<small>${ST[p.st][0]}</small>`:''}${p.note?`<small data-nt="1">${esc(p.note)}</small>`:''}<div class="th" id="th${i}_${k}"></div></div></div>`).join('')+'<button type="button" class="ghost" data-d="'+i+'">Supprimer cette tournée</button>';
   box.classList.remove('hide');
   box.querySelector('[data-d]').onclick=()=>{if(!confirm(tr('Supprimer cette tournée de l\'historique ?')))return;const h=hist(),x=h.splice(i,1)[0];(x.stops||[]).forEach(p=>(p.ph||[]).forEach(id=>PDB.del(id)));if(x.id===S._rid)S._rid=null;lsSet('om_hist',JSON.stringify(h));hpRender();menuHead()};
   for(let k=0;k<e.stops.length;k++){const t=$('th'+i+'_'+k);if(t&&(e.stops[k].ph||[]).length)thumbs(t,e.stops[k].ph,false)}}
@@ -1390,6 +1394,7 @@ $('hExp').onclick=async()=>{const h=hist();if(!h.length)return toast("Rien à ex
   try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file]});return}}catch(e){if(e&&e.name==='AbortError')return}
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='optimaps-historique.csv';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)};
 menuHead();
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 (async()=>{try{const used=new Set();hist().forEach(e=>(e.stops||[]).forEach(p=>(p.ph||[]).forEach(i=>used.add(i))));const tr0=jget('om_tour',null);if(tr0&&tr0.order)tr0.order.forEach(i=>(i.ph||[]).forEach(x=>used.add(x)));const d=await PDB.open();const ks=await new Promise((res,rej)=>{const r=d.transaction('p','readonly').objectStore('p').getAllKeys();r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});ks.forEach(k=>{if(!used.has(k))PDB.del(k)})}catch(e){}})();
 (()=>{try{const raw=lsGet('om_tour');if(!raw)return;const t=JSON.parse(raw);
   if(!t||!Array.isArray(t.order)||!t.order.length||Date.now()-t.ts>864e5||!t.start||!t.geo)return lsDel('om_tour');
