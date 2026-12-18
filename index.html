@@ -499,7 +499,7 @@ a.ghost{white-space:nowrap}
  <textarea id="adr" placeholder="Une adresse par ligne&#10;numéro, rue, commune"></textarea>
 </div>
  <button class="cta" id="verif">Optimiser mon itinéraire</button>
- <p class="cr">Carte © OpenStreetMap contributors · OpenFreeMap · Esri (satellite)</p>
+ <p class="cr">Carte © OpenStreetMap contributors · OpenFreeMap · IGN et Esri (satellite)</p>
 </div>
 
 <div id="v2" class="hide">
@@ -611,7 +611,7 @@ S.app=SET.app;
 const AC=()=>(ACCS[SET.acc]||ACCS.blue)[0];
 const tint=t=>t.replaceAll('#6366F1',(ACCS[SET.acc]||ACCS.blue)[0]).replaceAll('#818CF8',(ACCS[SET.acc]||ACCS.blue)[0]).replaceAll('#A5B4FC',(ACCS[SET.acc]||ACCS.blue)[2]);
 const STY={get plan(){return 'https://tiles.openfreemap.org/styles/'+(document.documentElement.dataset.theme==='dark'?'dark':'positron')},
-  sat:{version:8,sources:{s:{type:'raster',tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],tileSize:256,maxzoom:19}},layers:[{id:'s',type:'raster',source:'s',paint:{'raster-fade-duration':0}}]}};
+  get sat(){return 'https://tiles.openfreemap.org/styles/liberty'}};
 let sat=!!SET.sat,M=[];
 if(typeof maplibregl==='undefined'){
   const stub=()=>new Proxy(function(){},{get:(t,k)=>k==='getBearing'||k==='getZoom'||k==='getPitch'?()=>0:(k==='getLayer'||k==='getSource')?()=>null:stub(),apply:()=>stub(),construct:()=>stub()});
@@ -620,7 +620,7 @@ if(typeof maplibregl==='undefined'){
   bn.style.cssText='position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top,0px) + 70px);z-index:900;background:#0B1220;color:#fff;border-radius:16px;padding:12px 14px;font:600 14px Inter,sans-serif;display:flex;gap:10px;align-items:center';
   bn.innerHTML='<span style="flex:1">Carte indisponible. Vérifie ta connexion.</span><button style="border:0;border-radius:12px;padding:9px 14px;background:var(--ac,#6366F1);color:#fff;font:700 14px Inter,sans-serif">Réessayer</button>';
   bn.querySelector('button').onclick=()=>location.reload();document.addEventListener('DOMContentLoaded',()=>document.body.appendChild(bn));if(document.body)document.body.appendChild(bn)}
-const map=new maplibregl.Map({container:'map',style:SET.sat?STY.sat:STY.plan,center:[3.07,50.63],zoom:11,pitch:(SET.view==='3d'?50:0),attributionControl:false,pitchWithRotate:false});
+const map=new maplibregl.Map({container:'map',style:SET.sat?STY.sat:STY.plan,center:[3.07,50.63],zoom:11,pitch:(SET.view==='3d'?55:0),maxPitch:70,attributionControl:false,pitchWithRotate:false});
 const fly=(lat,lon,z)=>map.flyTo({center:[lon,lat],zoom:z,duration:900,essential:true});
 function routeLayers(){
   if(!S.geo)return;const d={type:'Feature',geometry:S.geo};
@@ -629,8 +629,9 @@ function routeLayers(){
   map.addLayer({id:'rc',type:'line',source:'route',layout:l,paint:{'line-color':'#ffffff','line-width':10}});
   map.addLayer({id:'rl',type:'line',source:'route',layout:l,paint:{'line-color':AC(),'line-width':6}});if(N.on)['rc','rl'].forEach(x=>map.setLayoutProperty(x,'visibility','none'))}
 // Couleurs de la carte aux couleurs d'OptiMaps : bleu nuit plus clair en sombre, beige en clair.
-const MAPC={dark:{bg:'#18233A',water:'#1F3F66',park:'#1C3B3F',bld:'#22304D',road:'#2F3D5C',major:'#43557C',cas:'#141D31',rail:'#33415F',bnd:'#4A5A80',txt:'#B6C2DC',halo:'#18233A',b3d:'#2E3E62'},
- light:{bg:'#F3EBDD',water:'#BCD6E3',park:'#D8E1C2',bld:'#E7DAC4',road:'#FFFDF8',major:'#FFF3D6',cas:'#D9CBB1',rail:'#CDBFA6',bnd:'#B9A98E',txt:'#5B5144',halo:'#F3EBDD',b3d:'#E2D3B6'}};
+const MAPC={dark:{bg:'#18233A',water:'#1F3F66',park:'#1C3B3F',bld:'#22304D',road:'#2F3D5C',major:'#43557C',cas:'#141D31',rail:'#33415F',bnd:'#4A5A80',txt:'#B6C2DC',halo:'#18233A',b3d:['#33466E','#41578A','#5169A0'],edge:'#0F1A30'},
+ light:{bg:'#F3EBDD',water:'#BCD6E3',park:'#D8E1C2',bld:'#E7DAC4',road:'#FFFDF8',major:'#FFF3D6',cas:'#D9CBB1',rail:'#CDBFA6',bnd:'#B9A98E',txt:'#5B5144',halo:'#F3EBDD',b3d:['#E8DBBF','#DAC8A2','#CBB68B'],edge:'#A8946F'}};
+const b3dCol=C=>['interpolate',['linear'],['coalesce',['get','render_height'],9],0,C.b3d[0],20,C.b3d[1],70,C.b3d[2]];
 function paintMap(){
   if(sat)return;const C=MAPC[document.documentElement.dataset.theme==='dark'?'dark':'light'];let L=[];
   try{L=map.getStyle().layers||[]}catch(e){return}
@@ -638,7 +639,7 @@ function paintMap(){
   for(const l of L){const id=l.id||'',t=l.type;
     if(t==='background')P(id,'background-color',C.bg);
     else if(t==='fill'){const c=/water/i.test(id)?C.water:/park|wood|forest|grass|green|garden|cemetery|golf|pitch|landcover/i.test(id)?C.park:/build/i.test(id)?C.bld:C.bg;P(id,'fill-color',c);P(id,'fill-outline-color',c)}
-    else if(t==='fill-extrusion')P(id,'fill-extrusion-color',C.b3d);
+    else if(t==='fill-extrusion')P(id,'fill-extrusion-color',b3dCol(C));
     else if(t==='line'){
       if(/water/i.test(id))P(id,'line-color',C.water);
       else if(/rail/i.test(id))P(id,'line-color',C.rail);
@@ -651,8 +652,8 @@ function paintMap(){
 
 // ---- Relief 3D, enseignes et numéros de rue (couches ajoutées à la carte vectorielle) ----
 const want3D=()=>SET.view==='3d'||(SET.view==='auto'&&N.on);
-const idlePitch=()=>SET.view==='3d'?50:0;
-function sync3D(){try{if(map.getLayer('om-b3d'))map.setLayoutProperty('om-b3d','visibility',want3D()&&!sat?'visible':'none')}catch(e){}}
+const idlePitch=()=>SET.view==='3d'?55:0;
+function sync3D(){try{const v=want3D()&&!sat?'visible':'none';['om-b3d','om-b3d-edge'].forEach(i=>map.getLayer(i)&&map.setLayoutProperty(i,'visibility',v))}catch(e){}}
 function addExtras(){
   if(sat)return;let st;try{st=map.getStyle()}catch(e){return}if(!st||!st.layers)return;
   const src=Object.keys(st.sources||{}).find(k=>st.sources[k].type==='vector');if(!src)return;
@@ -661,11 +662,12 @@ function addExtras(){
   const sym=st.layers.find(l=>l.type==='symbol'&&l.layout&&l['source-layer']&&l.layout['text-font']);
   const font=sym?sym.layout['text-font']:null;
   const add=(l,before)=>{try{if(!map.getLayer(l.id))map.addLayer(l,before)}catch(e){}};
-  const H=['coalesce',['get','render_height'],7],B=['coalesce',['get','render_min_height'],0];
+  const H=['coalesce',['get','render_height'],9],B=['coalesce',['get','render_min_height'],0];
   add({id:'om-b3d',type:'fill-extrusion',source:src,'source-layer':'building',minzoom:14,layout:{visibility:'none'},
     filter:['!',['to-boolean',['get','hide_3d']]],
-    paint:{'fill-extrusion-color':C.b3d,'fill-extrusion-height':['interpolate',['linear'],['zoom'],14,0,15.2,H],'fill-extrusion-base':['interpolate',['linear'],['zoom'],14,0,15.2,B],'fill-extrusion-opacity':0.94,'fill-extrusion-vertical-gradient':true}},firstSym);
-  try{map.setLight({anchor:'viewport',color:'#ffffff',intensity:0.38,position:[1.2,200,45]})}catch(e){}
+    paint:{'fill-extrusion-color':b3dCol(C),'fill-extrusion-height':['interpolate',['linear'],['zoom'],14,0,15.2,H],'fill-extrusion-base':['interpolate',['linear'],['zoom'],14,0,15.2,B],'fill-extrusion-opacity':1,'fill-extrusion-vertical-gradient':true}},firstSym);
+  add({id:'om-b3d-edge',type:'line',source:src,'source-layer':'building',minzoom:15,layout:{visibility:'none'},paint:{'line-color':C.edge,'line-width':['interpolate',['linear'],['zoom'],15,0.4,19,1.2],'line-opacity':0.55}},firstSym);
+  try{map.setLight({anchor:'viewport',color:'#FFF4E0',intensity:0.55,position:[1.5,215,42]})}catch(e){}
   if(!font)return;
   const col=['match',['get','class'],
     ['restaurant','fast_food','cafe','bar','pub','ice_cream','food_court','biergarten'],'#F59E0B',
@@ -688,10 +690,26 @@ function addExtras(){
   if(!st.layers.some(l=>l['source-layer']==='housenumber'))
     add({id:'om-hn',type:'symbol',source:src,'source-layer':'housenumber',minzoom:17,layout:{'text-field':['get','housenumber'],'text-font':font,'text-size':['interpolate',['linear'],['zoom'],17,10,20,13]},paint:{'text-color':C.txt,'text-halo-color':C.halo,'text-halo-width':1.4,'text-opacity':0.8}});
 }
+
+// ---- Satellite hybride : photos IGN (France, 20 cm) puis Esri, avec noms de rues, enseignes et numéros par-dessus ----
+function applySat(){
+  let st;try{st=map.getStyle()}catch(e){return}if(!st||!st.layers||!st.layers.length)return;
+  const first=st.layers[0].id,P=(id,k,v)=>{try{map.setPaintProperty(id,k,v)}catch(e){}};
+  try{
+    if(!map.getSource('om-esri'))map.addSource('om-esri',{type:'raster',tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],tileSize:256,maxzoom:19});
+    if(!map.getSource('om-ign'))map.addSource('om-ign',{type:'raster',tiles:['https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&FORMAT=image/jpeg&TILEMATRIXSET=PM_0_19&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}'],tileSize:256,minzoom:0,maxzoom:19,bounds:[-5.6,41.2,9.8,51.2]});
+    const raster={'raster-fade-duration':0,'raster-contrast':0.1,'raster-saturation':0.12};
+    if(!map.getLayer('om-esri'))map.addLayer({id:'om-esri',type:'raster',source:'om-esri',paint:raster},first);
+    if(!map.getLayer('om-ign'))map.addLayer({id:'om-ign',type:'raster',source:'om-ign',paint:raster},first);
+  }catch(e){}
+  for(const l of st.layers){
+    if(l.type==='symbol'){if(l.layout&&l.layout['text-field']){P(l.id,'text-color','#FFFFFF');P(l.id,'text-halo-color','rgba(0,0,0,0.72)');P(l.id,'text-halo-width',1.7);P(l.id,'text-halo-blur',0.5)}}
+    else if(l.type!=='raster'&&!/^om-/.test(l.id)){try{map.setLayoutProperty(l.id,'visibility','none')}catch(e){}}}
+}
 let pmBusy=0;
 map.on('styledata',()=>{if(sat||pmBusy)return;try{const C=MAPC[document.documentElement.dataset.theme==='dark'?'dark':'light'];
   if(map.getLayer('background')&&map.getPaintProperty('background','background-color')===C.bg)return;pmBusy=1;paintMap();setTimeout(()=>{pmBusy=0},80)}catch(e){pmBusy=0}});
-map.on('style.load',()=>{try{addExtras()}catch(e){}try{paintMap()}catch(e){}try{sync3D()}catch(e){}try{routeLayers();if(N.on&&N.guide)paintGuide()}catch(e){}});
+map.on('style.load',()=>{if(sat){try{applySat()}catch(e){}}else{try{addExtras()}catch(e){}try{paintMap()}catch(e){}}try{sync3D()}catch(e){}try{routeLayers();if(N.on&&N.guide)paintGuide()}catch(e){}});
 function toggleSat(){sat=!sat;SET.sat=sat;lsSet('om_set',JSON.stringify(SET));map.setStyle(sat?STY.sat:STY.plan,{diff:false});if($('sSat'))$('sSat').checked=sat}
 $('lay').onclick=toggleSat;
 function showMe(la,lo){if(!N.me){const e=document.createElement('div');e.innerHTML='<div class="me"></div>';N.me=new maplibregl.Marker({element:e}).setLngLat([lo,la]).addTo(map)}else{N.me.setLngLat([lo,la]);N.me.getElement().style.display=''}}
@@ -1075,11 +1093,11 @@ function tick(now){
   if(!pos)return;
   N.brg=ang(N.brg??brg,brg,Math.min(1,dt*6));
   if(!N.car){const e=document.createElement('div');e.style.zIndex=10;e.innerHTML=carIcon();
-    N.car=new maplibregl.Marker({element:e,rotationAlignment:'map',pitchAlignment:'map'}).setLngLat([pos.lon,pos.lat]).addTo(map)}
+    e.style.filter='drop-shadow(0 6px 5px rgba(0,0,0,.5))';N.car=new maplibregl.Marker({element:e,rotationAlignment:'map',pitchAlignment:'viewport'}).setLngLat([pos.lon,pos.lat]).addTo(map)}
   N.car.setLngLat([pos.lon,pos.lat]).setRotation(N.brg);
-  if(N.follow){const sp=N.sim?N.v:N.spd,zb=sp>20?15.6:sp>10?16.3:17,zt=sat?Math.min(zb,16.6):zb,nu=!!N.north;
+  if(N.follow){const sp=N.sim?N.v:N.spd,zb=sp>20?15.6:sp>10?16.3:17,zt=sat?Math.min(zb,17.2):zb,nu=!!N.north;
     N.cz=N.cz==null?zt:N.cz+(zt-N.cz)*Math.min(1,dt*.8);N.cb=N.cb==null?N.brg:ang(N.cb,N.brg,Math.min(1,dt*2.5));
-    map.jumpTo({center:[pos.lon,pos.lat],bearing:nu?0:N.cb,pitch:nu?0:(SET.view==='2d'?0:SET.view==='3d'?60:(sat?42:55)),zoom:N.cz,padding:{top:Math.round(innerHeight*(nu?.12:.36)),bottom:0,left:0,right:0}})}
+    map.jumpTo({center:[pos.lon,pos.lat],bearing:nu?0:N.cb,pitch:nu?0:(SET.view==='2d'?0:SET.view==='3d'?62:(sat?48:58)),zoom:N.cz,padding:{top:Math.round(innerHeight*(nu?.12:.36)),bottom:0,left:0,right:0}})}
   if(now-(N.ui||0)>250){N.ui=now;ui(pos)}}
 // bandeau, barre du bas, durées : distance restante de l'étape en cours + étapes suivantes (jamais depuis le départ)
 function ui(pos){
