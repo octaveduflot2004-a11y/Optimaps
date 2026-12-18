@@ -175,6 +175,26 @@ body .eta span{font-size:16px!important;font-weight:600;line-height:1.2;color:#C
 .rb2.ring{font-size:13px}
 body #navbot{padding:6px 16px calc(2px + env(safe-area-inset-bottom,0px))!important;border-radius:22px 22px 0 0}
 #navbot .nb{gap:8px}
+
+#v1 h1{font-size:22px;margin:0 0 12px}
+.tl2{position:relative;padding-left:36px}
+.tl2::before{content:'';position:absolute;left:12px;top:26px;bottom:62px;width:2px;background:var(--ln);border-radius:2px}
+.rowx{position:relative;display:flex;align-items:center;gap:4px;margin-bottom:8px}
+.rowx input{height:50px;padding:0 14px;border-radius:14px;font-size:16px;flex:1;min-width:0}
+.rowx input::placeholder{color:var(--mu)}
+.nd{position:absolute;left:-36px;top:12px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:700 12px Inter,sans-serif;font-style:normal;color:var(--mu);background:var(--sheet);box-sizing:border-box}
+.nd.d{color:var(--ac);width:26px;height:26px;left:-36px;top:12px}
+#rows{counter-reset:n}.rowx.r{counter-increment:n}.nd.n{border:2px solid var(--ln)}.nd.n::before{content:counter(n)}
+.nd.p{position:relative;left:auto;top:auto;border:2px dashed var(--ln);font-size:16px;font-weight:500;margin-left:-36px;margin-right:10px;flex:0 0 26px}
+.nd.f{color:var(--ac);width:26px;height:26px}
+.ib{flex:0 0 40px;height:40px;border:0;background:none;color:var(--mu);display:grid;place-items:center;border-radius:50%;cursor:pointer;padding:0}
+#gps{color:var(--ac);flex:0 0 auto;width:auto;padding:0 8px;border-radius:10px;font:600 13px Inter,sans-serif;white-space:nowrap}
+.addl{display:flex;align-items:center;width:100%;box-sizing:border-box;margin:0 0 8px;padding:8px 0;border:0;background:none;color:var(--ac);font:600 15px Inter,sans-serif;text-align:left;cursor:pointer}
+.chipb{margin:0 0 4px;padding:7px 12px;border-radius:99px;border:1px solid var(--ln);background:none;color:var(--mu);font:500 13px Inter,sans-serif;cursor:pointer}
+.chipb.on{background:color-mix(in srgb,var(--ac) 14%,transparent);border-color:var(--ac);color:var(--ac)}
+.rowx.fl input{margin-right:44px}
+#pastebox{margin-top:16px}#pastebox .lb{font-size:13px;font-weight:600;color:var(--mu);margin:0 0 8px}
+#pastebox textarea{min-height:92px;font-size:15px;border-radius:14px;padding:12px 14px}
 @media(prefers-reduced-motion:reduce){#splash{display:none}}
 @media(min-width:900px){#navtop,#navbot{left:50%;right:auto;width:440px;transform:translateX(-50%)}}
 html{background:var(--mapbg)}
@@ -334,19 +354,18 @@ body #nStreet{bottom:calc(var(--bb,150px) + 18px)}
 <div id="sheet" class="glass"><div id="grip"><i></i></div>
 
 <div id="v1">
- <h1>Où prospectes-tu ?</h1>
- <label for="dep">Départ</label>
- <div class="row" style="position:relative"><input id="dep" placeholder="Tape l'adresse, ex. 393 rue du Général de Gaulle Marcq" autocomplete="off"><button class="ghost" id="gps" aria-label="Utiliser ma position">📍</button><div id="dsg" class="sg hide"></div></div>
- <label>Arrivée (facultatif)</label>
- <div class="row" style="position:relative"><input id="fin" placeholder="Laisser vide : fin libre" autocomplete="off"><div id="fsg" class="sg hide"></div></div>
- <label class="chk"><input type="checkbox" id="ret"> Revenir au point de départ</label>
- <label>Adresses à visiter</label>
- <div id="rows"></div>
- <div class="row" style="margin-top:4px"><button class="ghost" id="addr" style="flex:1">+ Ajouter une adresse</button></div>
- <div id="pastebox"><label for="adr">Ou colle ta liste : une adresse par ligne. Ajoute la commune à la fin de chaque ligne, ou choisis d'abord une adresse du secteur ci-dessus.</label>
- <textarea id="adr" placeholder="41 rue Henri Barbusse&#10;3 rue du 19 Mars 1962"></textarea>
- <label class="ghost" style="display:inline-block;margin-top:8px;cursor:pointer;color:var(--tx)">Importer un fichier<input type="file" id="file" accept=".csv,.txt" class="hide"></label></div>
- 
+ <h1>Nouvelle tournée</h1>
+ <div class="tl2">
+  <div class="rowx"><i class="nd d"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z" fill="currentColor"/><circle cx="12" cy="10" r="2.8" fill="var(--sheet)"/></svg></i><input id="dep" placeholder="Adresse de départ" autocomplete="off"><button type="button" class="ib txt" id="gps" aria-label="Utiliser ma position">Ma position</button><div id="dsg" class="sg hide"></div></div>
+  <div id="rows"></div>
+  <button type="button" class="addl" id="addr"><i class="nd p">+</i>Ajouter une adresse</button>
+  <div class="rowx fl"><i class="nd f"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M5 21V3" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/><rect x="5.0" y="3.5" width="3.5" height="3" fill="currentColor"/><rect x="8.5" y="3.5" width="3.5" height="3" fill="color-mix(in srgb,currentColor 22%,transparent)"/><rect x="12.0" y="3.5" width="3.5" height="3" fill="currentColor"/><rect x="15.5" y="3.5" width="3.5" height="3" fill="color-mix(in srgb,currentColor 22%,transparent)"/><rect x="5.0" y="6.5" width="3.5" height="3" fill="color-mix(in srgb,currentColor 22%,transparent)"/><rect x="8.5" y="6.5" width="3.5" height="3" fill="currentColor"/><rect x="12.0" y="6.5" width="3.5" height="3" fill="color-mix(in srgb,currentColor 22%,transparent)"/><rect x="15.5" y="6.5" width="3.5" height="3" fill="currentColor"/><rect x="5.0" y="9.5" width="3.5" height="3" fill="currentColor"/><rect x="8.5" y="9.5" width="3.5" height="3" fill="color-mix(in srgb,currentColor 22%,transparent)"/><rect x="12.0" y="9.5" width="3.5" height="3" fill="currentColor"/><rect x="15.5" y="9.5" width="3.5" height="3" fill="color-mix(in srgb,currentColor 22%,transparent)"/></svg></i><input id="fin" placeholder="Arrivée (facultatif)" autocomplete="off"><div id="fsg" class="sg hide"></div></div>
+  <button type="button" class="chipb" id="retb" aria-pressed="false">Terminer au point de départ</button>
+  <input type="checkbox" id="ret" class="hide">
+ </div>
+ <div id="pastebox"><div class="lb">Coller plusieurs adresses</div>
+ <textarea id="adr" placeholder="Une adresse par ligne&#10;numéro, rue, commune"></textarea>
+ <input type="file" id="file" accept=".csv,.txt" class="hide"></div>
  <button class="cta" id="verif">Optimiser mon itinéraire</button>
  <p class="cr">Carte © OpenStreetMap contributors · OpenFreeMap · Esri (satellite)</p>
 </div>
@@ -471,12 +490,13 @@ auto($('dep'),$('dsg'),p=>{S.pick=p;if(pm){pm.remove();pm=null}
 auto($('fin'),$('fsg'),p=>{S.finPick=p},mc);
 const rows=[];
 function addRow(){
-  const d=document.createElement('div');d.className='row';d.style.cssText='position:relative;margin-bottom:8px';
-  d.innerHTML='<input placeholder="Rechercher une adresse" autocomplete="off" aria-label="Adresse à visiter"><button type="button" class="ghost" aria-label="Retirer">✕</button><div class="sg hide"></div>';
+  const d=document.createElement('div');d.className='rowx r';
+  d.innerHTML='<i class="nd n"></i><input placeholder="Adresse à visiter" autocomplete="off" aria-label="Adresse à visiter"><button type="button" class="ib" aria-label="Retirer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="sg hide"></div>';
   const inp=d.querySelector('input'),o={pick:null};rows.push(o);
   auto(inp,d.querySelector('.sg'),p=>{o.pick=p;if(p&&!S.ref)S.ref={lat:p.lat,lon:p.lon}},()=>S.ref||S.pick||mc());
   d.querySelector('button').onclick=()=>{rows.splice(rows.indexOf(o),1);d.remove();if(!rows.length)addRow()};
   $('rows').appendChild(d);return inp}
+$('retb').onclick=()=>{const c=!$('ret').checked;$('ret').checked=c;$('retb').classList.toggle('on',c);$('retb').setAttribute('aria-pressed',c)};
 $('addr').onclick=()=>addRow().focus();
 
 document.addEventListener('click',e=>{if(!e.target.closest('.sg,input'))document.querySelectorAll('.sg').forEach(x=>x.classList.add('hide'))});
