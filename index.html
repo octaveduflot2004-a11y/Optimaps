@@ -8,7 +8,7 @@
 try{var q=JSON.parse(localStorage.getItem('om_set')||'{}');if(q.theme)t=q.theme;if(q.acc&&A[q.acc])a=q.acc}catch(e){}
 if(t!=='dark'&&t!=='light'&&t!=='auto')t='dark';if(t==='auto')t=matchMedia('(prefers-color-scheme:light)').matches?'light':'dark';
 var r=document.documentElement;r.dataset.theme=t;r.dataset.acc=a;r.style.setProperty('--ac',A[a][0]);r.style.setProperty('--ac2',A[a][1]);r.style.setProperty('--ac3',A[a][2]);r.style.setProperty('--mint',A[a][0]);
-var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='dark'?'#0B1220':'#FFFFFF'})()</script>
+var m=document.querySelector('meta[name=theme-color]');if(m)m.content='#0B1220'})()</script>
 
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-v3-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
@@ -628,8 +628,11 @@ function paintMap(){
       else if(/road|highway|street|path|bridge|tunnel|minor|service|link|secondary|tertiary|track|pedestrian/i.test(id))P(id,'line-color',C.road)}
     else if(t==='symbol'&&l.layout&&l.layout['text-field']){P(id,'text-color',C.txt);P(id,'text-halo-color',C.halo)}}
 }
+let pmBusy=0;
+map.on('styledata',()=>{if(sat||pmBusy)return;try{const C=MAPC[document.documentElement.dataset.theme==='dark'?'dark':'light'];
+  if(map.getLayer('background')&&map.getPaintProperty('background','background-color')===C.bg)return;pmBusy=1;paintMap();setTimeout(()=>{pmBusy=0},80)}catch(e){pmBusy=0}});
 map.on('style.load',()=>{try{paintMap()}catch(e){}try{routeLayers();if(N.on&&N.guide)paintGuide()}catch(e){}});
-function toggleSat(){sat=!sat;SET.sat=sat;lsSet('om_set',JSON.stringify(SET));map.setStyle(sat?STY.sat:STY.plan);if($('sSat'))$('sSat').checked=sat}
+function toggleSat(){sat=!sat;SET.sat=sat;lsSet('om_set',JSON.stringify(SET));map.setStyle(sat?STY.sat:STY.plan,{diff:false});if($('sSat'))$('sSat').checked=sat}
 $('lay').onclick=toggleSat;
 $('ctr').onclick=()=>{S.geo?fit():navigator.geolocation.getCurrentPosition(p=>fly(p.coords.latitude,p.coords.longitude,15),()=>toast('Position indisponible. Autorise la localisation dans les réglages de ton iPhone.'))};
 function go(v){$('sheet').classList.remove('shut');[1,2,3].forEach(i=>$('v'+i).classList.toggle('hide',i!==v));$('sheet').classList.toggle('min',v===3);$('sheet').scrollTop=0;if(window.sheetSync)sheetSync()}
@@ -1181,9 +1184,9 @@ const PT={main:'Paramètres',look:'Apparence',general:'Général',lang:'Langue',
  function applyLook(redraw){
   const r=document.documentElement,a=ACCS[SET.acc]||ACCS.blue,t=effTheme(),was=r.dataset.theme;
   r.dataset.theme=t;r.dataset.acc=SET.acc;r.style.setProperty('--ac',a[0]);r.style.setProperty('--ac2',a[1]);r.style.setProperty('--ac3',a[2]);r.style.setProperty('--mint',a[0]);
-  const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='dark'?'#0B1220':'#FFFFFF';
+  const m=document.querySelector('meta[name=theme-color]');if(m)m.content='#0B1220';
   if(redraw){
-   if(was!==t&&!sat)map.setStyle(STY.plan);
+   if(was!==t&&!sat)map.setStyle(STY.plan,{diff:false});
    try{if(map.getLayer('rl'))map.setPaintProperty('rl','line-color',a[0])}catch(e){}
    try{if(N.on&&N.guide)paintGuide()}catch(e){}
    if(N.car)N.car.getElement().innerHTML=carIcon();
