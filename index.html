@@ -323,7 +323,11 @@ body #nStreet{bottom:calc(var(--bb,150px) + 18px)}
 <div class="sec">Couleur du tracé et de la voiture</div>
 <div class="cd" style="padding:6px 12px 10px"><div class="accs" id="sAcc"><button class="acb" data-a="blue"><b style="background:#6366F1"></b>Bleu</button><button class="acb" data-a="red"><b style="background:#EF4444"></b>Rouge</button><button class="acb" data-a="pink"><b style="background:#EC4899"></b>Rose</button><button class="acb" data-a="green"><b style="background:#22C55E"></b>Vert</button></div></div>
 <p class="msg">La couleur s'applique au tracé, à la voiture, aux flèches et aux boutons principaux. Le bandeau du haut reste bleu nuit pour garder l'heure et la batterie lisibles.</p></div>
-<div class="pg hide" id="pg-general"><div class="cd"><div class="rw"><span>Langue<small>Autres langues bientôt</small></span><em class="val">Français</em></div><div class="rw"><span>Empêcher le verrouillage automatique<small>Écran allumé pendant la navigation</small></span><input type="checkbox" class="sw" id="sAwake"></div></div></div><div class="pg hide" id="pg-map"><div class="sec">Vue carte</div><div class="cd"><div class="seg" id="sView" style="margin:12px 0"><button data-v="3d">3D</button><button data-v="auto">Auto</button><button data-v="2d">2D</button></div><div class="rw"><span>Garder le nord en haut<small>Carte à plat, sans tourner avec la route</small></span><input type="checkbox" class="sw" id="sNorth"></div><div class="rw"><span>Vue satellite</span><input type="checkbox" class="sw" id="sSat"></div></div><div class="sec">Icône du véhicule</div><div class="cd"><div class="seg" id="sIcon" style="margin:12px 0"><button data-i="car">Voiture</button><button data-i="arrow">Flèche</button><button data-i="dot">Point</button></div></div><div class="sec">Informations affichées</div><div class="cd"><div class="rw"><span>Compteur de vitesse<small>Afficher sur la carte</small></span><input type="checkbox" class="sw" id="sSpeed"></div><div class="rw"><span>Nom de la rue en cours</span><input type="checkbox" class="sw" id="sStreet"></div></div></div><div class="pg hide" id="pg-voice"><div class="cd"><div class="rw"><span>Guidage vocal</span><input type="checkbox" class="sw" id="sVoice"></div><div class="rw"><span>Volume</span><input type="range" id="sVol" min="0.2" max="1" step="0.1" style="width:150px"></div><div class="seg" id="sRate" style="margin:4px 0 12px"><button data-r="0.85">Lente</button><button data-r="1">Normale</button><button data-r="1.2">Rapide</button></div><div class="rw"><button class="ghost" id="sTest" style="width:100%">▶ Tester la voix</button></div></div><p class="msg">La voix utilisée est celle de ton téléphone (français).</p></div><div class="pg hide" id="pg-nav"><div class="cd"><div class="rw"><span>Application externe<small>Mise en avant pour « Ouvrir dans »</small></span><div class="seg" id="sApp"><button data-sa="g">Google</button><button data-sa="w">Waze</button><button data-sa="a">Plans</button></div></div></div><p class="msg">Tu peux toujours naviguer directement dans OptiMaps.</p></div><div class="pg hide" id="pg-veh"><div class="cd"><div class="rw"><span>Consommation<small>L pour 100 km</small></span><input id="conso" type="number" value="6.5" step=".1"></div><div class="rw"><span>Prix du carburant<small>€ par litre</small></span><input id="prix" type="number" value="1.80" step=".01"></div></div><p class="msg">Sert à estimer l'argent économisé sur chaque tournée.</p></div><div class="pg hide" id="pg-pro"><div class="cd"><div class="rw"><span>Temps par adresse<small>Minutes passées sur place, ajoutées à l'heure d'arrivée</small></span><input id="dwell" type="number" value="0" min="0"></div></div></div><div class="pg hide" id="pg-data"><div class="cd"><div class="rw"><span>Position<small>Utilisée uniquement pendant l'usage, pour te guider</small></span><em class="val">Sur l'appareil</em></div><div class="rw"><span>Stockage<small>Réglages et adresses restent sur ton téléphone</small></span><em class="val">Local</em></div><div class="rw"><button class="ghost" id="sReset" style="width:100%">Réinitialiser les réglages</button></div></div><p class="msg">Pour chercher une adresse, le texte tapé est envoyé au service public Base Adresse Nationale, et les points au serveur de calcul d'itinéraire. Aucun compte n'est créé pour l'instant.</p></div><div class="pg hide" id="pg-about"><div class="cd"><div class="rw"><span>Version</span><em class="val">0.9 bêta</em></div><div class="rw"><span>Fondateur</span><em class="val">Octave Duflot</em></div></div><p class="msg" style="line-height:1.5">Cartes © OpenStreetMap contributors, OpenFreeMap, imagerie Esri. Adresses : Base Adresse Nationale. Itinéraires : OSRM.<br><br>OptiMaps · Prospectez plus, roulez moins.</p></div></div>
+<div class="pg hide" id="pg-general"><div class="cd"><div class="rw"><span>Langue<small>Autres langues bientôt</small></span><em class="val">Français</em></div><div class="rw"><span>Empêcher le verrouillage automatique<small>Écran allumé pendant la navigation</small></span><input type="checkbox" class="sw" id="sAwake"></div></div></div><div class="pg hide" id="pg-map"><div class="sec">Vue carte</div><div class="cd"><div class="seg" id="sView" style="margin:12px 0"><button data-v="3d">3D</button><button data-v="auto">Auto</button><button data-v="2d">2D</button></div><div class="rw"><span>Garder le nord en haut<small>Carte à plat, sans tourner avec la route</small></span><input type="checkbox" class="sw" id="sNorth"></div><div class="rw"><span>Vue satellite</span><input type="checkbox" class="sw" id="sSat"></div></div><div class="sec">Icône du véhicule</div><div class="cd"><div class="seg" id="sIcon" style="margin:12px 0"><button data-i="car">Voiture</button><button data-i="arrow">Flèche</button><button data-i="dot">Point</button></div></div><div class="sec">Informations affichées</div><div class="cd"><div class="rw"><span>Compteur de vitesse<small>Afficher sur la carte</small></span><input type="checkbox" class="sw" id="sSpeed"></div><div class="rw"><span>Nom de la rue en cours</span><input type="checkbox" class="sw" id="sStreet"></div></div></div><div class="pg hide" id="pg-voice"><div class="cd"><div class="rw"><span>Guidage vocal</span><input type="checkbox" class="sw" id="sVoice"></div><div class="rw"><span>Volume</span><input type="range" id="sVol" min="0.2" max="1" step="0.1" style="width:150px"></div><div class="seg" id="sRate" style="margin:4px 0 12px"><button data-r="0.85">Lente</button><button data-r="1">Normale</button><button data-r="1.2">Rapide</button></div><div class="rw"><button class="ghost" id="sTest" style="width:100%">▶ Tester la voix</button></div></div><p class="msg">La voix utilisée est celle de ton téléphone (français).</p></div><div class="pg hide" id="pg-nav"><div class="cd"><div class="rw"><span>Application externe<small>Mise en avant pour « Ouvrir dans »</small></span><div class="seg" id="sApp"><button data-sa="g">Google</button><button data-sa="w">Waze</button><button data-sa="a">Plans</button></div></div></div><p class="msg">Tu peux toujours naviguer directement dans OptiMaps.</p>
+<div class="sec">Trafic en direct</div>
+<div class="cd" style="padding:6px 14px 12px"><div class="rw" style="padding-left:0;padding-right:0"><span>Clé TomTom<small id="ttSt">Non configuré : durées hors trafic</small></span></div><input id="sKey" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Colle ta clé ici" style="height:46px;padding:0 14px"><button class="ghost" id="sKeyT" style="width:100%;margin-top:10px">Vérifier la clé</button></div>
+<p class="msg">Sans clé, les durées viennent d'un calcul sans circulation : elles sont donc plus courtes que celles de Waze. Avec une clé TomTom gratuite, les durées tiennent compte du trafic du moment. La clé reste uniquement sur ton téléphone.</p></div>
+<div class="pg hide" id="pg-veh"><div class="cd"><div class="rw"><span>Consommation<small>L pour 100 km</small></span><input id="conso" type="number" value="6.5" step=".1"></div><div class="rw"><span>Prix du carburant<small>€ par litre</small></span><input id="prix" type="number" value="1.80" step=".01"></div></div><p class="msg">Sert à estimer l'argent économisé sur chaque tournée.</p></div><div class="pg hide" id="pg-pro"><div class="cd"><div class="rw"><span>Temps par adresse<small>Minutes passées sur place, ajoutées à l'heure d'arrivée</small></span><input id="dwell" type="number" value="0" min="0"></div></div></div><div class="pg hide" id="pg-data"><div class="cd"><div class="rw"><span>Position<small>Utilisée uniquement pendant l'usage, pour te guider</small></span><em class="val">Sur l'appareil</em></div><div class="rw"><span>Stockage<small>Réglages et adresses restent sur ton téléphone</small></span><em class="val">Local</em></div><div class="rw"><button class="ghost" id="sReset" style="width:100%">Réinitialiser les réglages</button></div></div><p class="msg">Pour chercher une adresse, le texte tapé est envoyé au service public Base Adresse Nationale, et les points au serveur de calcul d'itinéraire. Aucun compte n'est créé pour l'instant.</p></div><div class="pg hide" id="pg-about"><div class="cd"><div class="rw"><span>Version</span><em class="val">0.9 bêta</em></div><div class="rw"><span>Fondateur</span><em class="val">Octave Duflot</em></div></div><p class="msg" style="line-height:1.5">Cartes © OpenStreetMap contributors, OpenFreeMap, imagerie Esri. Adresses : Base Adresse Nationale. Itinéraires : OSRM.<br><br>OptiMaps · Prospectez plus, roulez moins.</p></div></div>
 <div id="menu" class="hide"><div class="mc"><button class="x" id="menux" aria-label="Fermer">✕</button>
 <div class="mh"><div class="av"><svg width="34" height="34" viewBox="0 0 40 40"><path d="M11 29C11 18 27 24 27 13" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="11" cy="29" r="3" fill="#fff"/><circle cx="27" cy="12" r="4" fill="#818CF8"/></svg></div><div><b>Bonjour !</b><small>Compte et profil : bientôt</small></div></div>
 <button class="mi pro" id="mSub"><i>★</i><span>OptiMaps Pro<small>Sans pub, plus de fonctionnalités</small></span><em>›</em></button>
@@ -408,7 +412,7 @@ const norm=s=>(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCas
 const OSRM='https://router.project-osrm.org';
 const esc=s=>(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let S={start:null,items:[],order:[],geo:null,tot:null,app:localStorage.getItem('om_app')||'g'};
-const DEF={theme:'dark',acc:'blue',app:S.app,voice:true,dwell:0,conso:6.5,prix:1.8,sat:false,north:false,speed:true,street:true,awake:true,view:'auto',icon:'car',vol:1,rate:1};
+const DEF={ttkey:'',theme:'dark',acc:'blue',app:S.app,voice:true,dwell:0,conso:6.5,prix:1.8,sat:false,north:false,speed:true,street:true,awake:true,view:'auto',icon:'car',vol:1,rate:1};
 const ACCS={blue:['#6366F1','#4F46E5','#A5B4FC'],red:['#EF4444','#DC2626','#FCA5A5'],pink:['#EC4899','#DB2777','#F9A8D4'],green:['#22C55E','#16A34A','#86EFAC']};
 let SET={...DEF};try{SET={...DEF,...JSON.parse(localStorage.getItem('om_set')||'{}')}}catch(e){}
 S.app=SET.app;
@@ -503,9 +507,17 @@ document.addEventListener('click',e=>{if(!e.target.closest('.sg,input'))document
 addRow();
 $('file').onchange=async e=>{const t=await e.target.files[0].text();
   $('adr').value=($('adr').value+'\n'+t.split(/\r?\n/).map(l=>l.split(';')[0].replace(/"/g,'').trim()).filter(Boolean).join('\n')).trim()};
-$('gps').onclick=()=>navigator.geolocation.getCurrentPosition(
-  p=>{$('dep').value='Ma position';$('dsg').classList.add('hide');S.pick={lat:p.coords.latitude,lon:p.coords.longitude,status:'ok',label:'Ma position',q:'Ma position'};fly(S.pick.lat,S.pick.lon,15)},
-  ()=>alert('Position indisponible. Saisis une adresse de départ.'),{enableHighAccuracy:true});
+$('gps').onclick=()=>{
+  const b=$('gps'),t0=b.textContent;b.textContent='Localisation…';b.disabled=true;
+  navigator.geolocation.getCurrentPosition(async p=>{
+    const lat=p.coords.latitude,lon=p.coords.longitude;let lab='Ma position',pr={};
+    try{const j=await(await fetch(`https://api-adresse.data.gouv.fr/reverse/?lon=${lon}&lat=${lat}`)).json(),f=(j.features||[])[0];
+      if(f&&f.properties&&f.properties.label){pr=f.properties;lab=pr.label}}catch(e){}
+    $('dep').value=lab;$('dsg').classList.add('hide');
+    S.pick={lat,lon,status:'ok',label:lab,q:lab,score:pr.score,city:pr.city,postcode:pr.postcode};
+    if(pm){pm.remove();pm=null}const e=document.createElement('div');e.className='sd';pm=new maplibregl.Marker({element:e}).setLngLat([lon,lat]).addTo(map);
+    fly(lat,lon,16);b.textContent=t0;b.disabled=false},
+  ()=>{b.textContent=t0;b.disabled=false;alert('Position indisponible. Autorise la localisation ou saisis une adresse de départ.')},{enableHighAccuracy:true,timeout:15000})};
 
 $('verif').onclick=async()=>{
   if(!S.pick||S.pick.q!==$('dep').value)return alert('Choisis ton adresse de départ dans la liste de suggestions, ou touche 📍 pour ta position.');
@@ -558,12 +570,20 @@ function tsp(D,end){
   while(imp){imp=false;for(let i=1;i<J;i++)for(let j=i+1;j<=J;j++){
     const c=[...t.slice(0,i),...t.slice(i,j+1).reverse(),...t.slice(j+1)],v=pathCost(c,D);if(v<best-1e-6){t=c;best=v;imp=true}}}
   return t}
+
+// ---- Durées avec trafic en direct (TomTom, clé personnelle saisie dans les réglages) ----
+async function ttLegs(pts){
+  const k=(SET.ttkey||'').trim();if(!k||pts.length<2||pts.length>150)return null;
+  try{const u=`https://api.tomtom.com/routing/1/calculateRoute/${pts.map(q=>q.lat+','+q.lon).join(':')}/json?key=${encodeURIComponent(k)}&traffic=true&travelMode=car&routeType=fastest&computeTravelTimeFor=all`;
+    const r=await fetch(u);if(!r.ok)return null;const j=await r.json(),R=j.routes&&j.routes[0];if(!R)return null;
+    return{total:R.summary.travelTimeInSeconds,legs:R.legs.map(l=>l.summary.travelTimeInSeconds),delay:R.summary.trafficDelayInSeconds||0}}catch(e){return null}}
 async function solve(st,list,end){
   const pts=[st,...list,...(end?[end]:[])],M=await matrix(pts),ord=tsp(M.durations,!!end),init=[...pts.keys()];
   const order=ord.slice(1,end?-1:undefined).map(k=>list[k-1]);
   const rr=await(await fetch(`${OSRM}/route/v1/driving/${[st,...order,...(end?[end]:[])].map(p=>p.lon+','+p.lat).join(';')}?overview=full&geometries=geojson`)).json();
   if(rr.code!=='Ok')throw new Error(rr.message||rr.code);const R=rr.routes[0];
-  return{order,geo:R.geometry,dist:R.distance,dur:R.duration,legs:R.legs.map(l=>l.distance),initD:pathCost(init,M.distances)}}
+  const T=await ttLegs([st,...order,...(end?[end]:[])]);
+  return{order,geo:R.geometry,dist:R.distance,dur:T?T.total:R.duration,live:!!T,delay:T?T.delay:0,legs:R.legs.map(l=>l.distance),initD:pathCost(init,M.distances)}}
 $('opt').onclick=async()=>{
   $('opt').disabled=true;$('opt').textContent="Calcul de l'itinéraire…";$('verif').disabled=true;$('verif').textContent="Calcul de l'itinéraire…";
   try{const r=await solve(S.start,S.items,S.end);S.items.forEach(i=>i.done=false);if(S.end)S.end.done=false;
@@ -593,7 +613,7 @@ $('wGo').onclick=()=>{const w=$('win');w.classList.remove('vis');setTimeout(()=>
 $('recalc').onclick=async()=>{
   const done=S.order.filter(i=>i.done),rest=S.order.filter(i=>!i.done);
   if(rest.length<2)return alert('Rien à recalculer.');
-  try{const fin=rest.find(i=>i.fin),r=await solve(done.length?done[done.length-1]:S.start,rest.filter(i=>!i.fin),fin);S.order=[...done,...r.order,...(fin?[fin]:[])];S.geo=r.geo;S.tot={...S.tot,dist:r.dist,dur:r.dur,legs:r.legs,partial:true};show()}
+  try{const fin=rest.find(i=>i.fin),r=await solve(done.length?done[done.length-1]:S.start,rest.filter(i=>!i.fin),fin);S.order=[...done,...r.order,...(fin?[fin]:[])];S.geo=r.geo;S.tot={...S.tot,dist:r.dist,dur:r.dur,live:r.live,legs:r.legs,partial:true};show()}
   catch(e){alert('Échec : '+e.message)}};
 $('new').onclick=()=>{S.geo=null;if(layer)layer.remove();go(1)};
 
@@ -604,7 +624,7 @@ const navUrl=p=>navUrlA(S.app,p);
 function show(){
   go(3);const t=S.tot,km=t.dist/1000,ini=t.initD/1000,sav=Math.max(0,ini-km),conso=+$('conso').value||0,prix=+$('prix').value||0;
   $('sum').innerHTML=`${f1(km)} <span>km · ${Math.round(t.dur/60)} min</span>`;
-  $('sub').textContent=`${f1((t.dist-t.legs[0])/1000)} km dans le secteur · ${f1(t.legs[0]/1000)} km pour y aller · ${Math.round((t.dur+(+$('dwell').value||0)*60*S.order.length)/60)} min au total (${+$('dwell').value||0} min par adresse)`;
+  $('sub').textContent=(t.live?'Durée avec trafic en direct · ':'Durée hors trafic · ')+`${f1((t.dist-t.legs[0])/1000)} km dans le secteur · ${f1(t.legs[0]/1000)} km pour y aller · ${Math.round((t.dur+(+$('dwell').value||0)*60*S.order.length)/60)} min au total (${+$('dwell').value||0} min par adresse)`;
   $('pills').innerHTML=t.partial?'<span class="pill">Trajet restant recalculé</span>':
    `<span class="pill g">−${f1(sav)} km (${ini?Math.round(sav/ini*100):0} %)</span> <span class="pill">≈ ${f1(sav*conso/100*prix)} € économisés</span> <span class="pill">≈ ${f1(sav*conso/100*2.3)} kg CO₂ évités</span>`;
   $('note').textContent='Économies = ordre saisi comparé à l\'ordre optimisé. Carburant et CO₂ estimés (2,3 kg CO₂/L). Distances OSRM, sans trafic en temps réel. Ordre calculé par heuristique : très bon, sans garantie d\'optimum absolu. Carte © OpenStreetMap contributors, OpenFreeMap.';
@@ -706,7 +726,8 @@ async function loadGuide(){
   try{const cs=[N.pos,...rest].map(q=>q.lon+','+q.lat).join(';');
     const r=await(await fetch(`${OSRM}/route/v1/driving/${cs}?overview=false&steps=true&geometries=geojson`)).json();
     if(r.code!=='Ok')throw 0;
-    N.guide={t:rest[0],legs:r.routes[0].legs.map(buildLeg)};N.s=0;N.arr=false;N.off=false;N.rem=null;
+    N.guide={t:rest[0],legs:r.routes[0].legs.map(buildLeg)};N.s=0;
+    ttLegs([N.pos,...rest]).then(T=>{if(T&&N.guide&&N.guide.legs.length===T.legs.length){N.guide.legs.forEach((l,i)=>l.dur=T.legs[i]);N.guide.live=true}});N.arr=false;N.off=false;N.rem=null;
     try{paintGuide()}catch(e){}
   }catch(e){N.guide=null}}
 function onpos(p){
@@ -862,6 +883,15 @@ const PT={main:'Paramètres',look:'Apparence',general:'Général',map:'Affichage
  document.querySelectorAll('#sApp button').forEach(b=>b.onclick=()=>{SET.app=S.app=b.dataset.sa;try{localStorage.setItem('om_app',S.app)}catch(e){}sv();fill();if(S.order.length)list()});
  $('sReset').onclick=()=>{SET={...DEF,app:'g'};sv();applyLook(true);if($('sSat').checked!==false&&sat)toggleSat();fill();if(S.order.length)list()};
 
+
+ // ---- trafic ----
+ const ttUi=()=>{$('sKey').value=SET.ttkey||'';$('ttSt').textContent=SET.ttkey?'Clé enregistrée : trafic en direct':'Non configuré : durées hors trafic'};
+ $('sKey').addEventListener('change',()=>{SET.ttkey=$('sKey').value.trim();sv();ttUi()});
+ $('sKeyT').onclick=async()=>{SET.ttkey=$('sKey').value.trim();sv();const st=$('ttSt');
+  if(!SET.ttkey){st.textContent='Colle d\'abord ta clé';return}st.textContent='Vérification…';
+  const T=await ttLegs([{lat:50.6371,lon:3.0635},{lat:50.6361,lon:3.0707}]);
+  st.textContent=T?'Clé valide : trafic en direct activé':'Clé refusée ou service indisponible'};
+ ttUi();
  // ---- apparence ----
  const effTheme=()=>SET.theme==='auto'?(matchMedia('(prefers-color-scheme:light)').matches?'light':'dark'):SET.theme;
  function applyLook(redraw){
