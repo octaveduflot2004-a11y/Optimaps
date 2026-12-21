@@ -547,7 +547,7 @@ html[data-theme=light] .top .brand.glass{background:#46536F!important;color:#F1F
 <button class="mi pro" id="mSub"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9 6.8 19.7l1-5.9L3.5 9.7l5.9-.8z"/></svg></i><span>OptiMaps Pro<small>Tournées illimitées</small></span><em>›</em></button>
 <button class="mi" id="mSet"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/></svg></i><span>Paramètres</span><em>›</em></button>
 <button class="mi" id="mAbout"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></i><span>À propos</span><em>›</em></button>
-<p class="vr">OptiMaps 0.9 bêta · par Octave Duflot<br><span data-nt="1">version du 21/12 · 15h20 · n° 29</span></p></div></div>
+<p class="vr">OptiMaps 0.9 bêta · par Octave Duflot<br><span data-nt="1">version du 21/12 · 15h50 · n° 30</span></p></div></div>
 <div id="hp" class="hide"><div class="sh"><button class="x" id="hpx" aria-label="Fermer">✕</button></div>
 <div class="hpA"><div class="av2" id="hpAv">O</div><input id="hpName" placeholder="Ton prénom" maxlength="30" autocomplete="given-name"></div>
 <div class="cum" id="cum"></div><p class="msg" style="margin:6px 0 0">Économies estimées par rapport à l'ordre saisi, selon ta consommation et le prix réglés.</p>
@@ -804,7 +804,14 @@ function paintMap(){
 // ---- Relief 3D, enseignes et numéros de rue (couches ajoutées à la carte vectorielle) ----
 const want3D=()=>SET.view==='3d'||(SET.view==='auto'&&N.on);
 const idlePitch=()=>SET.view==='3d'?(sat?36:48):0;
-function sync3D(){try{const v=want3D()&&!sat?'visible':'none';['om-b3d','om-b3d-edge'].forEach(i=>map.getLayer(i)&&map.setLayoutProperty(i,'visibility',v))}catch(e){}}
+function sync3D(){try{const on=want3D()&&!sat,v=on?'visible':'none';
+  if(map.getLayer('om-b3d'))map.setLayoutProperty('om-b3d','visibility',v);
+  if(map.getLayer('om-b3d-edge'))map.setLayoutProperty('om-b3d-edge','visibility','none');
+  const L=map.getStyle().layers||[];
+  L.forEach(l=>{const id=l.id||'';if(/^om-/.test(id))return;
+    if(/tunnel|building/i.test(id)&&l.type!=='symbol'&&l.type!=='fill-extrusion')map.setLayoutProperty(id,'visibility',on?'none':'visible')});
+  if(on&&map.getLayer('om-b3d')){const L2=map.getStyle().layers||[],k=L2.findIndex(l=>l.id==='om-b3d');
+    L2.slice(k+1).forEach(l=>{if(!/^om-/.test(l.id||'')&&(l.type==='line'||l.type==='fill'||l.type==='circle'))map.moveLayer(l.id,'om-b3d')})}}catch(e){}}
 const POI_OK=['restaurant','fast_food','cafe','bar','pub','ice_cream','hospital','pharmacy','doctor','dentist','veterinary','clinic','school','college','kindergarten','library','university','lodging','hotel','bank','atm','post','shop','grocery','clothing_store','jewelry','florist','bakery','butcher','convenience','supermarket','beauty','hairdresser','laundry','town_hall','police','fire_station','place_of_worship','cinema','theatre','museum','stadium','fuel'];
 const POI_LB=[[['restaurant','fast_food','cafe','bar','pub','ice_cream'],'Restauration'],[['hospital','pharmacy','doctor','dentist','veterinary','clinic'],'Santé'],[['school','college','kindergarten','library','university'],'École et culture'],[['lodging','hotel'],'Hébergement'],[['bank','atm','post'],'Banque et poste'],[['shop','grocery','clothing_store','jewelry','florist','bakery','butcher','convenience','supermarket','beauty','hairdresser','laundry'],'Commerce']];
 function poiVis(){try{['a','b','c'].forEach(k=>['om-poi-','om-poil-'].forEach(p=>map.getLayer(p+k)&&map.setLayoutProperty(p+k,'visibility',SET.poi?'visible':'none')));if(!SET.poi)poiClose()}catch(e){}}
@@ -865,7 +872,7 @@ function applySat(){
 let pmBusy=0;
 map.on('styledata',()=>{if(sat||pmBusy)return;try{const C=MAPC[document.documentElement.dataset.theme==='dark'?'dark':'light'];
   if(map.getLayer('background')&&map.getPaintProperty('background','background-color')===C.bg)return;pmBusy=1;paintMap();setTimeout(()=>{pmBusy=0},80)}catch(e){pmBusy=0}});
-map.on('style.load',()=>{try{pinPoly()}catch(e){}try{if(PL===2)svCov(true)}catch(e){}try{if(SET.relief)reliefApply()}catch(e){}if(sat){try{applySat()}catch(e){}}else{try{addExtras()}catch(e){}try{paintMap()}catch(e){}}try{sync3D()}catch(e){}try{routeLayers();if(N.on&&N.guide)paintGuide()}catch(e){}});
+map.on('style.load',()=>{try{pinPoly()}catch(e){}try{if(PL===2)svCov(true)}catch(e){}try{if(SET.relief)reliefApply()}catch(e){}try{setTimeout(sync3D,50)}catch(e){}if(sat){try{applySat()}catch(e){}}else{try{addExtras()}catch(e){}try{paintMap()}catch(e){}}try{sync3D()}catch(e){}try{routeLayers();if(N.on&&N.guide)paintGuide()}catch(e){}});
 function satCap(){try{map.setMaxZoom(sat?19.6:22)}catch(e){}}
 function toggleSat(){sat=!sat;satCap();SET.sat=sat;lsSet('om_set',JSON.stringify(SET));map.setStyle(sat?STY.sat:STY.plan,{diff:false});if(!N.on){try{map.easeTo({pitch:idlePitch(),duration:500})}catch(e){}}if($('sSat'))$('sSat').checked=sat}
 $('lay').onclick=()=>mtOpen();
@@ -873,9 +880,10 @@ function reliefApply(){try{if(SET.relief){if(!map.getSource('om-dem'))map.addSou
   if(!map.getLayer('om-hill')){const st=map.getStyle(),fs=(st.layers.find(l=>l.type==='symbol')||{}).id,dk=document.documentElement.dataset.theme==='dark';
     map.addLayer({id:'om-hill',type:'hillshade',source:'om-dem',paint:{'hillshade-exaggeration':0.6,'hillshade-shadow-color':dk?'#000000':'#5B4A2E','hillshade-highlight-color':dk?'#7C8DB8':'#FFFFFF','hillshade-accent-color':dk?'#000000':'#8A7650'}},fs)}}
   else{if(map.getLayer('om-hill'))map.removeLayer('om-hill');if(map.getSource('om-dem'))map.removeSource('om-dem')}}catch(e){}}
-function svCov(on){try{if(on){if(!map.getSource('om-pnx'))map.addSource('om-pnx',{type:'vector',tiles:['https://api.panoramax.xyz/api/map/{z}/{x}/{y}.mvt'],minzoom:0,maxzoom:15});
+function svCovOld(on){try{if(on){if(!map.getSource('om-pnx'))map.addSource('om-pnx',{type:'vector',tiles:['https://api.panoramax.xyz/api/map/{z}/{x}/{y}.mvt'],minzoom:0,maxzoom:15});
   if(!map.getLayer('om-pnx-l'))map.addLayer({id:'om-pnx-l',type:'line',source:'om-pnx','source-layer':'sequences',minzoom:11,layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#2F80FF','line-width':['interpolate',['linear'],['zoom'],11,1.5,18,5],'line-opacity':.85}})}
   else{if(map.getLayer('om-pnx-l'))map.removeLayer('om-pnx-l');if(map.getSource('om-pnx'))map.removeSource('om-pnx')}}catch(e){}}
+function svCov(){}
 function svMode(on){if(on){PL=2;$('sheet').style.display='none';$('pl').classList.remove('hide');document.body.classList.add('plc');$('plT').textContent=tr("Touche la carte à l'endroit à voir en Street View.");$('plHere').style.display='none';$('plSV').style.display='none';svCov(true)}else plEnd()}
 function mtSync(){const m=$('mt');m.querySelector('[data-k=plan]').classList.toggle('act',!sat);m.querySelector('[data-k=sat]').classList.toggle('act',!!sat);m.querySelector('[data-k=sv]').classList.toggle('act',PL===2);m.querySelector('[data-k=poi]').classList.toggle('act',!!SET.poi);m.querySelector('[data-k=b3d]').classList.toggle('act',SET.view==='3d');m.querySelector('[data-k=rel]').classList.toggle('act',!!SET.relief)}
 function mtOpen(){mtSync();$('mt').classList.add('on');try{i18nRefresh()}catch(e){}}
@@ -1715,11 +1723,12 @@ const svMsg=t=>{const m=$('svm');m.textContent=t?tr(t):'';};
 function svLoad(){if(SVL)return SVL;SVL=new Promise((ok,ko)=>{if(customElements.get('pnx-photo-viewer'))return ok();const l=document.createElement('link');l.rel='stylesheet';l.href=SVB+'build/photoviewer.css';document.head.appendChild(l);import(SVB+'build/photoviewer.js').then(()=>customElements.whenDefined('pnx-photo-viewer')).then(ok,ko)});SVL.catch(()=>{SVL=null});return SVL}
 async function svFind(lat,lon){const kx=1/Math.max(.2,Math.cos(lat*Math.PI/180));for(const k of [.0004,.0012,.003]){const r=await fx('https://api.panoramax.xyz/api/search?limit=30&bbox='+[lon-k*kx,lat-k,lon+k*kx,lat+k].join(','),9000);if(!r.ok)throw 0;const j=await r.json(),F=(j.features||[]).filter(f=>f&&f.id&&f.geometry&&f.geometry.coordinates);
   if(F.length){let b=null,bd=1e9;F.forEach(f=>{const c=f.geometry.coordinates,dx=(c[0]-lon)/kx,dy=c[1]-lat,d=dx*dx+dy*dy;if(d<bd){bd=d;b=f}});return b}}return null}
-async function svShow(lat,lon){const my=++SVK;SV={lat,lon};$('svw').classList.remove('hide');$('svb').querySelectorAll('pnx-photo-viewer').forEach(e=>e.remove());svMsg('Recherche de photos de rue…');try{i18nRefresh()}catch(e){}
+async function svShowOld(lat,lon){const my=++SVK;SV={lat,lon};$('svw').classList.remove('hide');$('svb').querySelectorAll('pnx-photo-viewer').forEach(e=>e.remove());svMsg('Recherche de photos de rue…');try{i18nRefresh()}catch(e){}
   try{const f=await svFind(lat,lon);if(my!==SVK)return;if(!f){svMsg("Aucune photo de rue ici. Essaie une rue voisine ou ouvre Google Street View.");return}
     await svLoad();if(my!==SVK)return;const el=document.createElement('pnx-photo-viewer');el.setAttribute('endpoint','https://api.panoramax.xyz/api');el.setAttribute('picture',f.id);if(f.collection)el.setAttribute('sequence',f.collection);el.setAttribute('url-parameters','false');
     el.addEventListener('broken',()=>svMsg("Street View indisponible pour l'instant. Tu peux ouvrir Google Street View."));$('svb').appendChild(el);svMsg('')}
   catch(e){if(my===SVK)svMsg("Street View indisponible pour l'instant. Tu peux ouvrir Google Street View.")}}
+function svShow(lat,lon){SV={lat,lon};svOpen(lat,lon);if(PL===2)svMode(false)}
 function svClose(){SVK++;$('svw').classList.add('hide');$('svb').querySelectorAll('pnx-photo-viewer').forEach(e=>e.remove());svMsg('')}
 $('svX').onclick=svClose;$('svG').onclick=()=>{if(SV)svOpen(SV.lat,SV.lon)};
 $('plSV').onclick=()=>svMode(true);
