@@ -534,7 +534,7 @@ html[data-theme=light] .top .brand.glass{background:#46536F!important;color:#F1F
 #pg-help .hin{position:sticky;bottom:calc(-30px - env(safe-area-inset-bottom,0px));display:flex;gap:8px;align-items:center;margin:14px -18px 0;padding:10px 18px calc(12px + env(safe-area-inset-bottom,0px));background:var(--sheet);border-top:1px solid var(--ln)}
 #hq{flex:1;min-width:0;background:var(--fl);border:0;border-radius:999px;padding:12px 16px;color:var(--tx);font:500 16px Inter,sans-serif;outline:none}
 #hgo{flex:0 0 42px;height:42px;border-radius:50%;border:0;background:var(--ac,#5558E8);color:#fff;display:grid;place-items:center}
-#plud{position:fixed;left:0;right:0;bottom:0;z-index:960;max-height:70vh;overflow:auto;background:var(--sheet);color:var(--tx);border-radius:22px 22px 0 0;padding:14px 18px calc(18px + env(safe-area-inset-bottom,0px));box-shadow:0 -10px 40px rgba(0,0,0,.35);-webkit-overflow-scrolling:touch;font:500 14px/1.4 Inter,sans-serif}
+#plud{touch-action:pan-y;overscroll-behavior:contain;position:fixed;left:0;right:0;bottom:0;z-index:960;max-height:70vh;overflow:auto;background:var(--sheet);color:var(--tx);border-radius:22px 22px 0 0;padding:14px 18px calc(18px + env(safe-area-inset-bottom,0px));box-shadow:0 -10px 40px rgba(0,0,0,.35);-webkit-overflow-scrolling:touch;font:500 14px/1.4 Inter,sans-serif}
 #plud.hide{display:none}
 #plud .phd{display:flex;align-items:center;gap:12px;margin-bottom:12px}
 #plud .pbg{min-width:52px;height:52px;padding:0 10px;border-radius:16px;display:grid;place-items:center;color:#fff;font:800 19px Inter,sans-serif;text-shadow:0 1px 2px rgba(0,0,0,.25)}
@@ -578,7 +578,7 @@ html[data-theme=light] .top .brand.glass{background:#46536F!important;color:#F1F
 <button class="mi pro" id="mSub"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9 6.8 19.7l1-5.9L3.5 9.7l5.9-.8z"/></svg></i><span>OptiMaps Pro<small>Tournées illimitées</small></span><em>›</em></button>
 <button class="mi" id="mSet"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/></svg></i><span>Paramètres</span><em>›</em></button>
 <button class="mi" id="mAbout"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></i><span>À propos</span><em>›</em></button>
-<p class="vr">OptiMaps 0.9 bêta · par Octave Duflot<br><span data-nt="1">version du 21/12 · 20h05 · n° 34</span></p></div></div>
+<p class="vr">OptiMaps 0.9 bêta · par Octave Duflot<br><span data-nt="1">version du 21/12 · 20h35 · n° 35</span></p></div></div>
 <div id="hp" class="hide"><div class="sh"><button class="x" id="hpx" aria-label="Fermer">✕</button></div>
 <div class="hpA"><div class="av2" id="hpAv">O</div><input id="hpName" placeholder="Ton prénom" maxlength="30" autocomplete="given-name"></div>
 <div class="cum" id="cum"></div><p class="msg" style="margin:6px 0 0">Économies estimées par rapport à l'ordre saisi, selon ta consommation et le prix réglés.</p>
@@ -917,7 +917,7 @@ function svCovOld(on){try{if(on){if(!map.getSource('om-pnx'))map.addSource('om-p
   if(!map.getLayer('om-pnx-l'))map.addLayer({id:'om-pnx-l',type:'line',source:'om-pnx','source-layer':'sequences',minzoom:11,layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#2F80FF','line-width':['interpolate',['linear'],['zoom'],11,1.5,18,5],'line-opacity':.85}})}
   else{if(map.getLayer('om-pnx-l'))map.removeLayer('om-pnx-l');if(map.getSource('om-pnx'))map.removeSource('om-pnx')}}catch(e){}}
 /* ---- PLU : zonages du Géoportail de l'Urbanisme (API Carto GPU), rendu vectoriel + fiche détaillée ---- */
-const PLU={data:{type:'FeatureCollection',features:[]},box:null,tm:0,seq:0,cur:null,warn:0};
+const PLU={data:{type:'FeatureCollection',features:[]},tm:0,seq:0,cur:null};
 let ABC=null;
 const PCAT={hab:['#E27D7D','Habitat'],mix:['#E8A25C','Mixte, centre'],act:['#8F82D4','Activités'],equ:['#5AA7D6','Équipements'],au:['#E7C24F','À urbaniser'],a:['#A9C458','Agricole'],n:['#5DB48B','Naturel'],x:['#9AA3B2','Autre']};
 const pN=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
@@ -935,7 +935,7 @@ function pluCat(lib,lg,ty){const L=String(lib||'').toUpperCase().replace(/\s/g,'
   if(/^U/.test(L)||T==='U')return 'hab';
   return 'x'}
 function pluApply(){try{
-  if(!SET.plu){['om-plu-t','om-plu-l','om-plu-f'].forEach(i=>{if(map.getLayer(i))map.removeLayer(i)});if(map.getSource('om-plu'))map.removeSource('om-plu');pluClose();pluSt('');return}
+  if(!SET.plu){PC.run++;['om-plu-t','om-plu-l','om-plu-f'].forEach(i=>{if(map.getLayer(i))map.removeLayer(i)});if(map.getSource('om-plu'))map.removeSource('om-plu');pluClose();pluSt('');return}
   if(!map.getSource('om-plu'))map.addSource('om-plu',{type:'geojson',data:PLU.data,attribution:'© Géoportail de l\'Urbanisme'});else map.getSource('om-plu').setData(PLU.data);
   const col=['match',['get','cat']];Object.keys(PCAT).forEach(k=>{col.push(k,PCAT[k][0])});col.push(PCAT.x[0]);
   if(!map.getLayer('om-plu-f'))map.addLayer({id:'om-plu-f',type:'fill',source:'om-plu',paint:{'fill-color':col,'fill-opacity':0.4}});
@@ -946,18 +946,31 @@ function pluApply(){try{
 function pluTop(){try{const L=map.getStyle().layers||[],T=L.find(l=>l.id!=='om-plu-t'&&!/^om-plu/.test(l.id)&&(l.type==='symbol'||/^(om-pg[flv]|rc|rl)$/.test(l.id)));
   ['om-plu-f','om-plu-l','om-plu-t'].forEach(i=>{if(map.getLayer(i))map.moveLayer(i,T?T.id:undefined)})}catch(e){}}
 function pluSt(t){const e=$('pluL');if(!e)return;if(!SET.plu){e.classList.add('hide');return}e.classList.remove('hide');$('pluS').textContent=t||'';$('pluS').style.display=t?'':'none'}
+const PC={cells:new Set(),feats:new Map(),run:0,fail:0,tm:0},PCELL=0.04;
+function pluSimp(g){const t=0.00003,rr=r=>{const o=[];r.forEach((c,i)=>{const x=Math.round(c[0]*1e5)/1e5,y=Math.round(c[1]*1e5)/1e5,l=o[o.length-1];if(i===0||i===r.length-1||!l||Math.abs(x-l[0])+Math.abs(y-l[1])>t)o.push([x,y])});if(o.length<4)return r;const a=o[0],z=o[o.length-1];if(a[0]!==z[0]||a[1]!==z[1])o.push(a.slice());return o};
+  if(g.type==='Polygon')g.coordinates=g.coordinates.map(rr);else if(g.type==='MultiPolygon')g.coordinates=g.coordinates.map(p=>p.map(rr));return g}
+function pluPush(){const src=map.getSource('om-plu');PLU.data={type:'FeatureCollection',features:Array.from(PC.feats.values())};if(src)src.setData(PLU.data)}
+async function pluCell(k){const [ix,iy]=k.split('_').map(Number),x0=ix*PCELL,y0=iy*PCELL,g={type:'Polygon',coordinates:[[[x0,y0],[x0+PCELL,y0],[x0+PCELL,y0+PCELL],[x0,y0+PCELL],[x0,y0]]]};
+  for(let pg=0;pg<3;pg++){const r=await fx('https://apicarto.ign.fr/api/gpu/zone-urba?_limit=1000&_start='+(pg*1000)+'&geom='+encodeURIComponent(JSON.stringify(g)),30000);if(!r.ok)throw 0;const j=await r.json(),F=(j.features||[]).filter(f=>f&&f.geometry);
+    F.forEach(f=>{const p=f.properties=f.properties||{};p.libelle=pG(p,'libelle')||pG(p,'typezone');p.cat=pluCat(pG(p,'libelle'),pG(p,'libelong'),pG(p,'typezone'));f.geometry=pluSimp(f.geometry);
+      const c=(f.geometry.type==='Polygon'?f.geometry.coordinates[0][0]:f.geometry.coordinates[0][0][0])||[0,0],key=(pG(p,'idurba')||pG(p,'partition'))+'|'+p.libelle+'|'+c[0]+','+c[1]+'|'+JSON.stringify(f.geometry).length;if(!PC.feats.has(key))PC.feats.set(key,f)});
+    if(F.length<1000)break}
+  PC.cells.add(k)}
 async function pluLoad(force){if(!SET.plu)return;const z=map.getZoom();
-  if(z<12.8){pluSt('Zoome sur la commune pour voir le PLU');return}
-  const b=map.getBounds(),w=b.getWest(),e=b.getEast(),s=b.getSouth(),n=b.getNorth();
-  if(!force&&PLU.box&&w>=PLU.box[0]&&e<=PLU.box[2]&&s>=PLU.box[1]&&n<=PLU.box[3]){pluSt('');return}
-  const dx=(e-w)*0.3,dy=(n-s)*0.3,bx=[w-dx,s-dy,e+dx,n+dy],g={type:'Polygon',coordinates:[[[bx[0],bx[1]],[bx[2],bx[1]],[bx[2],bx[3]],[bx[0],bx[3]],[bx[0],bx[1]]]]},id=++PLU.seq;
-  pluSt('Chargement du plan d\'urbanisme…');
-  try{const r=await fx('https://apicarto.ign.fr/api/gpu/zone-urba?_limit=1000&geom='+encodeURIComponent(JSON.stringify(g)),25000);if(!r.ok)throw 0;const j=await r.json();if(id!==PLU.seq)return;
-    const F=(j.features||[]).filter(f=>f&&f.geometry);F.forEach(f=>{const p=f.properties=f.properties||{};p.libelle=pG(p,'libelle')||pG(p,'typezone');p.cat=pluCat(pG(p,'libelle'),pG(p,'libelong'),pG(p,'typezone'))});
-    PLU.data={type:'FeatureCollection',features:F};PLU.box=bx;const src=map.getSource('om-plu');if(src)src.setData(PLU.data);pluTop();
-    pluSt(F.length?'':'Aucun plan d\'urbanisme numérisé ici (commune au règlement national d\'urbanisme ou carte communale)')}
-  catch(e){if(id!==PLU.seq)return;PLU.box=null;pluSt('Plan d\'urbanisme indisponible. Déplace la carte pour réessayer.')}}
-map.on('moveend',()=>{if(SET.plu){clearTimeout(PLU.tm);PLU.tm=setTimeout(()=>pluLoad(false),600)}});
+  if(z<10.8){pluSt('Zoome sur ta ville ou ton agglomération pour voir le PLU');return}
+  if(PC.feats.size>7000){PC.cells.clear();PC.feats.clear()}
+  const b=map.getBounds(),dx=(b.getEast()-b.getWest())*0.1,dy=(b.getNorth()-b.getSouth())*0.1,i0=Math.floor((b.getWest()-dx)/PCELL),i1=Math.floor((b.getEast()+dx)/PCELL),j0=Math.floor((b.getSouth()-dy)/PCELL),j1=Math.floor((b.getNorth()+dy)/PCELL);
+  if((i1-i0+1)*(j1-j0+1)>40){pluSt('Zoome un peu pour voir le PLU');return}
+  const c=map.getCenter(),cx=c.lng/PCELL,cy=c.lat/PCELL,L=[];for(let i=i0;i<=i1;i++)for(let j=j0;j<=j1;j++){const k=i+'_'+j;if(force||!PC.cells.has(k))L.push([Math.hypot(i+.5-cx,j+.5-cy),k])}
+  if(force){PC.cells.clear();PC.feats.clear()}
+  const need=L.sort((a,b)=>a[0]-b[0]).map(x=>x[1]).filter(k=>!PC.cells.has(k));if(!need.length){pluSt('');return}
+  const run=++PC.run;let done=0,fail=0,tm=0;pluSt('Chargement du plan d\'urbanisme…');
+  const work=async()=>{while(need.length&&run===PC.run&&SET.plu){const k=need.shift();try{await pluCell(k)}catch(e){fail++}done++;clearTimeout(tm);tm=setTimeout(()=>{pluPush();pluTop()},120);
+      if(run===PC.run)pluSt(need.length?'Chargement du plan d\'urbanisme… ('+Math.min(done,done+need.length)+')':'')}};
+  await Promise.all([work(),work(),work(),work()]);if(run!==PC.run)return;pluPush();pluTop();
+  if(fail&&!PC.feats.size)pluSt('Plan d\'urbanisme indisponible. Déplace la carte pour réessayer.');
+  else pluSt(PC.feats.size?'':'Aucun plan d\'urbanisme numérisé ici (commune au règlement national d\'urbanisme ou carte communale)')}
+map.on('moveend',()=>{if(SET.plu){clearTimeout(PLU.tm);PLU.tm=setTimeout(()=>pluLoad(false),500)}});
 /* ---- lecture d'une zone ---- */
 const PLU_RULES=[['Emprise au sol','Part du terrain que les bâtiments ont le droit d\'occuper. « CES 0,4 » veut dire 40 % de la surface du terrain.'],
  ['Hauteur maximale','Hauteur à l\'égout du toit ou au faîtage. Souvent donnée en mètres ou en niveaux (R+1, R+2).'],
@@ -982,9 +995,19 @@ function abcParse(tx){const ls=tx.split(/\r?\n/).filter(Boolean);if(ls.length<10
   const ci=cnt(/^(\d{5}|2[AB]\d{3})$/),zi=cnt(/^(a\s?bis|abis|a|b1|b2|c)$/i);if(ci<0||zi<0||ci===zi)return null;
   const m={};rows.forEach(r=>{const c=r[ci],z=(r[zi]||'').toUpperCase().replace(/\s/g,'');if(!/^(\d{5}|2[AB]\d{3})$/.test(c))return;const Z=z==='ABIS'?'A bis':z;if(Z!=='C'&&/^(A|A bis|B1|B2)$/.test(Z))m[c]=Z});
   return Object.keys(m).length>300?m:null}
-async function abcOf(code){try{if(!ABC){const c=JSON.parse(localStorage.getItem('om_abc')||'null');if(c&&c.m&&Date.now()-c.t<90*864e5)ABC=c.m}
-  if(!ABC){const r=await fx('https://www.data.gouv.fr/fr/datasets/r/13f7282b-8a25-43ab-9713-8bb4e476df55',30000);if(!r.ok)throw 0;ABC=abcParse(await r.text());if(!ABC)throw 0;try{localStorage.setItem('om_abc',JSON.stringify({t:Date.now(),m:ABC}))}catch(e){}}
-  return ABC[code]||'C'}catch(e){return ''}}
+const ABCID='13f7282b-8a25-43ab-9713-8bb4e476df55',ZRE=/^(a\s?bis|abis|a|b1|b2|c)$/i;
+async function abcOf(code){try{let M={};try{M=JSON.parse(localStorage.getItem('om_abcm')||'{}')}catch(e){}if(M[code])return M[code];
+  let z='';
+  try{let col=null;try{col=JSON.parse(localStorage.getItem('om_abcc')||'null')}catch(e){}
+   const T='https://tabular-api.data.gouv.fr/api/resources/'+ABCID+'/data/';
+   if(!col){const r=await fx(T+'?page_size=1',20000);if(!r.ok)throw 0;const row=(((await r.json()).data||[])[0])||{},ks=Object.keys(row);
+    const ci=ks.find(k=>/^(\d{5}|2[AB]\d{3})$/.test(String(row[k]).trim())),zi=ks.find(k=>k!==ci&&ZRE.test(String(row[k]).trim()));if(!ci||!zi)throw 0;col={c:ci,z:zi};try{localStorage.setItem('om_abcc',JSON.stringify(col))}catch(e){}}
+   const r2=await fx(T+'?'+encodeURIComponent(col.c)+'__exact='+code+'&page_size=1',20000);if(!r2.ok)throw 0;const d=((await r2.json()).data||[])[0];
+   if(d){const v=String(d[col.z]||'').trim().toUpperCase().replace(/\s/g,'');z=v==='ABIS'?'A bis':v}}catch(e){z=''}
+  if(!z){try{if(!ABC){const c=JSON.parse(localStorage.getItem('om_abc')||'null');if(c&&c.m&&Date.now()-c.t<90*864e5)ABC=c.m}
+   if(!ABC){const r=await fx('https://www.data.gouv.fr/fr/datasets/r/'+ABCID,30000);if(!r.ok)throw 0;ABC=abcParse(await r.text());if(!ABC)throw 0;try{localStorage.setItem('om_abc',JSON.stringify({t:Date.now(),m:ABC}))}catch(e){}}
+   z=ABC[code]||'C'}catch(e){z=''}}
+  if(z){M[code]=z;try{localStorage.setItem('om_abcm',JSON.stringify(M))}catch(e){}}return z}catch(e){return ''}}
 function pluDate(v){return /^\d{8}$/.test(v)?v.slice(6)+'/'+v.slice(4,6)+'/'+v.slice(0,4):''}
 function pluClose(){PLU.cur=null;const e=$('plud');if(e)e.classList.add('hide')}
 function pluTap(e){const f=map.getLayer('om-plu-f')?map.queryRenderedFeatures(e.point,{layers:['om-plu-f']}):[];if(!f.length){pluClose();return}
@@ -1548,7 +1571,7 @@ $('nDone').onclick=()=>{ if(Date.now()-doneLock<900)return;doneLock=Date.now(); 
 map.on('dragstart',()=>{N.follow=false;ui2()});
 function ui2(){$('nCtr').classList.toggle('off',!N.follow)}
 addEventListener('scroll',()=>{if(!document.body.classList.contains('kb'))scrollTo(0,0)},{passive:true});
-document.addEventListener('touchmove',e=>{if(!e.target.closest('#sheet,.sg,#set,#subs,#menu .mc,#hp,#stp .stc'))e.preventDefault()},{passive:false});
+document.addEventListener('touchmove',e=>{if(!e.target.closest('#sheet,.sg,#set,#subs,#menu .mc,#hp,#stp .stc,#plud,#pluL .pcs'))e.preventDefault()},{passive:false});
 addEventListener('resize',()=>map.resize());
 (()=>{
  const sv=()=>{try{localStorage.setItem('om_set',JSON.stringify(SET))}catch(e){}};
