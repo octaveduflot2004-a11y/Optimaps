@@ -203,7 +203,7 @@ html{background:var(--mapbg)}
 #sheet{transition:max-height .28s ease,transform .3s cubic-bezier(.2,.8,.2,1);touch-action:pan-y;will-change:transform}
 #sheet.dragging{transition:none}
 #sheet{--peek:calc(30px + env(safe-area-inset-bottom,0px) + var(--gap,0px));transform:translateY(var(--dy,0px))}
-#sheet.shut>*:not(#grip){visibility:hidden!important}
+#sheet.shut:not(.peeking)>*:not(#grip){visibility:hidden!important}
 #sheet.shut{transform:translateY(calc(100% - var(--peek) + var(--dy,0px)));overflow:hidden}
 #sheet.shut #grip i{width:52px;background:var(--ac,#6366F1);opacity:1}
 #grip{height:34px;touch-action:none}
@@ -783,12 +783,12 @@ $('ctr').onclick=()=>{
   navigator.geolocation.getCurrentPosition(p=>{const la=p.coords.latitude,lo=p.coords.longitude;showMe(la,lo);fly(la,lo,Math.max(map.getZoom(),16))},()=>toast('Position indisponible. Autorise la localisation dans les réglages de ton iPhone.'),{enableHighAccuracy:true,timeout:10000,maximumAge:5000})};
 function go(v){$('sheet').classList.remove('shut');[1,2,3].forEach(i=>$('v'+i).classList.toggle('hide',i!==v));$('sheet').classList.toggle('min',v===3);$('sheet').scrollTop=0;if(window.sheetSync)sheetSync()}
 (()=>{const sh=$('sheet'),gr=$('grip');let y0=null,dy=0,st='open',pv='open';
-  const set=n=>{if(n==='shut'||st==='shut'){sh.classList.add('tm');clearTimeout(set.t);set.t=setTimeout(()=>sh.classList.remove('tm'),420)}if(n==='shut')pv=st;st=n;sh.classList.toggle('shut',n==='shut');sh.classList.toggle('min',n==='min')};
+  const set=n=>{if(n==='shut'||st==='shut'){sh.classList.add('tm');clearTimeout(set.t);set.t=setTimeout(()=>{sh.classList.remove('tm');sh.classList.remove('peeking')},420)}if(n==='shut')pv=st;st=n;sh.classList.toggle('shut',n==='shut');sh.classList.toggle('min',n==='min')};
   const base=()=>sh.classList.contains('min')?'min':'open';
-  gr.addEventListener('pointerdown',e=>{y0=e.clientY;dy=0;gr.setPointerCapture(e.pointerId);sh.classList.add('dragging')});
+  gr.addEventListener('pointerdown',e=>{y0=e.clientY;dy=0;gr.setPointerCapture(e.pointerId);sh.classList.add('dragging');sh.classList.remove('tm');if(sh.classList.contains('shut'))sh.classList.add('peeking')});
   gr.addEventListener('pointermove',e=>{if(y0==null)return;dy=e.clientY-y0;
-    sh.style.setProperty('--dy',Math.max(-60,dy)+'px')});
-  const end=()=>{if(y0==null)return;sh.classList.remove('dragging');sh.style.removeProperty('--dy');
+    const lim=sh.classList.contains('shut')?-(sh.offsetHeight-70):-60;sh.style.setProperty('--dy',Math.max(lim,dy)+'px')});
+  const end=()=>{if(y0==null)return;sh.classList.remove('dragging');const wasShut=sh.classList.contains('shut');sh.classList.add('tm');clearTimeout(set.t);set.t=setTimeout(()=>{sh.classList.remove('tm');sh.classList.remove('peeking')},420);sh.style.removeProperty('--dy');
     if(Math.abs(dy)<6){set(st==='shut'?pv:st==='min'?'open':'min')}
     else if(dy>50)set('shut');else if(dy<-50)set(st==='shut'?(pv==='shut'?'open':pv):'open');
     y0=null};
