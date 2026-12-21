@@ -461,8 +461,24 @@ html body #nStreet{bottom:calc(var(--bb,80px) + 14px)!important;max-width:42vw!i
 #nPin{display:none;position:fixed;left:13px;right:auto;top:calc(var(--bh,120px) + 14px + 128px);z-index:700;width:50px;height:50px;border-radius:50%;border:0;padding:0;background:#0B1220;color:#fff;place-items:center;cursor:pointer;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.1)}
 body.nav #nPin{display:grid}
 #drw,#pl,#poic{position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top,0px));z-index:900;background:#0B1220;color:#fff;border-radius:18px;padding:12px 14px;display:flex;flex-direction:column;gap:10px;font:600 15px Inter,sans-serif;box-shadow:0 8px 28px rgba(0,0,0,.45)}
-#drw>div,#pl>div,#poic>div:last-child{display:flex;gap:8px}#poic .pt{display:flex;flex-direction:column;gap:2px}#poic small{font:500 12.5px Inter,sans-serif;color:#94A3B8}#poic button,#pl button,#drw button{flex:1;border:0;border-radius:12px;padding:11px 10px;min-height:44px;background:rgba(255,255,255,.12);color:#fff;font:600 14px Inter,sans-serif;cursor:pointer}
-#drw button.pri,#pl button.pri,#poic button.pri{background:var(--ac)}#drw #drwX,#pl #plX,#poic #poiX{flex:0 0 44px}#poic.hide{display:none}
+#drw>div,#pl>div,#poic>div:last-child{display:flex;gap:8px;flex-wrap:wrap}#poic button:not(#poiX){flex:1 1 38%}#poic .pt{display:flex;flex-direction:column;gap:2px}#poic small{font:500 12.5px Inter,sans-serif;color:#94A3B8}#poic button,#pl button,#drw button{flex:1;border:0;border-radius:12px;padding:11px 10px;min-height:44px;background:rgba(255,255,255,.12);color:#fff;font:600 14px Inter,sans-serif;cursor:pointer}
+#drw button.pri,#pl button.pri,#poic button.pri{background:var(--ac)}#drw #drwX,#pl #plX,#poic #poiX{flex:0 0 44px}#poic.hide{display:none}#plSV{display:none!important}
+#mt{position:fixed;left:0;right:0;bottom:0;z-index:950;background:var(--sheet);color:var(--tx);border-radius:24px 24px 0 0;padding:16px 18px calc(18px + env(safe-area-inset-bottom,0px));box-shadow:0 -10px 40px rgba(0,0,0,.28);transform:translateY(105%);visibility:hidden;transition:transform .32s cubic-bezier(.22,.9,.28,1),visibility 0s .32s;will-change:transform}
+#mt.on{transform:none;visibility:visible;transition:transform .32s cubic-bezier(.22,.9,.28,1),visibility 0s}
+#mt .mh{display:flex;align-items:center;justify-content:space-between;font:700 17px Inter,sans-serif}
+#mt .mh button{width:36px;height:36px;border-radius:50%;border:0;background:var(--fl);color:var(--tx);font-size:15px;cursor:pointer}
+#mt .mg{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0 20px}
+#mt .mi2{display:flex;flex-direction:column;align-items:center;gap:7px;background:none;border:0;color:var(--tx);font:600 12px Inter,sans-serif;padding:0;cursor:pointer}
+#mt .tl{width:64px;height:64px;border-radius:18px;overflow:hidden;display:block;box-shadow:inset 0 0 0 1px var(--ln);transition:box-shadow .15s ease,transform .15s ease}
+#mt .tl svg{display:block}
+#mt .mi2:active .tl{transform:scale(.95)}
+#mt .mi2.act .tl{box-shadow:0 0 0 3px var(--ac)}#mt .mi2.act{color:var(--act)}
+#svw{position:fixed;inset:0;z-index:1200;background:#0B1220;color:#fff;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}#svw.hide{display:none}
+#svh{display:flex;align-items:center;gap:10px;padding:10px 12px}#svh b{flex:1;font:700 17px Inter,sans-serif;text-align:center}
+#svh button{border:0;border-radius:12px;min-height:44px;min-width:44px;padding:0 14px;background:rgba(255,255,255,.12);color:#fff;font:600 14px Inter,sans-serif;cursor:pointer}
+#svb{flex:1;min-height:0;position:relative}#svb pnx-photo-viewer{display:block;width:100%;height:100%}
+#svm{position:absolute;left:24px;right:24px;top:50%;transform:translateY(-50%);text-align:center;font:500 15px/1.45 Inter,sans-serif;color:#CBD5E1;pointer-events:none}#svm:empty{display:none}
+#svc{display:block;padding:8px 14px calc(8px + env(safe-area-inset-bottom,0px));font:500 12px Inter,sans-serif;color:#94A3B8;text-align:center}
 #drw.hide,#pl.hide{display:none}#drwH{font:500 12.5px Inter,sans-serif;color:#94A3B8;margin-top:-6px}#drwH.hide{display:none}
 .rr{display:flex;gap:10px;align-items:flex-start}
 .quota{display:flex;align-items:center;justify-content:center;gap:10px;margin:2px 0 10px;font:600 13px Inter,sans-serif;color:var(--mu);cursor:pointer;text-align:center}
@@ -531,7 +547,7 @@ html[data-theme=light] .top .brand.glass{background:#46536F!important;color:#F1F
 <button class="mi pro" id="mSub"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9 6.8 19.7l1-5.9L3.5 9.7l5.9-.8z"/></svg></i><span>OptiMaps Pro<small>Tournées illimitées</small></span><em>›</em></button>
 <button class="mi" id="mSet"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/></svg></i><span>Paramètres</span><em>›</em></button>
 <button class="mi" id="mAbout"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></i><span>À propos</span><em>›</em></button>
-<p class="vr">OptiMaps 0.9 bêta · par Octave Duflot</p></div></div>
+<p class="vr">OptiMaps 0.9 bêta · par Octave Duflot<br><span data-nt="1">version du 21/12 · 15h20 · n° 29</span></p></div></div>
 <div id="hp" class="hide"><div class="sh"><button class="x" id="hpx" aria-label="Fermer">✕</button></div>
 <div class="hpA"><div class="av2" id="hpAv">O</div><input id="hpName" placeholder="Ton prénom" maxlength="30" autocomplete="given-name"></div>
 <div class="cum" id="cum"></div><p class="msg" style="margin:6px 0 0">Économies estimées par rapport à l'ordre saisi, selon ta consommation et le prix réglés.</p>
@@ -545,10 +561,15 @@ html[data-theme=light] .top .brand.glass{background:#46536F!important;color:#F1F
 <textarea id="stN" placeholder="Note (ex. : propriétaire intéressé, rappeler jeudi)"></textarea>
 <div class="phs" id="stP"></div>
 <label class="ghost" for="stF"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Ajouter une photo</label><input id="stF" type="file" accept="image/*" hidden>
-<div id="pnX" class="hide" style="display:flex;flex-direction:column;gap:8px;margin-top:10px"><button type="button" class="ghost" id="pnCad">Trouver la parcelle cadastrale</button><button type="button" class="ghost" id="pnPoly">Dessiner le contour du terrain</button><button type="button" class="ghost" id="pnClr">Effacer le contour</button><button type="button" class="ghost" id="pnDel" style="color:#EF4444">Supprimer ce repère</button></div>
+<div id="pnX" class="hide" style="display:flex;flex-direction:column;gap:8px;margin-top:10px"><button type="button" class="ghost" id="pnSV" data-nt="1">Street View</button><button type="button" class="ghost" id="pnCad">Trouver la parcelle cadastrale</button><button type="button" class="ghost" id="pnPoly">Dessiner le contour du terrain</button><button type="button" class="ghost" id="pnClr">Effacer le contour</button><button type="button" class="ghost" id="pnDel" style="color:#EF4444">Supprimer ce repère</button></div>
 <button class="cta" id="stOk">Enregistrer</button></div></div>
-<div id="poic" class="hide"><div class="pt"><b id="poiN" data-nt="1"></b><small id="poiT"></small></div><div><button type="button" id="poiA" class="pri">Ajouter à ma tournée</button><button type="button" id="poiG">Voir sur Google Maps</button><button type="button" id="poiX" aria-label="Fermer">✕</button></div></div>
-<div id="pl" class="hide"><span>Touche la carte à l'endroit du repère.</span><div><button type="button" id="plHere" class="pri">Ma position</button><button type="button" id="plX" aria-label="Annuler">✕</button></div></div>
+<div id="mt" role="dialog" aria-label="Type de carte"><div class="mh"><span>Type de carte</span><button type="button" id="mtX" aria-label="Fermer">✕</button></div>
+<div class="mg"><button type="button" class="mi2" data-k="plan"><span class="tl"><svg viewBox="0 0 64 64" width="64" height="64"><rect width="64" height="64" fill="var(--mapbg)"/><g fill="none" stroke-linecap="round"><path d="M-4 44 L30 30 L70 40" stroke="rgba(128,128,128,.45)" stroke-width="5"/><path d="M22 -4 L30 30 L40 70" stroke="rgba(128,128,128,.45)" stroke-width="5"/><path d="M-4 18 L70 10" stroke="rgba(128,128,128,.28)" stroke-width="3"/><path d="M8 58 L30 30 L56 20" stroke="var(--ac)" stroke-width="3.2"/></g><circle cx="56" cy="20" r="4" fill="var(--ac)" stroke="#fff" stroke-width="1.6"/></svg></span>Plan</button><button type="button" class="mi2" data-k="sat"><span class="tl"><svg viewBox="0 0 64 64" width="64" height="64"><rect width="64" height="64" fill="#3F5A3A"/><rect x="0" y="0" width="30" height="24" fill="#5E7B4A"/><rect x="34" y="4" width="30" height="20" fill="#8B5E4A"/><rect x="4" y="30" width="24" height="30" fill="#7A6A55"/><rect x="34" y="30" width="26" height="14" fill="#9C6B50"/><rect x="34" y="48" width="26" height="12" fill="#4B6A45"/><path d="M-4 27 L70 27 M31 -4 L31 70" stroke="#B8B6AE" stroke-width="3"/></svg></span>Satellite</button></div>
+<div class="mh"><span>Détails de la carte</span></div>
+<div class="mg"><button type="button" class="mi2" data-k="sv"><span class="tl"><svg viewBox="0 0 64 64" width="64" height="64"><rect width="64" height="64" fill="var(--fl)"/><path d="M-4 50 C20 44 40 52 70 40" stroke="#2F80FF" stroke-width="4" fill="none" stroke-linecap="round" opacity=".85"/><circle cx="32" cy="17" r="6" fill="#F59E0B"/><path d="M24 44 L26 27 Q32 23 38 27 L40 44 L35 44 L32 35 L29 44 Z" fill="#F59E0B"/></svg></span><i data-nt="1" style="font-style:normal">Street View</i></button><button type="button" class="mi2" data-k="poi"><span class="tl"><svg viewBox="0 0 64 64" width="64" height="64"><rect width="64" height="64" fill="var(--fl)"/><path d="M32 52 C32 52 17 38 17 27 a15 15 0 1 1 30 0 C47 38 32 52 32 52z" fill="var(--act)"/><circle cx="32" cy="27" r="6" fill="#fff"/></svg></span>Lieux</button><button type="button" class="mi2" data-k="b3d"><span class="tl"><svg viewBox="0 0 64 64" width="64" height="64"><rect width="64" height="64" fill="var(--fl)"/><path d="M32 12 L50 22 L50 42 L32 52 L14 42 L14 22 Z" fill="none" stroke="var(--act)" stroke-width="3" stroke-linejoin="round"/><path d="M14 22 L32 32 L50 22 M32 32 L32 52" fill="none" stroke="var(--act)" stroke-width="3" stroke-linejoin="round"/></svg></span>Bâtiments 3D</button><button type="button" class="mi2" data-k="rel"><span class="tl"><svg viewBox="0 0 64 64" width="64" height="64"><rect width="64" height="64" fill="var(--fl)"/><path d="M6 50 L24 22 L34 36 L42 26 L58 50 Z" fill="var(--act)" opacity=".28"/><path d="M6 50 L24 22 L34 36 L42 26 L58 50" fill="none" stroke="var(--act)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M24 22 L29 30 L20 32 Z" fill="var(--act)" opacity=".55"/></svg></span>Relief</button></div></div>
+<div id="svw" class="hide"><div id="svh"><button type="button" id="svX" aria-label="Fermer">✕</button><b data-nt="1">Street View</b><button type="button" id="svG" data-nt="1">Google</button></div><div id="svb"></div><div id="svm"></div><small id="svc">Photos de rue : Panoramax, contributeurs</small></div>
+<div id="poic" class="hide"><div class="pt"><b id="poiN" data-nt="1"></b><small id="poiT"></small></div><div><button type="button" id="poiA" class="pri">Ajouter à ma tournée</button><button type="button" id="poiG">Voir sur Google Maps</button><button type="button" id="poiSV" data-nt="1">Street View</button><button type="button" id="poiX" aria-label="Fermer">✕</button></div></div>
+<div id="pl" class="hide"><span id="plT">Touche la carte à l'endroit du repère.</span><div><button type="button" id="plSV" data-nt="1">Street View</button><button type="button" id="plHere" class="pri">Ma position</button><button type="button" id="plX" aria-label="Annuler">✕</button></div></div>
 <div id="drw" class="hide"><span id="drwT">Touche la carte pour poser les coins du terrain.</span><small id="drwH" class="hide">Glisse les points pour ajuster le terrain.</small><div><button type="button" id="drwU">Annuler le dernier point</button><button type="button" id="drwOk" class="pri">Terminer</button><button type="button" id="drwX" aria-label="Fermer">✕</button></div></div>
 <div id="pv" class="hide"><img id="pvI" alt=""></div>
 <div id="subs" class="hide"><div class="sh"><button class="x" id="subx" aria-label="Fermer">✕</button></div>
@@ -678,7 +699,7 @@ function setLang(code,done){
     document.documentElement.lang=code;document.documentElement.classList.toggle('rtl',code==='ar'||code==='he');document.documentElement.dir=(code==='ar'||code==='he')?'rtl':'ltr';
     i18nObs();i18nRefresh();if(done)done(I18.on||code==='fr')};
   if(code==='fr'||(window.OM_I18N&&OM_I18N[code]))return apply();
-  const sc=document.createElement('script');sc.src='i18n.js?v=15';sc.onload=apply;sc.onerror=()=>{toast('Traduction indisponible pour le moment. Vérifie ta connexion.');if(done)done(false)};document.head.appendChild(sc)}
+  const sc=document.createElement('script');sc.src='i18n.js?v=19';sc.onload=apply;sc.onerror=()=>{toast('Traduction indisponible pour le moment. Vérifie ta connexion.');if(done)done(false)};document.head.appendChild(sc)}
 
 // ---- Devise : automatique selon la langue, ou choisie ----
 const CURS={EUR:['€','€ EUR'],USD:['$','$ USD'],GBP:['£','£ GBP'],CHF:['CHF','CHF'],CAD:['C$','C$ CAD'],AUD:['A$','A$ AUD'],JPY:['¥','¥ JPY'],CNY:['CN¥','CN¥ CNY'],KRW:['₩','₩ KRW'],INR:['₹','₹ INR'],BRL:['R$','R$ BRL'],PLN:['zł','zł PLN'],CZK:['Kč','Kč CZK'],SEK:['kr','kr SEK'],NOK:['kr','kr NOK'],DKK:['kr','kr DKK'],TRY:['₺','₺ TRY'],RUB:['₽','₽ RUB'],UAH:['₴','₴ UAH'],HUF:['Ft','Ft HUF'],RON:['lei','lei RON'],ILS:['₪','₪ ILS'],SAR:['SAR','SAR'],IDR:['Rp','Rp IDR'],VND:['₫','₫ VND']};
@@ -695,7 +716,7 @@ let toastT;function toast(m){const t=document.getElementById('toast');if(!t){ret
 function fxg(u,ms){const x=String(u);return fx(x,ms).then(r=>{if(!r.ok)throw 0;return r}).catch(()=>fx(x.replace('https://data.geopf.fr/geocodage/search','https://api-adresse.data.gouv.fr/search/').replace('https://data.geopf.fr/geocodage/reverse','https://api-adresse.data.gouv.fr/reverse/'),ms))}
 function fx(u,ms){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms||10000);return fetch(u,{signal:c.signal}).finally(()=>clearTimeout(t))}
 let S={start:null,items:[],order:[],geo:null,tot:null,app:['g','w','a'].includes(lsGet('om_app'))?lsGet('om_app'):'g'};
-const DEF={ttkey:'',theme:'dark',acc:'blue',app:S.app,voice:true,dwell:0,conso:6.5,prix:1.8,sat:false,north:false,speed:true,street:true,poi:true,awake:true,view:'auto',icon:'car',vol:1,rate:1,lang:'fr',cur:'',vtype:'car',cc:'125',kg:12,fuel:'sp95',avToll:false,avMway:false,avFerry:false,avUnp:false};
+const DEF={ttkey:'',theme:'dark',acc:'blue',app:S.app,voice:true,dwell:0,conso:6.5,prix:1.8,sat:false,north:false,speed:true,street:true,poi:true,relief:false,awake:true,view:'auto',icon:'car',vol:1,rate:1,lang:'fr',cur:'',vtype:'car',cc:'125',kg:12,fuel:'sp95',avToll:false,avMway:false,avFerry:false,avUnp:false};
 const ACCS={blue:['#5558E8','#4F46E5','#A5B4FC'],red:['#DC2626','#B91C1C','#FCA5A5'],pink:['#DB2777','#A3124E','#F9A8D4'],green:['#15803D','#166534','#86EFAC']};
 let SET={...DEF};try{const q=JSON.parse(lsGet('om_set')||'{}');if(q&&typeof q==='object'&&!Array.isArray(q))SET={...DEF,...q}}catch(e){}
 {const D=DEF;for(const k in D){const t=typeof D[k];if(t==='number'&&!isFinite(+SET[k]))SET[k]=D[k];else if(t==='number')SET[k]=+SET[k];else if(t==='boolean')SET[k]=!!SET[k];else if(t==='string'&&typeof SET[k]!=='string')SET[k]=D[k]}if(!['car','van','truck','moto','taxi'].includes(SET.vtype))SET.vtype='car'}
@@ -703,23 +724,37 @@ if(!SET.m21){if(SET.view==='3d')SET.view='auto';SET.m21=1;try{lsSet('om_set',JSO
 if(!LANGS[SET.lang])SET.lang='fr';if(!['dark','light','auto'].includes(SET.theme))SET.theme='dark';if(!ACCS[SET.acc])SET.acc='blue';
 S.app=SET.app;
 
-// ---- Satellite : un seul flux de tuiles, avec secours (IGN en France, Esri ailleurs, tuile parente si une tuile manque) ----
-const FR_POLY=[[[1.9,50.95],[2.45,50.95],[2.55,50.78],[2.8,50.66],[3.05,50.6],[3.2,50.45],[3.45,50.33],[3.65,50.2],[3.95,50.05],[4.15,49.85],[4.45,49.8],[4.7,49.6],[5.0,49.4],[5.45,49.35],[5.95,49.3],[6.5,49.1],[7.0,48.95],[7.65,48.88],[7.6,48.45],[7.3,47.8],[6.75,47.5],[6.15,46.75],[5.95,46.3],[5.95,45.95],[6.4,45.6],[6.55,45.1],[6.5,44.7],[6.7,44.25],[7.05,44.0],[7.15,43.6],[6.0,43.0],[4.0,43.1],[3.3,42.9],[3.05,42.55],[2.2,42.55],[1.6,42.8],[1.3,42.95],[0.6,43.0],[-0.3,43.08],[-1.0,43.25],[-1.2,43.3],[-1.9,43.55],[-2.2,44.0],[-1.5,45.5],[-2.5,47.0],[-4.8,47.7],[-5.0,48.6],[-2.5,49.0],[-1.8,49.7],[1.0,50.2],[1.5,50.9]],[[8.55,41.4],[9.5,41.4],[9.5,42.95],[8.55,42.95]]];
-const inPolyP=(x,y,P)=>{let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){if((P[i][1]>y)!==(P[j][1]>y)&&x<(P[j][0]-P[i][0])*(y-P[i][1])/(P[j][1]-P[i][1])+P[i][0])c=!c}return c};
-const inFR=(lo,la)=>FR_POLY.some(P=>inPolyP(lo,la,P));
+// ---- Satellite : un seul flux de tuiles. IGN (20 cm) en France, Esri ailleurs et en secours ; netteté ajoutée aux forts zooms ----
+const FR_BOX=[-5.6,41.2,9.8,51.2];
 const tileCtr=(z,x,y)=>{const n=2**z;return[(x+.5)/n*360-180,Math.atan(Math.sinh(Math.PI*(1-2*(y+.5)/n)))*180/Math.PI]};
 const tileGet=async(u,sig)=>{const r=await fetch(u,{signal:sig});if(!r.ok)throw 0;const b=await r.arrayBuffer();if(b.byteLength<300)throw 0;return b};
 const ESRI_U=(z,x,y)=>`https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${y}/${x}`;
 const IGN_U=(z,x,y)=>`https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&FORMAT=image/jpeg&TILEMATRIXSET=PM_0_19&TILEMATRIX=${z}&TILEROW=${y}&TILECOL=${x}`;
-async function tileCrop(buf,k,x,y){const bmp=await createImageBitmap(new Blob([buf])),n=2**k,sz=bmp.width/n,cx=(x%n)*sz,cy=(y%n)*sz;
-  if(typeof OffscreenCanvas!=='undefined'){const c=new OffscreenCanvas(256,256),g=c.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(bmp,cx,cy,sz,sz,0,0,256,256);return await(await c.convertToBlob({type:'image/jpeg',quality:.9})).arrayBuffer()}
-  const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(bmp,cx,cy,sz,sz,0,0,256,256);
-  return await new Promise((ok,ko)=>c.toBlob(b=>b?b.arrayBuffer().then(ok,ko):ko(0),'image/jpeg',.9))}
-async function esriTile(z,x,y,sig){try{return await tileGet(ESRI_U(z,x,y),sig)}catch(e){if(sig&&sig.aborted)throw e}
-  for(let k=1;k<=5&&z-k>=0;k++){try{return await tileCrop(await tileGet(ESRI_U(z-k,Math.floor(x/2**k),Math.floor(y/2**k)),sig),k,x,y)}catch(e){if(sig&&sig.aborted)throw e}}throw new Error('tuile indisponible')}
-try{maplibregl.addProtocol('omsat',async(p,ac)=>{const m=/omsat:\/\/(\d+)\/(\d+)\/(\d+)/.exec(p.url);if(!m)throw new Error('url');const z=+m[1],x=+m[2],y=+m[3],sig=ac&&ac.signal;
-  if(z>=14){const c=tileCtr(z,x,y);if(inFR(c[0],c[1])){try{return{data:await tileGet(IGN_U(z,x,y),sig)}}catch(e){if(sig&&sig.aborted)throw e}}}
-  return{data:await esriTile(z,x,y,sig)}})}catch(e){}
+const cvMake=(w,h)=>{if(typeof OffscreenCanvas!=='undefined')return new OffscreenCanvas(w,h);const c=document.createElement('canvas');c.width=w;c.height=h;return c};
+const cvBytes=(c,q)=>c.convertToBlob?c.convertToBlob({type:'image/jpeg',quality:q}).then(b=>b.arrayBuffer()):new Promise((ok,ko)=>c.toBlob(b=>b?b.arrayBuffer().then(ok,ko):ko(0),'image/jpeg',q));
+// tuile Esri ; si elle manque, on reprend la tuile du niveau au-dessus et on en recadre le bon quart (ou seizième…)
+async function esriBmp(z,x,y,sig,rw){try{const b=await tileGet(ESRI_U(z,x,y),sig),m=await createImageBitmap(new Blob([b]));if(rw)rw.raw=b;return m}catch(e){if(sig&&sig.aborted)throw e}
+  for(let k=1;k<=5&&z-k>=0;k++){try{const bmp=await createImageBitmap(new Blob([await tileGet(ESRI_U(z-k,Math.floor(x/2**k),Math.floor(y/2**k)),sig)])),n=2**k,sz=bmp.width/n,c=cvMake(256,256),g=c.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(bmp,(x%n)*sz,(y%n)*sz,sz,sz,0,0,256,256);return c}catch(e){if(sig&&sig.aborted)throw e}}
+  throw new Error('tuile indisponible')}
+// netteté : masque flou (gaussien 3x3) sur l'image agrandie
+function sharpenPx(d,W,H,amt){const s=d.data,o=new Uint8ClampedArray(s.length),R=W*4;o.set(s);
+  for(let y=1;y<H-1;y++){let i=y*R+4;for(let x=1;x<W-1;x++,i+=4){for(let c=0;c<3;c++){const j=i+c,bl=(s[j-R-4]+2*s[j-R]+s[j-R+4]+2*s[j-4]+4*s[j]+2*s[j+4]+s[j+R-4]+2*s[j+R]+s[j+R+4])/16;o[j]=s[j]+amt*(s[j]-bl)}}}
+  d.data.set(o)}
+async function satTile(z,x,y,sig){
+  let src=null,raw=null,amt=.5;
+  if(z>=14){const c=tileCtr(z,x,y);if(c[0]>FR_BOX[0]&&c[0]<FR_BOX[2]&&c[1]>FR_BOX[1]&&c[1]<FR_BOX[3]){
+    try{const buf=await tileGet(IGN_U(z,x,y),sig),bmp=await createImageBitmap(new Blob([buf])),cv=cvMake(256,256),g=cv.getContext('2d',{willReadFrequently:true});g.drawImage(bmp,0,0,256,256);
+      const im=g.getImageData(0,0,256,256),p=im.data;let w=0;for(let i=0;i<p.length;i+=4)if(p[i]>=250&&p[i+1]>=250&&p[i+2]>=250)w++;const fr=w/65536;
+      if(fr<.003){src=cv;raw=buf;amt=.8}
+      else if(fr<.985){const es=await esriBmp(z,x,y,sig),o=cvMake(256,256),og=o.getContext('2d');og.drawImage(es instanceof ImageBitmap?es:es,0,0,256,256);
+        for(let i=0;i<p.length;i+=4)if(p[i]>=250&&p[i+1]>=250&&p[i+2]>=250)p[i+3]=0;g.putImageData(im,0,0);og.drawImage(cv,0,0);src=o;amt=.65}
+    }catch(e){if(sig&&sig.aborted)throw e}}}
+  if(!src){const rw={},e=await esriBmp(z,x,y,sig,rw);if(rw.raw)raw=rw.raw;src=e}
+  if(z<18){if(raw)return raw;const c=cvMake(256,256);c.getContext('2d').drawImage(src,0,0,256,256);return await cvBytes(c,.92)}
+  // fort zoom : agrandissement x2 de bonne qualité puis netteté, pour que l'iPhone n'ait pas à étirer une petite image
+  const T=cvMake(512,512),g=T.getContext('2d',{willReadFrequently:true});g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.drawImage(src,0,0,512,512);
+  const im=g.getImageData(0,0,512,512);sharpenPx(im,512,512,amt);g.putImageData(im,0,0);return await cvBytes(T,.95)}
+try{maplibregl.addProtocol('omsat',async(p,ac)=>{const m=/omsat:\/\/(\d+)\/(\d+)\/(\d+)/.exec(p.url);if(!m)throw new Error('url');return{data:await satTile(+m[1],+m[2],+m[3],ac&&ac.signal)}})}catch(e){}
 // ---- Carte ----
 const ACCL={blue:['#46536F','#3A4660','#C9D1E2'],red:['#9A4A4F','#833E43','#E8C4C6'],pink:['#A5587A','#8D4A67','#EBC6D6'],green:['#4F7A63','#436A55','#C3DACB']};
 const accOf=()=>{const t=document.documentElement.dataset.theme,T=t==='light'?ACCL:ACCS;return T[SET.acc]||T.blue};
@@ -815,6 +850,7 @@ function addExtras(){
 
 // ---- Satellite hybride : photos IGN (France, 20 cm) puis Esri, avec noms de rues, enseignes et numéros par-dessus ----
 function applySat(){
+  satCap();
   let st;try{st=map.getStyle()}catch(e){return}if(!st||!st.layers||!st.layers.length)return;
   const first=st.layers[0].id,P=(id,k,v)=>{try{map.setPaintProperty(id,k,v)}catch(e){}};
   try{
@@ -829,9 +865,29 @@ function applySat(){
 let pmBusy=0;
 map.on('styledata',()=>{if(sat||pmBusy)return;try{const C=MAPC[document.documentElement.dataset.theme==='dark'?'dark':'light'];
   if(map.getLayer('background')&&map.getPaintProperty('background','background-color')===C.bg)return;pmBusy=1;paintMap();setTimeout(()=>{pmBusy=0},80)}catch(e){pmBusy=0}});
-map.on('style.load',()=>{try{pinPoly()}catch(e){}if(sat){try{applySat()}catch(e){}}else{try{addExtras()}catch(e){}try{paintMap()}catch(e){}}try{sync3D()}catch(e){}try{routeLayers();if(N.on&&N.guide)paintGuide()}catch(e){}});
-function toggleSat(){sat=!sat;SET.sat=sat;lsSet('om_set',JSON.stringify(SET));map.setStyle(sat?STY.sat:STY.plan,{diff:false});if(!N.on){try{map.easeTo({pitch:idlePitch(),duration:500})}catch(e){}}if($('sSat'))$('sSat').checked=sat}
-$('lay').onclick=toggleSat;
+map.on('style.load',()=>{try{pinPoly()}catch(e){}try{if(PL===2)svCov(true)}catch(e){}try{if(SET.relief)reliefApply()}catch(e){}if(sat){try{applySat()}catch(e){}}else{try{addExtras()}catch(e){}try{paintMap()}catch(e){}}try{sync3D()}catch(e){}try{routeLayers();if(N.on&&N.guide)paintGuide()}catch(e){}});
+function satCap(){try{map.setMaxZoom(sat?19.6:22)}catch(e){}}
+function toggleSat(){sat=!sat;satCap();SET.sat=sat;lsSet('om_set',JSON.stringify(SET));map.setStyle(sat?STY.sat:STY.plan,{diff:false});if(!N.on){try{map.easeTo({pitch:idlePitch(),duration:500})}catch(e){}}if($('sSat'))$('sSat').checked=sat}
+$('lay').onclick=()=>mtOpen();
+function reliefApply(){try{if(SET.relief){if(!map.getSource('om-dem'))map.addSource('om-dem',{type:'raster-dem',tiles:['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],tileSize:256,maxzoom:15,encoding:'terrarium'});
+  if(!map.getLayer('om-hill')){const st=map.getStyle(),fs=(st.layers.find(l=>l.type==='symbol')||{}).id,dk=document.documentElement.dataset.theme==='dark';
+    map.addLayer({id:'om-hill',type:'hillshade',source:'om-dem',paint:{'hillshade-exaggeration':0.6,'hillshade-shadow-color':dk?'#000000':'#5B4A2E','hillshade-highlight-color':dk?'#7C8DB8':'#FFFFFF','hillshade-accent-color':dk?'#000000':'#8A7650'}},fs)}}
+  else{if(map.getLayer('om-hill'))map.removeLayer('om-hill');if(map.getSource('om-dem'))map.removeSource('om-dem')}}catch(e){}}
+function svCov(on){try{if(on){if(!map.getSource('om-pnx'))map.addSource('om-pnx',{type:'vector',tiles:['https://api.panoramax.xyz/api/map/{z}/{x}/{y}.mvt'],minzoom:0,maxzoom:15});
+  if(!map.getLayer('om-pnx-l'))map.addLayer({id:'om-pnx-l',type:'line',source:'om-pnx','source-layer':'sequences',minzoom:11,layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#2F80FF','line-width':['interpolate',['linear'],['zoom'],11,1.5,18,5],'line-opacity':.85}})}
+  else{if(map.getLayer('om-pnx-l'))map.removeLayer('om-pnx-l');if(map.getSource('om-pnx'))map.removeSource('om-pnx')}}catch(e){}}
+function svMode(on){if(on){PL=2;$('sheet').style.display='none';$('pl').classList.remove('hide');document.body.classList.add('plc');$('plT').textContent=tr("Touche la carte à l'endroit à voir en Street View.");$('plHere').style.display='none';$('plSV').style.display='none';svCov(true)}else plEnd()}
+function mtSync(){const m=$('mt');m.querySelector('[data-k=plan]').classList.toggle('act',!sat);m.querySelector('[data-k=sat]').classList.toggle('act',!!sat);m.querySelector('[data-k=sv]').classList.toggle('act',PL===2);m.querySelector('[data-k=poi]').classList.toggle('act',!!SET.poi);m.querySelector('[data-k=b3d]').classList.toggle('act',SET.view==='3d');m.querySelector('[data-k=rel]').classList.toggle('act',!!SET.relief)}
+function mtOpen(){mtSync();$('mt').classList.add('on');try{i18nRefresh()}catch(e){}}
+function mtClose(){$('mt').classList.remove('on')}
+$('mtX').onclick=mtClose;
+$('mt').querySelectorAll('.mi2').forEach(b=>b.onclick=()=>{const k=b.dataset.k;
+  if(k==='plan'){if(sat)toggleSat()}else if(k==='sat'){if(!sat)toggleSat()}
+  else if(k==='sv'){mtClose();svMode(PL!==2);return}
+  else if(k==='poi'){SET.poi=!SET.poi;lsSet('om_set',JSON.stringify(SET));poiVis();if($('sPoi'))$('sPoi').checked=SET.poi}
+  else if(k==='rel'){SET.relief=!SET.relief;lsSet('om_set',JSON.stringify(SET));reliefApply()}
+  else if(k==='b3d'){const t=document.querySelector('#sView button[data-v="'+(SET.view==='3d'?'auto':'3d')+'"]');if(t)t.click()}
+  mtSync()});
 function showMe(la,lo){if(!N.me){const e=document.createElement('div');e.innerHTML='<div class="me"></div>';N.me=new maplibregl.Marker({element:e}).setLngLat([lo,la]).addTo(map)}else{N.me.setLngLat([lo,la]);N.me.getElement().style.display=''}}
 $('ctr').onclick=()=>{
   if(S.geo&&N.me&&!N.on){try{const c=map.getCenter(),m=N.me.getLngLat();if(hav(c.lat,c.lng,m.lat,m.lng)<120){fit();return}}catch(e){}}
@@ -1649,13 +1705,29 @@ function pinOpen(id){const p=pinsGet().find(x=>x.id===id);if(!p)return;p._pin=1;
   $('stN').value=p.note||'';p.ph=p.ph||[];thumbs($('stP'),p.ph,true);$('stp').classList.remove('hide');try{i18nRefresh()}catch(e){}}
 function pinFinish(){if(!SI||!SI._pin)return;const a=pinsGet(),q=a.find(x=>x.id===SI.id);if(q){q.note=$('stN').value.trim();q.ph=SI.ph||[];pinsSet(a)}pinDraw();try{rRender()}catch(e){}}
 let PL=0;
-function plEnd(){PL=0;$('pl').classList.add('hide');if(!DR)$('sheet').style.display='';document.body.classList.remove('plc')}
+function plEnd(){const was=PL;PL=0;if(was===2){svCov(false);$('plSV').style.display=''}$('plT').textContent=tr("Touche la carte à l'endroit du repère.");$('plT').dataset.m='';$('plHere').style.display='';$('pl').classList.add('hide');if(!DR)$('sheet').style.display='';document.body.classList.remove('plc')}
 function plStart(){if(N.on)return pinHere();PL=1;$('sheet').style.display='none';$('pl').classList.remove('hide');document.body.classList.add('plc');try{i18nRefresh()}catch(e){}}
 function plDone(p){plEnd();if(p){toast('Repère posé. Retrouve-le dans Réglages › Prospection › Repères.');pinOpen(p.id)}}
+const svUrl=(la,lo)=>'https://www.google.com/maps/@?api=1&map_action=pano&viewpoint='+(+la).toFixed(6)+','+(+lo).toFixed(6);
+const svOpen=(la,lo)=>{try{window.open(svUrl(la,lo),'_blank','noopener')}catch(e){}};
+const SVB='https://cdn.jsdelivr.net/npm/@panoramax/web-viewer@4.4.0/';let SVL=null,SVK=0,SV=null;
+const svMsg=t=>{const m=$('svm');m.textContent=t?tr(t):'';};
+function svLoad(){if(SVL)return SVL;SVL=new Promise((ok,ko)=>{if(customElements.get('pnx-photo-viewer'))return ok();const l=document.createElement('link');l.rel='stylesheet';l.href=SVB+'build/photoviewer.css';document.head.appendChild(l);import(SVB+'build/photoviewer.js').then(()=>customElements.whenDefined('pnx-photo-viewer')).then(ok,ko)});SVL.catch(()=>{SVL=null});return SVL}
+async function svFind(lat,lon){const kx=1/Math.max(.2,Math.cos(lat*Math.PI/180));for(const k of [.0004,.0012,.003]){const r=await fx('https://api.panoramax.xyz/api/search?limit=30&bbox='+[lon-k*kx,lat-k,lon+k*kx,lat+k].join(','),9000);if(!r.ok)throw 0;const j=await r.json(),F=(j.features||[]).filter(f=>f&&f.id&&f.geometry&&f.geometry.coordinates);
+  if(F.length){let b=null,bd=1e9;F.forEach(f=>{const c=f.geometry.coordinates,dx=(c[0]-lon)/kx,dy=c[1]-lat,d=dx*dx+dy*dy;if(d<bd){bd=d;b=f}});return b}}return null}
+async function svShow(lat,lon){const my=++SVK;SV={lat,lon};$('svw').classList.remove('hide');$('svb').querySelectorAll('pnx-photo-viewer').forEach(e=>e.remove());svMsg('Recherche de photos de rue…');try{i18nRefresh()}catch(e){}
+  try{const f=await svFind(lat,lon);if(my!==SVK)return;if(!f){svMsg("Aucune photo de rue ici. Essaie une rue voisine ou ouvre Google Street View.");return}
+    await svLoad();if(my!==SVK)return;const el=document.createElement('pnx-photo-viewer');el.setAttribute('endpoint','https://api.panoramax.xyz/api');el.setAttribute('picture',f.id);if(f.collection)el.setAttribute('sequence',f.collection);el.setAttribute('url-parameters','false');
+    el.addEventListener('broken',()=>svMsg("Street View indisponible pour l'instant. Tu peux ouvrir Google Street View."));$('svb').appendChild(el);svMsg('')}
+  catch(e){if(my===SVK)svMsg("Street View indisponible pour l'instant. Tu peux ouvrir Google Street View.")}}
+function svClose(){SVK++;$('svw').classList.add('hide');$('svb').querySelectorAll('pnx-photo-viewer').forEach(e=>e.remove());svMsg('')}
+$('svX').onclick=svClose;$('svG').onclick=()=>{if(SV)svOpen(SV.lat,SV.lon)};
+$('plSV').onclick=()=>svMode(true);
 $('plX').onclick=plEnd;$('plHere').onclick=()=>{plEnd();pinHere(true)};
 $('pinb').onclick=plStart;$('nPin').onclick=pinHere;
-map.on('click',e=>{if(!PL||!e.lngLat)return;plDone(addPin(e.lngLat.lat,e.lngLat.lng,1))});
+map.on('click',e=>{if($('mt').classList.contains('on')){mtClose();return}if(!PL||!e.lngLat)return;if(PL===2){svShow(e.lngLat.lat,e.lngLat.lng);return}plDone(addPin(e.lngLat.lat,e.lngLat.lng,1))});
 $('pnDel').onclick=()=>{if(!SI||!confirm(tr('Supprimer ce repère ? Tu pourras le retrouver 30 jours dans Archives.')))return;const id=SI.id;pinFinish();closeStop();mutate({k:'p',id},o=>{o.ar='d';o.at=Date.now()});refreshAll();toast('Supprimé. Conservé 30 jours dans Archives.')};
+$('pnSV').onclick=()=>{if(SI&&isFinite(SI.lat))svShow(SI.lat,SI.lon)};
 $('pnCad').onclick=async()=>{if(!SI)return;const id=SI.id;pinFinish();const ok=await pinCad(id,0);if(ok){pinDraw();pinOpen(id);try{map.flyTo({center:[SI.lon,SI.lat],zoom:Math.max(map.getZoom(),18),duration:700})}catch(e){}}};
 $('pnClr').onclick=()=>{if(!SI)return;pinFinish();const a=pinsGet(),q=a.find(x=>x.id===SI.id);if(q){delete q.pts;delete q.area;delete q.cad;pinsSet(a)}const id=SI.id;closeStop();pinPoly();pinOpen(id)};
 function drwUi(){$('drwT').textContent=DR.pts.length<3?'Touche la carte pour poser les coins du terrain.':'Surface approximative : '+Math.round(areaOf(DR.pts)).toLocaleString(speechLang())+' m²';$('drwH').classList.toggle('hide',DR.pts.length<3);try{i18nRefresh()}catch(e){}}
@@ -1680,6 +1752,7 @@ function poiHit(pt){try{const L=['om-poi-a','om-poi-b','om-poi-c'].filter(i=>map
 function poiOpen(p){POIC=p;$('poiN').textContent=p.name;const l=POI_LB.find(a=>a[0].includes(p.cls));$('poiT').textContent=l?l[1]:'Lieu';$('poic').classList.remove('hide');try{i18nRefresh()}catch(e){}}
 function poiClose(){POIC=null;const e=$('poic');if(e)e.classList.add('hide')}
 $('poiX').onclick=poiClose;
+$('poiSV').onclick=()=>{if(POIC)svShow(POIC.lat,POIC.lon)};
 $('poiG').onclick=()=>{if(!POIC)return;try{window.open('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(POIC.name)+'%20'+POIC.lat+','+POIC.lon,'_blank','noopener')}catch(e){}};
 $('poiA').onclick=async()=>{if(!POIC)return;const p=POIC;try{const j=await(await fxg(`https://data.geopf.fr/geocodage/reverse?lon=${p.lon}&lat=${p.lat}`)).json(),f=(j.features||[])[0];if(!f||!f.properties.label)throw 0;const a=$('adr');a.value=(a.value.trim()?a.value.trim()+'\n':'')+f.properties.label;poiClose();toast('Adresse ajoutée à la liste.')}catch(e){toast('Adresse introuvable pour ce lieu.')}};
 function drwOpen(p,edit){if(!p)return;DR={id:p.id,pts:(p.pts||[]).map(c=>c.slice()),edit:!!edit};if(!sat){try{toggleSat()}catch(e){}}$('sheet').style.display='none';$('drw').classList.remove('hide');drwUi();try{pinPoly()}catch(e){}}
