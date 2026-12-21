@@ -534,6 +534,24 @@ html[data-theme=light] .top .brand.glass{background:#46536F!important;color:#F1F
 #pg-help .hin{position:sticky;bottom:calc(-30px - env(safe-area-inset-bottom,0px));display:flex;gap:8px;align-items:center;margin:14px -18px 0;padding:10px 18px calc(12px + env(safe-area-inset-bottom,0px));background:var(--sheet);border-top:1px solid var(--ln)}
 #hq{flex:1;min-width:0;background:var(--fl);border:0;border-radius:999px;padding:12px 16px;color:var(--tx);font:500 16px Inter,sans-serif;outline:none}
 #hgo{flex:0 0 42px;height:42px;border-radius:50%;border:0;background:var(--ac,#5558E8);color:#fff;display:grid;place-items:center}
+#plud{position:fixed;left:0;right:0;bottom:0;z-index:960;max-height:70vh;overflow:auto;background:var(--sheet);color:var(--tx);border-radius:22px 22px 0 0;padding:14px 18px calc(18px + env(safe-area-inset-bottom,0px));box-shadow:0 -10px 40px rgba(0,0,0,.35);-webkit-overflow-scrolling:touch;font:500 14px/1.4 Inter,sans-serif}
+#plud.hide{display:none}
+#plud .phd{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+#plud .pbg{min-width:52px;height:52px;padding:0 10px;border-radius:16px;display:grid;place-items:center;color:#fff;font:800 19px Inter,sans-serif;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+#plud .ptt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}#plud .ptt b{font:700 17px Inter,sans-serif}#plud .ptt small{color:var(--mu);font:500 13px/1.3 Inter,sans-serif}
+#plud #plX{flex:0 0 38px;height:38px;border-radius:50%;border:0;background:var(--fl);color:var(--tx);font-size:15px}
+#plud .pv{border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:4px;background:var(--fl)}
+#plud .pv b{font:700 15px Inter,sans-serif}#plud .pv span{color:var(--tx);opacity:.9}#plud .pv i{font-style:normal;font-size:12px;color:var(--mu)}
+#plud .pv.ok{box-shadow:inset 4px 0 0 #5DB48B}#plud .pv.part{box-shadow:inset 4px 0 0 #E7C24F}#plud .pv.lim{box-shadow:inset 4px 0 0 #E8A25C}#plud .pv.non{box-shadow:inset 4px 0 0 #E27D7D}#plud .pv.inc{box-shadow:inset 4px 0 0 #9AA3B2}
+#plud .pk{display:flex;flex-direction:column;gap:2px;margin-top:12px;padding:10px 14px;border-radius:14px;border:1px solid var(--ln)}#plud .pk b{font:600 12px Inter,sans-serif;color:var(--mu);text-transform:uppercase;letter-spacing:.04em}#plud .pk em{display:block;font-style:normal;font-size:12px;color:var(--mu);margin-top:2px}
+#plud .ph{margin:16px 0 6px;font:700 15px Inter,sans-serif}
+#plud .pr>div{display:flex;flex-direction:column;gap:1px;padding:9px 0;border-top:1px solid var(--ln)}#plud .pr>div:first-child{border-top:0}#plud .pr b{font:600 14px Inter,sans-serif}#plud .pr span{color:var(--mu);font-size:13px}
+#plud .pn{margin:8px 0 0;font-size:12.5px;color:var(--mu)}
+#plud .pb{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}#plud .pb button{flex:1 1 40%;border:1.5px solid var(--ln);background:none;color:var(--tx);border-radius:14px;padding:12px;font:600 14px Inter,sans-serif}#plud .pb button.pri{background:var(--ac);border-color:var(--ac);color:#fff;flex-basis:100%}
+#pluL{position:fixed;left:12px;right:70px;top:calc(env(safe-area-inset-top,0px) + 112px);z-index:700;display:flex;flex-direction:column;gap:6px;pointer-events:none}#pluL.hide{display:none}
+#pluS{align-self:flex-start;background:var(--sheet);color:var(--tx);border-radius:999px;padding:7px 12px;font:600 12.5px Inter,sans-serif;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+#pluL .pcs{display:flex;gap:6px;overflow-x:auto;pointer-events:auto;scrollbar-width:none}#pluL .pcs::-webkit-scrollbar{display:none}
+#pluL .pcs i{flex:0 0 auto;display:flex;align-items:center;gap:5px;background:var(--sheet);color:var(--tx);border-radius:999px;padding:5px 10px;font:600 11.5px Inter,sans-serif;font-style:normal;box-shadow:0 2px 8px rgba(0,0,0,.2)}#pluL .pcs u{width:10px;height:10px;border-radius:50%;display:block}
 </style>
 </head>
 <body>
@@ -560,7 +578,7 @@ html[data-theme=light] .top .brand.glass{background:#46536F!important;color:#F1F
 <button class="mi pro" id="mSub"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9 6.8 19.7l1-5.9L3.5 9.7l5.9-.8z"/></svg></i><span>OptiMaps Pro<small>Tournées illimitées</small></span><em>›</em></button>
 <button class="mi" id="mSet"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/></svg></i><span>Paramètres</span><em>›</em></button>
 <button class="mi" id="mAbout"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></i><span>À propos</span><em>›</em></button>
-<p class="vr">OptiMaps 0.9 bêta · par Octave Duflot<br><span data-nt="1">version du 21/12 · 19h10 · n° 33</span></p></div></div>
+<p class="vr">OptiMaps 0.9 bêta · par Octave Duflot<br><span data-nt="1">version du 21/12 · 20h05 · n° 34</span></p></div></div>
 <div id="hp" class="hide"><div class="sh"><button class="x" id="hpx" aria-label="Fermer">✕</button></div>
 <div class="hpA"><div class="av2" id="hpAv">O</div><input id="hpName" placeholder="Ton prénom" maxlength="30" autocomplete="given-name"></div>
 <div class="cum" id="cum"></div><p class="msg" style="margin:6px 0 0">Économies estimées par rapport à l'ordre saisi, selon ta consommation et le prix réglés.</p>
@@ -577,11 +595,13 @@ html[data-theme=light] .top .brand.glass{background:#46536F!important;color:#F1F
 <div id="pnX" class="hide" style="display:flex;flex-direction:column;gap:8px;margin-top:10px"><button type="button" class="ghost" id="pnSV" data-nt="1">Street View</button><button type="button" class="ghost" id="pnCad">Trouver la parcelle cadastrale</button><button type="button" class="ghost" id="pnPoly">Dessiner le contour du terrain</button><button type="button" class="ghost" id="pnClr">Effacer le contour</button><button type="button" class="ghost" id="pnDel" style="color:#EF4444">Supprimer ce repère</button></div>
 <button class="cta" id="stOk">Enregistrer</button></div></div>
 <div id="mt" role="dialog" aria-label="Type de carte"><div class="mh"><span>Type de carte</span><button type="button" id="mtX" aria-label="Fermer">✕</button></div>
-<div class="mg"><button type="button" class="mi2" data-k="plan"><span class="tl"><svg viewBox="0 0 64 64" width="64" height="64"><rect width="64" height="64" fill="var(--mapbg)"/><g fill="none" stroke-linecap="round"><path d="M-4 44 L30 30 L70 40" stroke="rgba(128,128,128,.45)" stroke-width="5"/><path d="M22 -4 L30 30 L40 70" stroke="rgba(128,128,128,.45)" stroke-width="5"/><path d="M-4 18 L70 10" stroke="rgba(128,128,128,.28)" stroke-width="3"/><path d="M8 58 L30 30 L56 20" stroke="var(--ac)" stroke-width="3.2"/></g><circle cx="56" cy="20" r="4" fill="var(--ac)" stroke="#fff" stroke-width="1.6"/></svg></span>Plan</button><button type="button" class="mi2" data-k="sat"><span class="tl"><svg viewBox="0 0 64 64" width="64" height="64"><rect width="64" height="64" fill="#3F5A3A"/><rect x="0" y="0" width="30" height="24" fill="#5E7B4A"/><rect x="34" y="4" width="30" height="20" fill="#8B5E4A"/><rect x="4" y="30" width="24" height="30" fill="#7A6A55"/><rect x="34" y="30" width="26" height="14" fill="#9C6B50"/><rect x="34" y="48" width="26" height="12" fill="#4B6A45"/><path d="M-4 27 L70 27 M31 -4 L31 70" stroke="#B8B6AE" stroke-width="3"/></svg></span>Satellite</button></div>
+<div class="mg"><button type="button" class="mi2" data-k="plan"><span class="tl"><svg viewBox="0 0 64 64" width="64" height="64"><rect width="64" height="64" fill="var(--mapbg)"/><g fill="none" stroke-linecap="round"><path d="M-4 44 L30 30 L70 40" stroke="rgba(128,128,128,.45)" stroke-width="5"/><path d="M22 -4 L30 30 L40 70" stroke="rgba(128,128,128,.45)" stroke-width="5"/><path d="M-4 18 L70 10" stroke="rgba(128,128,128,.28)" stroke-width="3"/><path d="M8 58 L30 30 L56 20" stroke="var(--ac)" stroke-width="3.2"/></g><circle cx="56" cy="20" r="4" fill="var(--ac)" stroke="#fff" stroke-width="1.6"/></svg></span>Plan</button><button type="button" class="mi2" data-k="sat"><span class="tl"><svg viewBox="0 0 64 64" width="64" height="64"><rect width="64" height="64" fill="#3F5A3A"/><rect x="0" y="0" width="30" height="24" fill="#5E7B4A"/><rect x="34" y="4" width="30" height="20" fill="#8B5E4A"/><rect x="4" y="30" width="24" height="30" fill="#7A6A55"/><rect x="34" y="30" width="26" height="14" fill="#9C6B50"/><rect x="34" y="48" width="26" height="12" fill="#4B6A45"/><path d="M-4 27 L70 27 M31 -4 L31 70" stroke="#B8B6AE" stroke-width="3"/></svg></span>Satellite</button><button type="button" class="mi2" data-k="rel"><span class="tl"><svg viewBox="0 0 64 64" width="64" height="64"><rect width="64" height="64" fill="var(--fl)"/><path d="M6 50 L24 22 L34 36 L42 26 L58 50 Z" fill="var(--act)" opacity=".28"/><path d="M6 50 L24 22 L34 36 L42 26 L58 50" fill="none" stroke="var(--act)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M24 22 L29 30 L20 32 Z" fill="var(--act)" opacity=".55"/></svg></span>Relief</button></div>
 <div class="mh"><span>Détails de la carte</span></div>
-<div class="mg"><button type="button" class="mi2" data-k="sv"><span class="tl"><svg viewBox="0 0 64 64" width="64" height="64"><rect width="64" height="64" fill="var(--fl)"/><path d="M-4 50 C20 44 40 52 70 40" stroke="#2F80FF" stroke-width="4" fill="none" stroke-linecap="round" opacity=".85"/><circle cx="32" cy="17" r="6" fill="#F59E0B"/><path d="M24 44 L26 27 Q32 23 38 27 L40 44 L35 44 L32 35 L29 44 Z" fill="#F59E0B"/></svg></span><i data-nt="1" style="font-style:normal">Street View</i></button><button type="button" class="mi2" data-k="poi"><span class="tl"><svg viewBox="0 0 64 64" width="64" height="64"><rect width="64" height="64" fill="var(--fl)"/><path d="M32 52 C32 52 17 38 17 27 a15 15 0 1 1 30 0 C47 38 32 52 32 52z" fill="var(--act)"/><circle cx="32" cy="27" r="6" fill="#fff"/></svg></span>Lieux</button><button type="button" class="mi2" data-k="b3d"><span class="tl"><svg viewBox="0 0 64 64" width="64" height="64"><rect width="64" height="64" fill="var(--fl)"/><path d="M32 12 L50 22 L50 42 L32 52 L14 42 L14 22 Z" fill="none" stroke="var(--act)" stroke-width="3" stroke-linejoin="round"/><path d="M14 22 L32 32 L50 22 M32 32 L32 52" fill="none" stroke="var(--act)" stroke-width="3" stroke-linejoin="round"/></svg></span>Bâtiments 3D</button><button type="button" class="mi2" data-k="rel"><span class="tl"><svg viewBox="0 0 64 64" width="64" height="64"><rect width="64" height="64" fill="var(--fl)"/><path d="M6 50 L24 22 L34 36 L42 26 L58 50 Z" fill="var(--act)" opacity=".28"/><path d="M6 50 L24 22 L34 36 L42 26 L58 50" fill="none" stroke="var(--act)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M24 22 L29 30 L20 32 Z" fill="var(--act)" opacity=".55"/></svg></span>Relief</button><button type="button" class="mi2" data-k="plu"><span class="tl"><svg viewBox="0 0 64 64" width="64" height="64"><rect width="64" height="64" fill="var(--fl)"/><path d="M8 14h26v20H8zM34 14h22v14H34zM8 34h18v16H8zM26 34h30v16H26z" fill="var(--act)" opacity=".18"/><path d="M8 14h26v20H8zM34 14h22v14H34zM8 34h18v16H8zM26 34h30v16H26z" fill="none" stroke="var(--act)" stroke-width="2.6" stroke-linejoin="round"/><text x="21" y="29" font-size="11" font-weight="700" fill="var(--act)" text-anchor="middle" font-family="Inter,sans-serif">UE</text><text x="45" y="25" font-size="11" font-weight="700" fill="var(--act)" text-anchor="middle" font-family="Inter,sans-serif">UC</text></svg></span>PLU</button></div></div>
+<div class="mg"><button type="button" class="mi2" data-k="sv"><span class="tl"><svg viewBox="0 0 64 64" width="64" height="64"><rect width="64" height="64" fill="var(--fl)"/><path d="M-4 50 C20 44 40 52 70 40" stroke="#2F80FF" stroke-width="4" fill="none" stroke-linecap="round" opacity=".85"/><circle cx="32" cy="17" r="6" fill="#F59E0B"/><path d="M24 44 L26 27 Q32 23 38 27 L40 44 L35 44 L32 35 L29 44 Z" fill="#F59E0B"/></svg></span><i data-nt="1" style="font-style:normal">Street View</i></button><button type="button" class="mi2" data-k="poi"><span class="tl"><svg viewBox="0 0 64 64" width="64" height="64"><rect width="64" height="64" fill="var(--fl)"/><path d="M32 52 C32 52 17 38 17 27 a15 15 0 1 1 30 0 C47 38 32 52 32 52z" fill="var(--act)"/><circle cx="32" cy="27" r="6" fill="#fff"/></svg></span>Lieux</button><button type="button" class="mi2" data-k="b3d"><span class="tl"><svg viewBox="0 0 64 64" width="64" height="64"><rect width="64" height="64" fill="var(--fl)"/><path d="M32 12 L50 22 L50 42 L32 52 L14 42 L14 22 Z" fill="none" stroke="var(--act)" stroke-width="3" stroke-linejoin="round"/><path d="M14 22 L32 32 L50 22 M32 32 L32 52" fill="none" stroke="var(--act)" stroke-width="3" stroke-linejoin="round"/></svg></span>Bâtiments 3D</button><button type="button" class="mi2" data-k="plu"><span class="tl"><svg viewBox="0 0 64 64" width="64" height="64"><rect width="64" height="64" fill="var(--fl)"/><path d="M8 14h26v20H8zM34 14h22v14H34zM8 34h18v16H8zM26 34h30v16H26z" fill="var(--act)" opacity=".18"/><path d="M8 14h26v20H8zM34 14h22v14H34zM8 34h18v16H8zM26 34h30v16H26z" fill="none" stroke="var(--act)" stroke-width="2.6" stroke-linejoin="round"/><text x="21" y="29" font-size="11" font-weight="700" fill="var(--act)" text-anchor="middle" font-family="Inter,sans-serif">UE</text><text x="45" y="25" font-size="11" font-weight="700" fill="var(--act)" text-anchor="middle" font-family="Inter,sans-serif">UC</text></svg></span>PLU</button></div></div>
 <div id="svw" class="hide"><div id="svh"><button type="button" id="svX" aria-label="Fermer">✕</button><b data-nt="1">Street View</b><button type="button" id="svG" data-nt="1">Google</button></div><div id="svb"></div><div id="svm"></div><small id="svc">Photos de rue : Panoramax, contributeurs</small></div>
-<div id="poic" class="hide"><div class="pt"><b id="poiN" data-nt="1"></b><small id="poiT"></small></div><div><button type="button" id="poiA" class="pri">Ajouter à ma tournée</button><button type="button" id="poiG">Voir sur Google Maps</button><button type="button" id="poiSV" data-nt="1">Street View</button><button type="button" id="poiR" style="display:none">Voir le règlement</button><button type="button" id="poiX" aria-label="Fermer">✕</button></div></div>
+<div id="plud" class="hide"><div class="phd"><span class="pbg" id="plB" data-nt="1"></span><div class="ptt"><b id="plN"></b><small id="plS" data-nt="1"></small></div><button type="button" id="plX" aria-label="Fermer">✕</button></div><div id="plBody"></div></div>
+<div id="pluL" class="hide" data-nt="1"><span id="pluS"></span><div class="pcs"><i><u style="background:#E27D7D"></u>Habitat</i><i><u style="background:#E8A25C"></u>Mixte</i><i><u style="background:#8F82D4"></u>Activités</i><i><u style="background:#5AA7D6"></u>Équipements</i><i><u style="background:#E7C24F"></u>À urbaniser</i><i><u style="background:#A9C458"></u>Agricole</i><i><u style="background:#5DB48B"></u>Naturel</i></div></div>
+<div id="poic" class="hide"><div class="pt"><b id="poiN" data-nt="1"></b><small id="poiT"></small></div><div><button type="button" id="poiA" class="pri">Ajouter à ma tournée</button><button type="button" id="poiG">Voir sur Google Maps</button><button type="button" id="poiSV" data-nt="1">Street View</button><button type="button" id="poiX" aria-label="Fermer">✕</button></div></div>
 <div id="pl" class="hide"><span id="plT">Touche la carte à l'endroit du repère.</span><div><button type="button" id="plSV" data-nt="1">Street View</button><button type="button" id="plHere" class="pri">Ma position</button><button type="button" id="plX" aria-label="Annuler">✕</button></div></div>
 <div id="drw" class="hide"><span id="drwT">Touche la carte pour poser les coins du terrain.</span><small id="drwH" class="hide">Glisse les points pour ajuster le terrain.</small><div><button type="button" id="drwU">Annuler le dernier point</button><button type="button" id="drwOk" class="pri">Terminer</button><button type="button" id="drwX" aria-label="Fermer">✕</button></div></div>
 <div id="pv" class="hide"><img id="pvI" alt=""></div>
@@ -889,23 +909,6 @@ map.on('style.load',()=>{try{pinPoly()}catch(e){}try{if(PL===2)svCov(true)}catch
 function satCap(){try{map.setMaxZoom(sat?19.6:22)}catch(e){}}
 function toggleSat(){sat=!sat;satCap();SET.sat=sat;lsSet('om_set',JSON.stringify(SET));map.setStyle(sat?STY.sat:STY.plan,{diff:false});if(!N.on){try{map.easeTo({pitch:idlePitch(),duration:500})}catch(e){}}if($('sSat'))$('sSat').checked=sat}
 $('lay').onclick=()=>mtOpen();
-function pluTiles(){return 'https://data.geopf.fr/wms-v/ows?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=zone_secteur&STYLES=&FORMAT=image/png&TRANSPARENT=true&SRS=EPSG:3857&BBOX={bbox-epsg-3857}&WIDTH=256&HEIGHT=256'}
-function pluTop(){try{if(!map.getLayer('om-plu'))return;const fs=(map.getStyle().layers.find(l=>l.type==='symbol')||{}).id;if(fs)map.moveLayer('om-plu',fs)}catch(e){}}
-function pluApply(){try{if(SET.plu){if(!map.getSource('om-plu'))map.addSource('om-plu',{type:'raster',tiles:[pluTiles()],tileSize:256,maxzoom:19,attribution:'© Géoportail de l\'Urbanisme'});
-  if(!map.getLayer('om-plu')){const fs=(map.getStyle().layers.find(l=>l.type==='symbol')||{}).id;map.addLayer({id:'om-plu',type:'raster',source:'om-plu',minzoom:11,paint:{'raster-opacity':0.72}},fs)}}
-  else{if(map.getLayer('om-plu'))map.removeLayer('om-plu');if(map.getSource('om-plu'))map.removeSource('om-plu');poiClose()}}catch(e){}}
-const PLU_T={U:'Zone urbaine',AU:'Zone à urbaniser',A:'Zone agricole',N:'Zone naturelle et forestière'};
-async function pluAsk(ll){const x=ll.lng*20037508.34/180,y=Math.log(Math.tan((90+ll.lat)*Math.PI/360))/Math.PI*20037508.34,d=25,PR=$('poic');
-  const show=(n,t,u)=>{POIC=null;$('poiN').textContent=n;$('poiT').textContent=t;['poiA','poiG','poiSV'].forEach(i=>$(i).style.display='none');const r=$('poiR');r.style.display=u?'':'none';r.dataset.u=u||'';PR.classList.remove('hide')};
-  show('Zone du PLU…','Lecture du plan d\'urbanisme');
-  try{const u='https://data.geopf.fr/wms-v/ows?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetFeatureInfo&EXCEPTIONS=application%2Fvnd.ogc.se_xml&LAYERS=zone_secteur&QUERY_LAYERS=zone_secteur&STYLES=&SRS=EPSG%3A3857&BBOX='+[x-d,y-d,x+d,y+d].join('%2C')+'&WIDTH=101&HEIGHT=101&X=50&Y=50&INFO_FORMAT=application%2Fjson&FEATURE_COUNT=5';
-   const j=await(await fxg(u)).json(),f=((j&&j.features)||[])[0];
-   if(!f||!f.properties){show('Aucune zone trouvée','Pas de PLU numérisé ici (commune au règlement national d\'urbanisme, ou plan non publié).');return}
-   const p=f.properties,g=k=>{for(const a of Object.keys(p))if(a.toLowerCase()===k&&p[a]!=null&&String(p[a]).trim())return String(p[a]).trim();return ''};
-   const lib=g('libelle'),lg=g('libelong'),ty=g('typezone'),url=g('urlfic');
-   if(!lib&&!lg&&!ty){show('Zone trouvée','Détails indisponibles pour ce plan.');return}
-   show('Zone '+(lib||ty),[PLU_T[ty.toUpperCase()]||'',lg&&lg!==lib?lg:''].filter(Boolean).join(' · ')||'Plan local d\'urbanisme',/^https?:\/\//.test(url)?url:'')}
-  catch(e){show('Zone indisponible','Le service d\'urbanisme ne répond pas. Réessaie dans un instant.')}}
 function reliefApply(){try{if(SET.relief){if(!map.getSource('om-dem'))map.addSource('om-dem',{type:'raster-dem',tiles:['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],tileSize:256,maxzoom:15,encoding:'terrarium'});
   if(!map.getLayer('om-hill')){const st=map.getStyle(),fs=(st.layers.find(l=>l.type==='symbol')||{}).id,dk=document.documentElement.dataset.theme==='dark';
     map.addLayer({id:'om-hill',type:'hillshade',source:'om-dem',paint:{'hillshade-exaggeration':0.6,'hillshade-shadow-color':dk?'#000000':'#5B4A2E','hillshade-highlight-color':dk?'#7C8DB8':'#FFFFFF','hillshade-accent-color':dk?'#000000':'#8A7650'}},fs)}}
@@ -913,6 +916,96 @@ function reliefApply(){try{if(SET.relief){if(!map.getSource('om-dem'))map.addSou
 function svCovOld(on){try{if(on){if(!map.getSource('om-pnx'))map.addSource('om-pnx',{type:'vector',tiles:['https://api.panoramax.xyz/api/map/{z}/{x}/{y}.mvt'],minzoom:0,maxzoom:15});
   if(!map.getLayer('om-pnx-l'))map.addLayer({id:'om-pnx-l',type:'line',source:'om-pnx','source-layer':'sequences',minzoom:11,layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#2F80FF','line-width':['interpolate',['linear'],['zoom'],11,1.5,18,5],'line-opacity':.85}})}
   else{if(map.getLayer('om-pnx-l'))map.removeLayer('om-pnx-l');if(map.getSource('om-pnx'))map.removeSource('om-pnx')}}catch(e){}}
+/* ---- PLU : zonages du Géoportail de l'Urbanisme (API Carto GPU), rendu vectoriel + fiche détaillée ---- */
+const PLU={data:{type:'FeatureCollection',features:[]},box:null,tm:0,seq:0,cur:null,warn:0};
+let ABC=null;
+const PCAT={hab:['#E27D7D','Habitat'],mix:['#E8A25C','Mixte, centre'],act:['#8F82D4','Activités'],equ:['#5AA7D6','Équipements'],au:['#E7C24F','À urbaniser'],a:['#A9C458','Agricole'],n:['#5DB48B','Naturel'],x:['#9AA3B2','Autre']};
+const pN=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const pE=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pG=(p,k)=>{for(const a of Object.keys(p||{}))if(a.toLowerCase()===k&&p[a]!=null&&String(p[a]).trim())return String(p[a]).trim();return ''};
+function pluCat(lib,lg,ty){const L=String(lib||'').toUpperCase().replace(/\s/g,''),G=pN(lg),T=String(ty||'').toUpperCase();
+  if(T==='N'||/^N/.test(L)&&T!=='U'&&T!=='AU')return 'n';
+  if(T==='A'||/^A(?!U)/.test(L)&&T!=='U')return 'a';
+  if(T==='AU'||/^\d?AU/.test(L))return 'au';
+  if(/equipement|service public|interet collectif|sport|loisir|cimetiere|hospital|universit|scolaire|ferroviaire|gare\b/.test(G)&&!/habitat|residen/.test(G))return 'equ';
+  if(/activit|econom|industri|artisan|commerc|logisti|tertiair|entreprise|zone d.activ/.test(G))return 'act';
+  if(/^U(E|X|I|Y|Z)/.test(L)&&!/habitat|residen|centre/.test(G))return 'act';
+  if(/^U(P|S|L|T|G)\b/.test(L))return 'equ';
+  if(/centre|mixte|dense|bourg|ancien|historique|faubourg/.test(G)||/^U(A|B)/.test(L))return 'mix';
+  if(/^U/.test(L)||T==='U')return 'hab';
+  return 'x'}
+function pluApply(){try{
+  if(!SET.plu){['om-plu-t','om-plu-l','om-plu-f'].forEach(i=>{if(map.getLayer(i))map.removeLayer(i)});if(map.getSource('om-plu'))map.removeSource('om-plu');pluClose();pluSt('');return}
+  if(!map.getSource('om-plu'))map.addSource('om-plu',{type:'geojson',data:PLU.data,attribution:'© Géoportail de l\'Urbanisme'});else map.getSource('om-plu').setData(PLU.data);
+  const col=['match',['get','cat']];Object.keys(PCAT).forEach(k=>{col.push(k,PCAT[k][0])});col.push(PCAT.x[0]);
+  if(!map.getLayer('om-plu-f'))map.addLayer({id:'om-plu-f',type:'fill',source:'om-plu',paint:{'fill-color':col,'fill-opacity':0.4}});
+  if(!map.getLayer('om-plu-l'))map.addLayer({id:'om-plu-l',type:'line',source:'om-plu',paint:{'line-color':col,'line-width':['interpolate',['linear'],['zoom'],12,0.8,18,2],'line-opacity':0.95}});
+  if(!map.getLayer('om-plu-t')){const sl=(map.getStyle().layers||[]).find(l=>l.type==='symbol'&&l.layout&&l.layout['text-font']),dk=document.documentElement.dataset.theme==='dark';
+    if(sl)map.addLayer({id:'om-plu-t',type:'symbol',source:'om-plu',minzoom:14.2,layout:{'text-field':['get','libelle'],'text-font':sl.layout['text-font'],'text-size':['interpolate',['linear'],['zoom'],14,11,18,15],'text-max-width':6,'symbol-placement':'point'},paint:{'text-color':dk?'#F8FAFC':'#1F2937','text-halo-color':dk?'rgba(11,18,32,.9)':'rgba(255,255,255,.95)','text-halo-width':1.6}})}
+  pluTop();pluLoad(true)}catch(e){}}
+function pluTop(){try{const L=map.getStyle().layers||[],T=L.find(l=>l.id!=='om-plu-t'&&!/^om-plu/.test(l.id)&&(l.type==='symbol'||/^(om-pg[flv]|rc|rl)$/.test(l.id)));
+  ['om-plu-f','om-plu-l','om-plu-t'].forEach(i=>{if(map.getLayer(i))map.moveLayer(i,T?T.id:undefined)})}catch(e){}}
+function pluSt(t){const e=$('pluL');if(!e)return;if(!SET.plu){e.classList.add('hide');return}e.classList.remove('hide');$('pluS').textContent=t||'';$('pluS').style.display=t?'':'none'}
+async function pluLoad(force){if(!SET.plu)return;const z=map.getZoom();
+  if(z<12.8){pluSt('Zoome sur la commune pour voir le PLU');return}
+  const b=map.getBounds(),w=b.getWest(),e=b.getEast(),s=b.getSouth(),n=b.getNorth();
+  if(!force&&PLU.box&&w>=PLU.box[0]&&e<=PLU.box[2]&&s>=PLU.box[1]&&n<=PLU.box[3]){pluSt('');return}
+  const dx=(e-w)*0.3,dy=(n-s)*0.3,bx=[w-dx,s-dy,e+dx,n+dy],g={type:'Polygon',coordinates:[[[bx[0],bx[1]],[bx[2],bx[1]],[bx[2],bx[3]],[bx[0],bx[3]],[bx[0],bx[1]]]]},id=++PLU.seq;
+  pluSt('Chargement du plan d\'urbanisme…');
+  try{const r=await fx('https://apicarto.ign.fr/api/gpu/zone-urba?_limit=1000&geom='+encodeURIComponent(JSON.stringify(g)),25000);if(!r.ok)throw 0;const j=await r.json();if(id!==PLU.seq)return;
+    const F=(j.features||[]).filter(f=>f&&f.geometry);F.forEach(f=>{const p=f.properties=f.properties||{};p.libelle=pG(p,'libelle')||pG(p,'typezone');p.cat=pluCat(pG(p,'libelle'),pG(p,'libelong'),pG(p,'typezone'))});
+    PLU.data={type:'FeatureCollection',features:F};PLU.box=bx;const src=map.getSource('om-plu');if(src)src.setData(PLU.data);pluTop();
+    pluSt(F.length?'':'Aucun plan d\'urbanisme numérisé ici (commune au règlement national d\'urbanisme ou carte communale)')}
+  catch(e){if(id!==PLU.seq)return;PLU.box=null;pluSt('Plan d\'urbanisme indisponible. Déplace la carte pour réessayer.')}}
+map.on('moveend',()=>{if(SET.plu){clearTimeout(PLU.tm);PLU.tm=setTimeout(()=>pluLoad(false),600)}});
+/* ---- lecture d'une zone ---- */
+const PLU_RULES=[['Emprise au sol','Part du terrain que les bâtiments ont le droit d\'occuper. « CES 0,4 » veut dire 40 % de la surface du terrain.'],
+ ['Hauteur maximale','Hauteur à l\'égout du toit ou au faîtage. Souvent donnée en mètres ou en niveaux (R+1, R+2).'],
+ ['Distance à la rue','Recul minimal de la construction par rapport à la voie : 0 m (à l\'alignement), 5 m…'],
+ ['Limites séparatives','Distance aux voisins : sur la limite ou en retrait. « H/2, minimum 3 m » = la moitié de la hauteur, jamais moins de 3 m.'],
+ ['Entre deux bâtiments','Distance imposée entre deux constructions sur un même terrain (souvent 4 m ou H).'],
+ ['Pleine terre et espaces verts','Part du terrain qui doit rester non construite et plantée.'],
+ ['Stationnement','Nombre de places exigées par logement.']];
+function pluTxt(cat,lib,lg){const sect=/^[A-Za-z]{1,2}[a-z]{1,3}\d*$/.test(String(lib||'').trim())&&/^(a|n)/i.test(lib)&&String(lib).length>1&&cat!=='au';
+  const L={hab:['ok','Logement : en principe possible','C\'est une zone d\'habitat. Les règles de hauteur, d\'emprise et de recul varient beaucoup d\'une commune à l\'autre.'],
+   mix:['ok','Logement : en principe possible','Zone de centre ou mixte : logements, commerces et services se côtoient, souvent avec des constructions plus denses.'],
+   act:['lim','Logement : souvent interdit','Zone d\'activités : le logement est en général interdit, sauf parfois un logement de gardiennage lié à l\'activité. À vérifier dans le règlement.'],
+   equ:['lim','Logement : rare','Zone d\'équipements ou de services : réservée en principe aux équipements collectifs. Le logement y est rare.'],
+   au:['part','Logement : possible après aménagement','Zone à urbaniser : constructible quand les équipements sont prévus (zone 1AU). Une zone 2AU ou « fermée » demande souvent une modification du PLU d\'abord.'],
+   a:['lim','Logement : très limité','Zone agricole : en général seulement pour l\'exploitant ; extensions et annexes des maisons existantes encadrées.'],
+   n:['non','Logement : en principe non','Zone naturelle ou forestière protégée : très peu constructible, au mieux des extensions limitées.'],
+   x:['inc','Logement : à vérifier','Le type de zone n\'est pas assez précis pour conclure. Lis le règlement.']}[cat]||['inc','Logement : à vérifier','Lis le règlement.'];
+  return {v:L[0],t:L[1],d:L[2]+(sect?' Le nom de la zone indique un secteur particulier : ses règles propres priment, lis le règlement.':'')}}
+const ABCTXT={'A bis':'Paris et proche banlieue : marché très tendu.','A':'Grandes agglomérations (Lyon, Lille, Marseille…) : marché tendu.','B1':'Villes moyennes dynamiques, zones frontalières et littorales.','B2':'Petites villes ou communes à tension modérée.','C':'Reste du territoire : marché détendu.'};
+function abcParse(tx){const ls=tx.split(/\r?\n/).filter(Boolean);if(ls.length<100)return null;const d=ls[0].indexOf(';')>-1?';':',',sp=l=>l.split(d).map(c=>c.replace(/^"|"$/g,'').trim());
+  const rows=ls.slice(1).map(sp),cnt=(re)=>{const n=rows[0].length,c=new Array(n).fill(0);rows.slice(0,300).forEach(r=>r.forEach((v,i)=>{if(re.test(v))c[i]++}));return c.indexOf(Math.max.apply(null,c))};
+  const ci=cnt(/^(\d{5}|2[AB]\d{3})$/),zi=cnt(/^(a\s?bis|abis|a|b1|b2|c)$/i);if(ci<0||zi<0||ci===zi)return null;
+  const m={};rows.forEach(r=>{const c=r[ci],z=(r[zi]||'').toUpperCase().replace(/\s/g,'');if(!/^(\d{5}|2[AB]\d{3})$/.test(c))return;const Z=z==='ABIS'?'A bis':z;if(Z!=='C'&&/^(A|A bis|B1|B2)$/.test(Z))m[c]=Z});
+  return Object.keys(m).length>300?m:null}
+async function abcOf(code){try{if(!ABC){const c=JSON.parse(localStorage.getItem('om_abc')||'null');if(c&&c.m&&Date.now()-c.t<90*864e5)ABC=c.m}
+  if(!ABC){const r=await fx('https://www.data.gouv.fr/fr/datasets/r/13f7282b-8a25-43ab-9713-8bb4e476df55',30000);if(!r.ok)throw 0;ABC=abcParse(await r.text());if(!ABC)throw 0;try{localStorage.setItem('om_abc',JSON.stringify({t:Date.now(),m:ABC}))}catch(e){}}
+  return ABC[code]||'C'}catch(e){return ''}}
+function pluDate(v){return /^\d{8}$/.test(v)?v.slice(6)+'/'+v.slice(4,6)+'/'+v.slice(0,4):''}
+function pluClose(){PLU.cur=null;const e=$('plud');if(e)e.classList.add('hide')}
+function pluTap(e){const f=map.getLayer('om-plu-f')?map.queryRenderedFeatures(e.point,{layers:['om-plu-f']}):[];if(!f.length){pluClose();return}
+  const p=f[0].properties||{},lib=pG(p,'libelle'),lg=pG(p,'libelong'),ty=pG(p,'typezone'),url=pG(p,'urlfic'),dt=pluDate(pG(p,'datappro')||pG(p,'datvalid')),cat=pluCat(lib,lg,ty),T=pluTxt(cat,lib,lg),ll=e.lngLat;
+  PLU.cur={lat:ll.lat,lon:ll.lng};const id=++PLU.seq;
+  $('plB').textContent=lib||ty;$('plB').style.background=PCAT[cat][0];$('plN').textContent=({U:'Zone urbaine',AU:'Zone à urbaniser',A:'Zone agricole',N:'Zone naturelle et forestière'})[ty.toUpperCase()]||'Zone d\'urbanisme';
+  $('plS').textContent=lg&&lg!==lib?lg:PCAT[cat][1];
+  $('plBody').innerHTML='<div class="pv '+T.v+'"><b>'+pE(T.t)+'</b><span>'+pE(T.d)+'</span><i>Indication générale d\'après le nom de la zone. Chaque commune écrit son règlement : lis-le avant de décider.</i></div>'
+   +'<div class="pk" id="plCm"><b>Commune</b><span>…</span></div>'
+   +'<div class="ph">Ce que dit le règlement de la zone</div><div class="pr">'+PLU_RULES.map(r=>'<div><b>'+pE(r[0])+'</b><span>'+pE(r[1])+'</span></div>').join('')+'</div>'
+   +'<p class="pn">Les valeurs exactes ne sont pas dans les données ouvertes de l\'État : chaque commune fixe les siennes dans son règlement écrit'+(dt?' (plan du '+pE(dt)+')':'')+'.</p>'
+   +'<div class="pb">'+(/^https?:\/\//.test(url)?'<button type="button" class="pri" data-u="'+pE(url)+'">Ouvrir le règlement de la zone</button>':'')+'<button type="button" data-u="https://www.geoportail-urbanisme.gouv.fr/">Géoportail de l\'Urbanisme</button><button type="button" id="plPin">Poser un repère ici</button></div>';
+  $('plBody').querySelectorAll('button[data-u]').forEach(b=>b.onclick=()=>{try{window.open(b.dataset.u,'_blank','noopener')}catch(x){}});
+  $('plPin').onclick=()=>{if(!PLU.cur)return;const q=addPin(PLU.cur.lat,PLU.cur.lon,1);if(q){pluClose();pinOpen(q.id)}};
+  $('plud').classList.remove('hide');$('plud').scrollTop=0;try{i18nRefresh()}catch(x){}
+  fxg('https://data.geopf.fr/geocodage/reverse?lon='+ll.lng+'&lat='+ll.lat).then(r=>r.json()).then(async j=>{const pr=((j.features||[])[0]||{}).properties||{};if(id!==PLU.seq||!$('plCm'))return;
+    const city=pr.city||'',code=pr.citycode||'';$('plCm').innerHTML='<b>Commune</b><span>'+pE(city||'inconnue')+(code?' · '+pE(code):'')+'</span>';
+    if(code){const z=await abcOf(code);if(id!==PLU.seq||!$('plCm'))return;
+      const box=document.createElement('div');box.className='pk';box.innerHTML='<b>Zonage A / B / C</b><span>'+(z?('Zone '+pE(z)+' · '+pE(ABCTXT[z]||'')+' <em>Utilisé pour le prêt à taux zéro et certains dispositifs d\'investissement locatif.</em>'):'Indisponible pour l\'instant.')+'</span>';$('plCm').after(box)}}).catch(()=>{try{$('plCm').innerHTML='<b>Commune</b><span>inconnue</span>'}catch(x){}})}
+$('plX').onclick=pluClose;
+
 function svCov(){}
 function svMode(on){if(on){PL=2;$('sheet').style.display='none';$('pl').classList.remove('hide');document.body.classList.add('plc');$('plT').textContent=tr("Touche la carte à l'endroit à voir en Street View.");$('plHere').style.display='none';$('plSV').style.display='none';svCov(true)}else plEnd()}
 function mtSync(){const m=$('mt');m.querySelector('[data-k=plan]').classList.toggle('act',!sat);m.querySelector('[data-k=sat]').classList.toggle('act',!!sat);m.querySelector('[data-k=sv]').classList.toggle('act',PL===2);m.querySelector('[data-k=poi]').classList.toggle('act',!!SET.poi);m.querySelector('[data-k=b3d]').classList.toggle('act',SET.view==='3d');m.querySelector('[data-k=rel]').classList.toggle('act',!!SET.relief);m.querySelector('[data-k=plu]').classList.toggle('act',!!SET.plu)}
@@ -923,7 +1016,7 @@ $('mt').querySelectorAll('.mi2').forEach(b=>b.onclick=()=>{const k=b.dataset.k;
   if(k==='plan'){if(sat)toggleSat()}else if(k==='sat'){if(!sat)toggleSat()}
   else if(k==='sv'){mtClose();svMode(PL!==2);return}
   else if(k==='poi'){SET.poi=!SET.poi;lsSet('om_set',JSON.stringify(SET));poiVis();if($('sPoi'))$('sPoi').checked=SET.poi}
-  else if(k==='plu'){SET.plu=!SET.plu;lsSet('om_set',JSON.stringify(SET));pluApply();if(SET.plu)toast('Plan d\'urbanisme affiché. Touche la carte pour lire la zone.')}
+  else if(k==='plu'){SET.plu=!SET.plu;lsSet('om_set',JSON.stringify(SET));pluApply();pluSt('');if(SET.plu){pluLoad(true);toast('Plan d\'urbanisme affiché. Touche une zone pour la lire.')}}
   else if(k==='rel'){SET.relief=!SET.relief;lsSet('om_set',JSON.stringify(SET));reliefApply()}
   else if(k==='b3d'){const t=document.querySelector('#sView button[data-v="'+(SET.view==='3d'?'auto':'3d')+'"]');if(t)t.click()}
   mtSync()});
@@ -1540,7 +1633,7 @@ const PT={main:'Paramètres',look:'Apparence',general:'Général',lang:'Langue',
  {t:"Exporter mes tournées en CSV",w:['csv','export','exporter','tableur','excel'],
   a:"Dans « Profil et historique », touche « Exporter en CSV » pour toutes tes tournées. Sur l'écran d'une tournée, le bouton « Exporter » fait la même chose pour celle-ci."},
  {t:"Changer le fond de carte",w:['satellit','fond','calque','type de carte','plan','vue aerienne','carte'],
-  a:"Touche le bouton calques en haut à droite : Plan ou Satellite, puis Détails de la carte : Street View, Lieux, Bâtiments 3D et Relief."},
+  a:"Touche le bouton calques en haut à droite : Plan, Satellite ou Relief, puis Détails de la carte : Street View, Lieux, Bâtiments 3D et PLU."},
  {t:"Vue 3D, 2D et nord",w:['3d','2d','relief','batiment','perspective','nord','boussole','incline','tourner'],
   a:"Les bâtiments 3D et le relief s'activent dans le bouton calques. Dans Paramètres › Affichage de la carte › Vue carte, choisis 3D, Auto ou 2D, et « Garder le nord en haut » pour une carte qui ne tourne pas.",go:['map','Ouvrir Affichage de la carte']},
  {t:"Voir une rue en Street View",w:['street','street view','vue de la rue','rue en photo','google'],
@@ -1548,7 +1641,7 @@ const PT={main:'Paramètres',look:'Apparence',general:'Général',lang:'Langue',
  {t:"À quoi servent les lieux sur la carte ?",w:['lieu','commerce','pastille','poi','restaurant','magasin','pharmacie','ecole','banque'],
   a:"« Lieux » affiche les commerces, écoles, lieux de santé et banques sur la carte. Touche une pastille pour voir son nom et l'ajouter à ta tournée. Tu peux les masquer dans le bouton calques ou dans Paramètres › Affichage de la carte.",go:['map','Ouvrir Affichage de la carte']},
  {t:"Afficher le plan d'urbanisme (PLU)",w:['plu','urbanisme','zonage','zone','ue','uc','constructible','reglement','plan local','zone urbaine'],
-  a:"Touche le bouton calques, puis « PLU » dans Détails de la carte : les zones du plan local d'urbanisme (UE, UC, A, N…) s'affichent en couleur sur la carte. Touche la carte à un endroit pour lire sa zone, sa description et ouvrir le règlement quand il est disponible.\n\nIl faut zoomer sur la commune. Dans une commune sans PLU numérisé, l'app l'indique. Ces données sont données à titre d'information, le règlement officiel fait foi."},
+  a:"Touche le bouton calques, puis « PLU » dans Détails de la carte : les zones du plan local d'urbanisme (UE, UC, A, N…) s'affichent en couleurs douces sur la carte, avec le nom de chaque zone. Touche une zone : la fiche indique si le logement y est possible, les règles à lire (emprise au sol, hauteur, limites séparatives, distance entre bâtiments), la commune, son zonage A/B/C et le lien vers le règlement.\n\nIl faut zoomer sur la commune. Dans une commune sans PLU numérisé, l'app l'indique. Ces données sont données à titre d'information, le règlement officiel fait foi."},
  {t:"Changer le thème ou la couleur",w:['theme','sombre','clair','couleur','apparence','mode','nuit','jour','beige','rouge','vert','rose','bleu'],
   a:"Paramètres › Apparence : thème Sombre, Clair ou Automatique, et couleur du tracé (Bleu, Rouge, Rose, Vert).",go:['look','Ouvrir Apparence']},
  {t:"Changer la langue",w:['langue','traduct','anglais','espagnol','allemand','language'],
@@ -1894,17 +1987,16 @@ map.on('mousedown',hStart);map.on('touchstart',e=>{if(e.points&&e.points.length>
 map.on('mousemove',hMove);map.on('touchmove',hMove);map.on('mouseup',hEnd);map.on('touchend',hEnd);map.on('touchcancel',hEnd);
 let POIC=null;
 function poiHit(pt){try{const L=['om-poi-a','om-poi-b','om-poi-c'].filter(i=>map.getLayer(i));if(!L.length||!SET.poi)return null;const r=14,f=map.queryRenderedFeatures([[pt.x-r,pt.y-r],[pt.x+r,pt.y+r]],{layers:L});if(!f||!f.length)return null;const x=f[0],c=x.geometry&&x.geometry.coordinates;if(!c||!x.properties||!x.properties.name)return null;return{name:x.properties.name,cls:x.properties.class||'',lon:c[0],lat:c[1]}}catch(e){return null}}
-function poiOpen(p){['poiA','poiG','poiSV'].forEach(i=>$(i).style.display='');$('poiR').style.display='none';POIC=p;$('poiN').textContent=p.name;const l=POI_LB.find(a=>a[0].includes(p.cls));$('poiT').textContent=l?l[1]:'Lieu';$('poic').classList.remove('hide');try{i18nRefresh()}catch(e){}}
+function poiOpen(p){['poiA','poiG','poiSV'].forEach(i=>$(i).style.display='');POIC=p;$('poiN').textContent=p.name;const l=POI_LB.find(a=>a[0].includes(p.cls));$('poiT').textContent=l?l[1]:'Lieu';$('poic').classList.remove('hide');try{i18nRefresh()}catch(e){}}
 function poiClose(){POIC=null;const e=$('poic');if(e)e.classList.add('hide')}
 $('poiX').onclick=poiClose;
-$('poiR').onclick=()=>{const u=$('poiR').dataset.u;if(u)try{window.open(u,'_blank','noopener')}catch(e){}};
 $('poiSV').onclick=()=>{if(POIC)svShow(POIC.lat,POIC.lon)};
 $('poiG').onclick=()=>{if(!POIC)return;try{window.open('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(POIC.name)+'%20'+POIC.lat+','+POIC.lon,'_blank','noopener')}catch(e){}};
 $('poiA').onclick=async()=>{if(!POIC)return;const p=POIC;try{const j=await(await fxg(`https://data.geopf.fr/geocodage/reverse?lon=${p.lon}&lat=${p.lat}`)).json(),f=(j.features||[])[0];if(!f||!f.properties.label)throw 0;const a=$('adr');a.value=(a.value.trim()?a.value.trim()+'\n':'')+f.properties.label;poiClose();toast('Adresse ajoutée à la liste.')}catch(e){toast('Adresse introuvable pour ce lieu.')}};
 function drwOpen(p,edit){if(!p)return;DR={id:p.id,pts:(p.pts||[]).map(c=>c.slice()),edit:!!edit};if(!sat){try{toggleSat()}catch(e){}}$('sheet').style.display='none';$('drw').classList.remove('hide');drwUi();try{pinPoly()}catch(e){}}
 map.on('click',e=>{if(!e.lngLat)return;
   if(DR){if(HD||Date.now()-HT<400||HQ(e.point))return;DR.pts.push([e.lngLat.lng,e.lngLat.lat]);drwUi();pinPoly();return}
-  if(PL||N.on)return;const ph=poiHit(e.point);if(ph){poiOpen(ph);return}poiClose();const q=[e.lngLat.lng,e.lngLat.lat],p=pinsAct().find(x=>x.pts&&x.pts.length>=3&&inPoly(q,x.pts));if(p)drwOpen(p,1);else if(SET.plu)pluAsk(e.lngLat)});
+  if(PL||N.on)return;const ph=poiHit(e.point);if(ph){poiOpen(ph);return}poiClose();if(!SET.plu)pluClose();const q=[e.lngLat.lng,e.lngLat.lat],p=pinsAct().find(x=>x.pts&&x.pts.length>=3&&inPoly(q,x.pts));if(p)drwOpen(p,1);else if(SET.plu)pluTap(e)});
 let lpT=0,lpP=null;
 map.on('touchstart',e=>{if(N.on||DR)return;clearTimeout(lpT);const t=e.originalEvent&&e.originalEvent.touches;if(t&&t.length>1)return;lpP=e.point;lpT=setTimeout(()=>{if(e.lngLat&&!PL){const p=addPin(e.lngLat.lat,e.lngLat.lng,1);if(p){toast('Repère posé. Retrouve-le dans Réglages › Prospection › Repères.');pinOpen(p.id)}}},700)});
 map.on('touchmove',e=>{if(lpP&&e.point&&Math.hypot(e.point.x-lpP.x,e.point.y-lpP.y)>10)clearTimeout(lpT)});
