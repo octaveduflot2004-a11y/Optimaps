@@ -1,4 +1,4 @@
-const C='om-17',CDN=['cdn.jsdelivr.net','fonts.googleapis.com','fonts.gstatic.com'];
+const C='om-19',CDN=['cdn.jsdelivr.net','fonts.googleapis.com','fonts.gstatic.com'];
 const FILES=['./','index.html','manifest.webmanifest','icon-v3-180.png','icon-v3-192.png','icon-v3-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)).catch(()=>{}));self.skipWaiting()});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>clients.claim())));
